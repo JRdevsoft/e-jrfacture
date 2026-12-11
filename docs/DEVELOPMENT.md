@@ -6,14 +6,17 @@
 - Python del entorno `.venv`: 3.14.10. La terminal predeterminada usa Python 3.12.10; usa siempre `.venv\Scripts\python.exe` para este proyecto.
 - Odoo Community oficial: rama `20.0`, checkout shallow en el commit `8de444e76fdf07273663d463a5552efa66429d2f`.
 - PostgreSQL cliente/servidor: 19.0; servicio `postgresql-x64-19`, inicio automatico. `psql` y `pg_config` estan en `C:\Program Files\PostgreSQL\19\bin`; los scripts agregan temporalmente ese directorio al `PATH` del proceso.
-- Rol de desarrollo `ejrf_odoo`: creado y verificado con LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev`: creada y verificada con propietario `ejrf_odoo`. En la ultima conexion exitosa aun no tenia esquema Odoo.
-- Estado actual del servicio: detenido. Esta sesion no tiene privilegios para iniciar el servicio. `127.0.0.1:5432` rechaza conexiones y el arranque de desarrollo se detiene antes de iniciar Odoo.
-- Odoo HTTP: puerto 8069; el ultimo intento de inicio no dejo servidor escuchando y `http://localhost:8069` no responde.
+- Rol de desarrollo `ejrf_odoo`: LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev`: propiedad de `ejrf_odoo`, acepta conexiones y tiene esquema Odoo inicializado.
+- Estado actual del servicio: `postgresql-x64-19` ejecutandose, con inicio automatico; conexion TCP a `127.0.0.1:5432` verificada.
+- Rol de desarrollo comprobado mediante conexion: `ejrf_odoo` tiene LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev` acepta conexiones y pertenece a `ejrf_odoo`.
+- Odoo inicializo `ejrf_dev`; `base` y `ejrf_core` figuran instalados. Los demas esqueletos propios no se instalaron.
+- Odoo HTTP: `http://localhost:8069/web/login` respondio HTTP 200. El proceso de desarrollo permanece ejecutandose.
+- Los logs muestran `ejrf_core` cargado y no contienen ERROR, CRITICAL ni traceback. Hay una advertencia no critica de Odoo Mail: `markdown2` no esta instalado, por lo que el renderizado Markdown no esta disponible.
 - Dependencias de `.runtime/odoo/requirements.txt`: instalacion completada en `.venv`; `pip check` no encontro requisitos rotos. `psycopg2==2.9.10` importa correctamente cuando Python agrega el directorio DLL de PostgreSQL, y reporta libpq 19.0. La version CLI comprobada es `Odoo Server 20.0`.
 - Para compilar en Windows se uso Visual Studio Community 18 con MSVC 14.52 y Windows SDK. `rl-renderPM==4.0.3` se compilo desde el checkout upstream exacto `.runtime/rl-renderPM-mirror` (commit `887cae2b77ea1c2c050d3e4152c7a607ec717087`), que incluye fuentes omitidas por el sdist de PyPI. `config/odoo-build-constraints.txt` fija wheel 0.43.0 solo durante la construccion aislada.
 - `.env` y la configuracion local generada estan excluidos de Git.
 
-La provision de PostgreSQL no modifica bases ajenas. Para completar la validacion, el propietario debe iniciar el servicio PostgreSQL 19 desde Servicios de Windows o PowerShell elevado y luego repetir las comprobaciones indicadas abajo.
+La provision de PostgreSQL no modifica bases ajenas. La inicializacion local de Odoo y la instalacion de `ejrf_core` en `ejrf_dev` fueron completadas y verificadas.
 
 ## Requisitos
 
@@ -66,7 +69,7 @@ Arrancar:
 .\scripts\start-dev.ps1
 ```
 
-En el primer arranque, el script comprueba la conexion y, si `ejrf_dev` existe pero aun no tiene el esquema Odoo, instala `base` y `ejrf_core` unicamente en esa base. Luego arranca el servidor. Abrir <http://localhost:8069>. La inicializacion, deteccion efectiva de addons e instalacion de `ejrf_core` siguen pendientes porque el servicio PostgreSQL esta detenido; el intento actual fallo en la comprobacion TCP antes de ejecutar Odoo.
+En el primer arranque, el script comprueba la conexion y, si `ejrf_dev` existe pero aun no tiene el esquema Odoo, instala `base` y `ejrf_core` unicamente en esa base. Luego arranca el servidor. Abrir <http://localhost:8069>. Validado en este entorno: base inicializada, `ejrf_core` instalado, addons propios detectados en el registro de Odoo y `/web/login` responde HTTP 200.
 
 Actualizar un modulo propio, con el servidor detenido:
 
@@ -80,7 +83,7 @@ Los scripts terminan con error explicito si faltan el checkout, la virtualenv, P
 
 - `psql is not on PATH`: agregar al `PATH` de la terminal el directorio `bin` de la instalacion local de PostgreSQL.
 - Fallo de conexion PostgreSQL: comprobar que el servicio local esta activo y escucha en `127.0.0.1:5432`.
-- Si `Start-Service postgresql-x64-19` devuelve acceso denegado, iniciar `postgresql-x64-19` desde Servicios de Windows con una cuenta autorizada; luego volver a ejecutar `.\scripts\start-dev.ps1`.
+- Si `Start-Service postgresql-x64-19` devuelve acceso denegado, iniciar `postgresql-x64-19` desde Servicios de Windows con una cuenta autorizada; luego ejecutar `.\scripts\start-dev.ps1`.
 - Contrasena invalida: revisar `ODOO_DB_PASSWORD` en `.env`; no guardar el valor en archivos versionados.
 - Puerto 8069 ocupado: detener el proceso local que lo usa o elegir otro puerto de desarrollo y actualizar esta configuracion y los scripts de forma consistente.
 - Dependencia Python fallida: conservar los marcadores de `requirements.txt` de Odoo y diagnosticar el error antes de cambiar versiones.
