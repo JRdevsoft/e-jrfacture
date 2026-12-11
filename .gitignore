@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+.runtime/
+venv/
+env/
+
+# Odoo
+*.log
+odoo.conf
+config/odoo.dev.conf
+filestore/
+addons/*/static/src/**/*.map
+logs/
+
+# Secrets and certificates
+.env
+.env.*
+!.env.example
+.pg-admin-password
+pg-admin-password.txt
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Databases and backups
+*.dump
+*.backup
+*.sql
+*.sqlite
+*.sqlite3
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
