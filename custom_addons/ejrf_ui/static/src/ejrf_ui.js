@@ -1,4 +1,4 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -13,7 +13,7 @@ export class EjrfMain extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             saving: false,
             error: "",
@@ -78,19 +78,20 @@ export class EjrfMain extends Component {
         return true;
     }
 
-    get recommendations() {
-        const type = this.state.profile.business_type;
-        if (type === "services" || type === "professional") {
-            return [_t("Clientes"), _t("Cotizaciones"), _t("Servicios"), _t("Facturas")];
-        }
-        if (type === "both") {
-            return [_t("Clientes"), _t("Productos y servicios"), _t("Cotizaciones"), _t("Pedidos")];
-        }
-        return [_t("Clientes"), _t("Productos"), _t("Inventario"), _t("Pedidos")];
-    }
-
     get futureRecommendations() {
-        return this.recommendations.filter((item) => item !== _t("Clientes"));
+        const recommendations = [
+            ["fast_sales", _t("Venta rápida")],
+            ["quotations", _t("Cotizaciones")],
+            ["orders", _t("Pedidos")],
+            ["credit_sales", _t("Ventas a crédito")],
+            ["inventory", _t("Inventario")],
+            ["online_catalog", _t("Catálogo en línea")],
+            ["online_sales", _t("Ventas en línea")],
+            ["multiple_branches", _t("Sucursales")],
+        ];
+        return recommendations
+            .filter(([key]) => this.state.profile.capabilities[key])
+            .map(([, label]) => label);
     }
 
     async load() {

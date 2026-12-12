@@ -2,23 +2,23 @@
 <templates xml:space="preserve">
     <t t-name="ejrf_ui.Main" owl="1">
         <main class="o_ejrf_app" t-att-style="this.themeStyle">
-            <div t-if="state.loading" class="ejrf_loading" role="status" aria-live="polite">
+            <div t-if="this.state.loading" class="ejrf_loading" role="status" aria-live="polite">
                 <span class="fa fa-spinner fa-spin" aria-hidden="true"/>
                 <span>Cargando tu espacio...</span>
             </div>
-            <section t-elif="state.error &amp;&amp; !state.companyId" class="ejrf_message_card" role="alert">
+            <section t-elif="this.state.error &amp;&amp; !this.state.companyId" class="ejrf_message_card" role="alert">
                 <h1>No pudimos abrir tu espacio</h1>
-                <p t-esc="state.error"/>
-                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="load">
+                <p t-out="this.state.error"/>
+                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="this.load">
                     Intentar de nuevo
                 </button>
             </section>
-            <section t-elif="!state.onboardingCompleted &amp;&amp; !state.canConfigure" class="ejrf_message_card" role="status">
+            <section t-elif="!this.state.onboardingCompleted &amp;&amp; !this.state.canConfigure" class="ejrf_message_card" role="status">
                 <span class="ejrf_eyebrow">e-JRfacture</span>
                 <h1>Tu negocio todavía necesita configuración</h1>
                 <p>Pídele a la persona administradora de tu negocio que complete la configuración inicial.</p>
             </section>
-            <section t-elif="!state.onboardingCompleted" class="ejrf_onboarding">
+            <section t-elif="!this.state.onboardingCompleted" class="ejrf_onboarding">
                 <header class="ejrf_brand">
                     <span class="ejrf_brand_mark" aria-hidden="true">e</span>
                     <span>e-JRfacture</span>
@@ -26,54 +26,54 @@
                 <div class="ejrf_wizard_card">
                     <div class="ejrf_progress" role="progressbar"
                         aria-label="Progreso de configuración"
-                        t-att-aria-valuenow="state.step + 1"
+                        t-att-aria-valuenow="this.state.step + 1"
                         aria-valuemin="1" aria-valuemax="5">
-                        <span t-att-style="'width: ' + ((state.step + 1) * 20) + '%'"/>
+                        <span t-att-style="'width: ' + ((this.state.step + 1) * 20) + '%'"/>
                     </div>
-                    <p class="ejrf_step_label">Paso <t t-esc="state.step + 1"/> de 5</p>
+                    <p class="ejrf_step_label">Paso <t t-out="this.state.step + 1"/> de 5</p>
 
-                    <section t-if="state.step === 0" class="ejrf_step" aria-labelledby="ejrf-welcome-title">
+                    <section t-if="this.state.step === 0" class="ejrf_step" aria-labelledby="ejrf-welcome-title">
                         <span class="ejrf_eyebrow">Bienvenido</span>
                         <h1 id="ejrf-welcome-title">Configuremos tu negocio</h1>
                         <p>Adaptaremos e-JRfacture a la forma en que trabajas. Solo tomará unos minutos.</p>
                     </section>
 
-                    <section t-elif="state.step === 1" class="ejrf_step" aria-labelledby="ejrf-business-title">
+                    <section t-elif="this.state.step === 1" class="ejrf_step" aria-labelledby="ejrf-business-title">
                         <span class="ejrf_eyebrow">Tu actividad</span>
                         <h1 id="ejrf-business-title">¿Qué vendes?</h1>
                         <p>Elige la opción que mejor describe tu negocio.</p>
                         <div class="ejrf_choice_grid">
-                            <t t-foreach="state.businessTypes" t-as="businessType" t-key="businessType.key">
+                            <t t-foreach="this.state.businessTypes" t-as="businessType" t-key="businessType.key">
                                 <button type="button" role="radio"
-                                    t-att-aria-checked="state.profile.business_type === businessType.key"
-                                    t-att-class="state.profile.business_type === businessType.key ? 'ejrf_choice is_selected' : 'ejrf_choice'"
+                                    t-att-aria-checked="this.state.profile.business_type === businessType.key"
+                                    t-att-class="this.state.profile.business_type === businessType.key ? 'ejrf_choice is_selected' : 'ejrf_choice'"
                                     t-on-click="() => this.selectBusinessType(businessType.key)">
-                                    <span class="ejrf_choice_title" t-esc="businessType.label"/>
+                                    <span class="ejrf_choice_title" t-out="businessType.label"/>
                                     <span class="ejrf_choice_mark" aria-hidden="true">
-                                        <t t-if="state.profile.business_type === businessType.key">✓</t>
+                                        <t t-if="this.state.profile.business_type === businessType.key">✓</t>
                                     </span>
                                 </button>
                             </t>
                         </div>
                     </section>
 
-                    <section t-elif="state.step === 2" class="ejrf_step" aria-labelledby="ejrf-capabilities-title">
+                    <section t-elif="this.state.step === 2" class="ejrf_step" aria-labelledby="ejrf-capabilities-title">
                         <span class="ejrf_eyebrow">Tu forma de trabajar</span>
                         <h1 id="ejrf-capabilities-title">¿Cómo vendes normalmente?</h1>
                         <p>Selecciona todas las opciones que describen tu negocio.</p>
                         <div class="ejrf_capability_grid">
-                            <t t-foreach="state.capabilityOptions" t-as="capability" t-key="capability.key">
+                            <t t-foreach="this.state.capabilityOptions" t-as="capability" t-key="capability.key">
                                 <label class="ejrf_capability">
                                     <input type="checkbox"
-                                        t-att-checked="state.profile.capabilities[capability.key]"
+                                        t-att-checked="this.state.profile.capabilities[capability.key]"
                                         t-on-change="(event) => this.toggleCapability(capability.key, event.target.checked)"/>
-                                    <span t-esc="capability.label"/>
+                                    <span t-out="capability.label"/>
                                 </label>
                             </t>
                         </div>
                     </section>
 
-                    <section t-elif="state.step === 3" class="ejrf_step" aria-labelledby="ejrf-identity-title">
+                    <section t-elif="this.state.step === 3" class="ejrf_step" aria-labelledby="ejrf-identity-title">
                         <span class="ejrf_eyebrow">Tu identidad</span>
                         <h1 id="ejrf-identity-title">Cuéntanos cómo te presentas</h1>
                         <p>El nombre comercial es necesario. El resto puedes cambiarlo cuando quieras.</p>
@@ -82,51 +82,51 @@
                                 <span>Nombre comercial <span aria-hidden="true">*</span></span>
                                 <input type="text" maxlength="120" required="required"
                                     autocomplete="organization"
-                                    t-model="state.profile.trade_name"/>
+                                    t-model.proxy="this.state.profile.trade_name"/>
                             </label>
                             <label class="ejrf_field">
                                 <span>Mensaje breve (opcional)</span>
                                 <input type="text" maxlength="140"
-                                    t-model="state.profile.tagline"/>
+                                    t-model.proxy="this.state.profile.tagline"/>
                             </label>
                             <label class="ejrf_field ejrf_field_wide">
                                 <span>Descripción breve (opcional)</span>
                                 <textarea rows="3" maxlength="280"
-                                        t-model="state.profile.description"></textarea>
+                                        t-model.proxy="this.state.profile.description"></textarea>
                             </label>
                             <label class="ejrf_field">
                                 <span>WhatsApp comercial (opcional)</span>
                                 <input type="tel" maxlength="40" autocomplete="tel"
-                                    t-model="state.profile.whatsapp"/>
+                                    t-model.proxy="this.state.profile.whatsapp"/>
                             </label>
                             <label class="ejrf_field">
                                 <span>Logo (opcional)</span>
                                 <input type="file" accept="image/png,image/jpeg,image/webp"
-                                    t-on-change="onLogoChange"/>
+                                    t-on-change="this.onLogoChange"/>
                                 <small>PNG, JPEG o WebP, hasta 4 MB.</small>
                             </label>
-                            <div class="ejrf_logo_preview ejrf_field_wide" t-if="state.profile.logo_preview || state.profile.has_custom_logo">
-                                <img t-if="state.profile.logo_preview"
-                                    t-att-src="state.profile.logo_preview"
+                            <div class="ejrf_logo_preview ejrf_field_wide" t-if="this.state.profile.logo_preview || this.state.profile.has_custom_logo">
+                                <img t-if="this.state.profile.logo_preview"
+                                    t-att-src="this.state.profile.logo_preview"
                                     alt="Vista previa del logo"/>
                                 <img t-else=""
-                                    t-att-src="'/web/image/res.company/' + state.companyId + '/logo'"
+                                    t-att-src="'/web/image/res.company/' + this.state.companyId + '/logo'"
                                     alt="Logo actual del negocio"/>
                             </div>
                             <label class="ejrf_field">
                                 <span>Color principal (opcional)</span>
                                 <span class="ejrf_color_input">
-                                    <input type="color" t-model="state.profile.primary_color"
+                                    <input type="color" t-model.proxy="this.state.profile.primary_color"
                                         aria-label="Color principal"/>
-                                    <span t-esc="state.profile.primary_color"/>
+                                    <span t-out="this.state.profile.primary_color"/>
                                 </span>
                             </label>
                             <label class="ejrf_field">
                                 <span>Color de acento (opcional)</span>
                                 <span class="ejrf_color_input">
-                                    <input type="color" t-model="state.profile.secondary_color"
+                                    <input type="color" t-model.proxy="this.state.profile.secondary_color"
                                         aria-label="Color de acento"/>
-                                    <span t-esc="state.profile.secondary_color"/>
+                                    <span t-out="this.state.profile.secondary_color"/>
                                 </span>
                             </label>
                         </div>
@@ -136,30 +136,30 @@
                         <span class="ejrf_success_mark" aria-hidden="true">✓</span>
                         <span class="ejrf_eyebrow">Todo listo</span>
                         <h1 id="ejrf-ready-title">e-JRfacture está listo para tu negocio.</h1>
-                        <p><strong t-esc="state.profile.trade_name"/> se configurará como
-                            <strong t-esc="this.businessTypeLabel"/>.</p>
+                        <p><strong t-out="this.state.profile.trade_name"/> se configurará como
+                            <strong t-out="this.businessTypeLabel"/>.</p>
                         <p>Podrás ajustar esta información más adelante.</p>
                     </section>
 
-                    <p t-if="state.error" class="ejrf_error_message" role="alert" t-esc="state.error"/>
+                    <p t-if="this.state.error" class="ejrf_error_message" role="alert" t-out="this.state.error"/>
 
                     <footer class="ejrf_wizard_footer">
-                        <button t-if="state.step > 0" type="button" class="ejrf_button ejrf_button_ghost"
-                            t-att-disabled="state.saving" t-on-click="previousStep">
+                        <button t-if="this.state.step > 0" type="button" class="ejrf_button ejrf_button_ghost"
+                            t-att-disabled="this.state.saving" t-on-click="this.previousStep">
                             Atrás
                         </button>
                         <span t-else="" class="ejrf_footer_spacer"/>
-                        <button t-if="state.step &lt; 4" type="button"
+                        <button t-if="this.state.step &lt; 4" type="button"
                             class="ejrf_button ejrf_button_primary"
-                            t-att-disabled="!this.canContinue || state.saving"
-                            t-on-click="nextStep">
+                            t-att-disabled="!this.canContinue || this.state.saving"
+                            t-on-click="this.nextStep">
                             Continuar
                         </button>
                         <button t-else="" type="button"
                             class="ejrf_button ejrf_button_primary"
-                            t-att-disabled="state.saving"
-                            t-on-click="finishOnboarding">
-                            <t t-if="state.saving">Guardando...</t>
+                            t-att-disabled="this.state.saving"
+                            t-on-click="this.finishOnboarding">
+                            <t t-if="this.state.saving">Guardando...</t>
                             <t t-else="">Ir a mi panel</t>
                         </button>
                     </footer>
@@ -173,24 +173,24 @@
                         <span>e-JRfacture</span>
                     </div>
                     <button type="button" class="ejrf_button ejrf_button_outline"
-                        t-on-click="openClients">
+                        t-on-click="this.openClients">
                         Clientes
                     </button>
                 </header>
                 <div class="ejrf_dashboard_content">
                     <section class="ejrf_welcome">
-                        <span class="ejrf_eyebrow" t-esc="this.greeting"/>
-                        <h1 t-esc="state.profile.trade_name || state.companyName"/>
-                        <p>Tu negocio está configurado como <strong t-esc="this.businessTypeLabel"/>.</p>
+                        <span class="ejrf_eyebrow" t-out="this.greeting"/>
+                        <h1 t-out="this.state.profile.trade_name || this.state.companyName"/>
+                        <p>Tu negocio está configurado como <strong t-out="this.businessTypeLabel"/>.</p>
                     </section>
 
-                    <p t-if="state.error" class="ejrf_error_message" role="alert" t-esc="state.error"/>
+                    <p t-if="this.state.error" class="ejrf_error_message" role="alert" t-out="this.state.error"/>
 
                     <section class="ejrf_metrics" aria-label="Resumen del negocio">
-                        <t t-foreach="state.metrics" t-as="metric" t-key="metric.key">
+                        <t t-foreach="this.state.metrics" t-as="metric" t-key="metric.key">
                             <article class="ejrf_metric_card">
-                                <span class="ejrf_metric_label" t-esc="metric.label"/>
-                                <strong class="ejrf_metric_value" t-esc="metric.count"/>
+                                <span class="ejrf_metric_label" t-out="metric.label"/>
+                                <strong class="ejrf_metric_value" t-out="metric.count"/>
                             </article>
                         </t>
                     </section>
@@ -201,13 +201,13 @@
                                 <span class="ejrf_eyebrow">Pensado para ti</span>
                                 <h2>Accesos rápidos</h2>
                             </div>
-                            <button type="button" class="ejrf_text_button" t-on-click="openClients">
+                            <button type="button" class="ejrf_text_button" t-on-click="this.openClients">
                                 Ver clientes
                             </button>
                         </div>
                         <div class="ejrf_quick_grid">
                             <button type="button" class="ejrf_quick_card is_available"
-                                t-on-click="openClients">
+                                t-on-click="this.openClients">
                                 <span class="ejrf_quick_icon" aria-hidden="true">01</span>
                                 <strong>Clientes</strong>
                                 <span>Consulta y organiza tus contactos.</span>
@@ -217,7 +217,7 @@
                                 t-as="recommendation" t-key="recommendation">
                                 <article class="ejrf_quick_card">
                                     <span class="ejrf_quick_icon" aria-hidden="true">+</span>
-                                    <strong t-esc="recommendation"/>
+                                    <strong t-out="recommendation"/>
                                     <span>Una experiencia sencilla llegará en una próxima etapa.</span>
                                     <span class="ejrf_quick_status is_coming">Próximamente</span>
                                 </article>
@@ -232,13 +232,13 @@
                                 <h2>Actividad</h2>
                             </div>
                         </div>
-                        <div t-if="state.recentActivity.length" class="ejrf_activity_list">
-                            <article t-foreach="state.recentActivity" t-as="activity" t-key="activity.name"
+                        <div t-if="this.state.recentActivity.length" class="ejrf_activity_list">
+                            <article t-foreach="this.state.recentActivity" t-as="activity" t-key="activity.name"
                                 class="ejrf_activity_item">
                                 <span class="ejrf_activity_dot" aria-hidden="true"/>
-                                <strong t-esc="activity.name"/>
-                                <span t-esc="activity.state"/>
-                                <time t-esc="activity.date"/>
+                                <strong t-out="activity.name"/>
+                                <span t-out="activity.state"/>
+                                <time t-out="activity.date"/>
                             </article>
                         </div>
                         <div t-else="" class="ejrf_empty_state">
