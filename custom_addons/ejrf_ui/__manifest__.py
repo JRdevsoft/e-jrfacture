@@ -10,7 +10,15 @@
     "demo": [],
     "assets": {},
     "installable": True,
-    "application": False,
+    "application": True,
     "auto_install": False,
+    "assets": {
+        "web.assets_backend": [
+            "ejrf_ui/static/src/**/*",
+        ],
+    },
+    "data": [
+        "views/ejrf_ui_views.xml",
+    ],
 }
 

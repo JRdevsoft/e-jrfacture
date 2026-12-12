@@ -6,9 +6,15 @@
     "license": "LGPL-3",
     "author": "e-JRfacture",
     "depends": ["website", "portal", "ejrf_commerce"],
-    "data": [],
+    "data": [
+        "views/ejrf_website_templates.xml",
+    ],
     "demo": [],
-    "assets": {},
+    "assets": {
+        "web.assets_frontend": [
+            "ejrf_website/static/src/scss/ejrf_public.scss",
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,

@@ -1,0 +1,37 @@
+# Principios UX de e-JRfacture
+
+## Objetivo
+
+La persona usuaria debe poder avanzar en su trabajo sin aprender Odoo ni contabilidad. Usar palabras cotidianas, una accion principal clara y el menor numero de pasos razonable.
+
+## Navegacion
+
+- El area privada empieza en **Inicio** y muestra solo accesos que funcionen.
+- Las funciones que aun no estan implementadas se identifican claramente como proximas; no se presentan como enlaces.
+- Website y Portal son experiencias publicas distintas del area privada.
+
+## Onboarding y perfil
+
+- Preguntar primero por el negocio y su forma de trabajar; los detalles avanzados se dejan para despues.
+- Mostrar progreso, permitir volver atras y explicar brevemente los campos requeridos.
+- Guardar el perfil en la compania activa. Solo una persona administradora puede modificar la configuracion global.
+- Reutilizar logo, colores, nombre legal y contacto estandar de Odoo cuando sean el dato correcto. No duplicar campos estandar.
+- Validar los colores y mantener contraste legible.
+
+## Responsive y accesibilidad
+
+- Usar tarjetas apilables y controles tactiles en pantallas pequenas; evitar scroll horizontal.
+- Mantener etiquetas visibles, foco de teclado, estados de carga y mensajes de error comprensibles.
+- Reducir o eliminar animaciones cuando la persona prefiera movimiento reducido.
+
+## Estados vacios
+
+No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consulta real; si una funcion o modelo no esta disponible, indicar que llegara en otra etapa.
+
+## Website publico
+
+El contenido indexable debe renderizarse con QWeb en el servidor. OWL se reserva para islas interactivas; no convertir el Website en una SPA.
+
+## Regla para cambios futuros
+
+Toda funcionalidad nueva debe evaluarse desde la perspectiva de un usuario que no conoce Odoo ni contabilidad. No exponer funcionalidad avanzada simplemente porque Odoo la tenga disponible; mostrarla solo cuando aporte valor al perfil del negocio.

@@ -8,10 +8,10 @@
 - PostgreSQL cliente/servidor: 19.0; servicio `postgresql-x64-19`, inicio automatico. `psql` y `pg_config` estan en `C:\Program Files\PostgreSQL\19\bin`; los scripts agregan temporalmente ese directorio al `PATH` del proceso.
 - Rol de desarrollo `ejrf_odoo`: LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev`: propiedad de `ejrf_odoo`, acepta conexiones y tiene esquema Odoo inicializado.
 - Estado actual del servicio: `postgresql-x64-19` ejecutandose, con inicio automatico; conexion TCP a `127.0.0.1:5432` verificada.
-- Rol de desarrollo comprobado mediante conexion: `ejrf_odoo` tiene LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev` acepta conexiones y pertenece a `ejrf_odoo`.
-- Odoo inicializo `ejrf_dev`; `base` y `ejrf_core` figuran instalados. Los demas esqueletos propios no se instalaron.
+- Odoo inicializo `ejrf_dev`; `base`, `ejrf_core`, `ejrf_ui`, `ejrf_website` y sus dependencias `website`, `portal` y `sale` figuran instalados. `website_sale` permanece sin instalar.
 - Odoo HTTP: `http://localhost:8069/web/login` respondio HTTP 200. El proceso de desarrollo permanece ejecutandose.
-- Los logs muestran `ejrf_core` cargado y no contienen ERROR, CRITICAL ni traceback. Hay una advertencia no critica de Odoo Mail: `markdown2` no esta instalado, por lo que el renderizado Markdown no esta disponible.
+- La ruta publica `http://localhost:8069/ejrfacture` responde HTTP 200 y muestra el contenido de e-JRfacture. La validacion actual no produjo errores de renderizado; los errores iniciales de la ruta y las advertencias QWeb de `t-esc` quedaron corregidos con el uso de `request.env.website` y `t-out`.
+- El log conserva una advertencia no critica de Odoo Mail: `markdown2` no esta instalado, por lo que el renderizado Markdown no esta disponible. Tambien registro `PermissionError` durante la limpieza del filestore en Odoo core al terminar pruebas anteriores; no se modifico el core.
 - Dependencias de `.runtime/odoo/requirements.txt`: instalacion completada en `.venv`; `pip check` no encontro requisitos rotos. `psycopg2==2.9.10` importa correctamente cuando Python agrega el directorio DLL de PostgreSQL, y reporta libpq 19.0. La version CLI comprobada es `Odoo Server 20.0`.
 - Para compilar en Windows se uso Visual Studio Community 18 con MSVC 14.52 y Windows SDK. `rl-renderPM==4.0.3` se compilo desde el checkout upstream exacto `.runtime/rl-renderPM-mirror` (commit `887cae2b77ea1c2c050d3e4152c7a607ec717087`), que incluye fuentes omitidas por el sdist de PyPI. `config/odoo-build-constraints.txt` fija wheel 0.43.0 solo durante la construccion aislada.
 - `.env` y la configuracion local generada estan excluidos de Git.
@@ -63,13 +63,15 @@ El script solicita la contrasena del administrador local de PostgreSQL de forma 
 
 La configuracion local se genera en `config/odoo.dev.conf` a partir de `.env`; ambas ubicaciones estan excluidas de Git. Incluye los addons estandar existentes del checkout, `custom_addons`, la base filtrada `ejrf_dev`, el puerto HTTP 8069, los logs locales y `proxy_mode = False`. `scripts/run-odoo.py` agrega el directorio de PostgreSQL a la busqueda de DLL de Python 3.14 antes de cargar Odoo y psycopg2. Verificacion CLI: `.venv\Scripts\python.exe scripts\run-odoo.py --version` devuelve `Odoo Server 20.0`.
 
-Arrancar:
+Arrancar Odoo sin bloquear la terminal:
 
 ```powershell
 .\scripts\start-dev.ps1
 ```
 
-En el primer arranque, el script comprueba la conexion y, si `ejrf_dev` existe pero aun no tiene el esquema Odoo, instala `base` y `ejrf_core` unicamente en esa base. Luego arranca el servidor. Abrir <http://localhost:8069>. Validado en este entorno: base inicializada, `ejrf_core` instalado, addons propios detectados en el registro de Odoo y `/web/login` responde HTTP 200.
+El script comprueba PostgreSQL, inicializa `base` y `ejrf_core` solamente si `ejrf_dev` aun no tiene el esquema Odoo, y despues inicia el servidor en segundo plano. Espera hasta 90 segundos a que `/web/login` responda HTTP 200; al quedar listo, devuelve el control de la terminal e informa el PID. Si ya hay una instancia e-JRfacture respondiendo, no inicia una duplicada. Si otro proceso ocupa el puerto 8069, muestra un error explicito.
+
+Abrir <http://localhost:8069>. Los logs estan en `logs/odoo-dev.log`; la salida de consola del proceso se guarda en `logs/odoo-console-out.log` y `logs/odoo-console-error.log`. Para detener el proceso, usa el PID que mostro el script: `Stop-Process -Id <PID>`.
 
 Actualizar un modulo propio, con el servidor detenido:
 

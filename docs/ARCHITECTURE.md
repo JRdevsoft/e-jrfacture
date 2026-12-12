@@ -32,9 +32,20 @@ Las dependencias deben ser aciclicas y minimas. Los modulos no deben duplicar mo
 ## Separacion frontend/backend
 
 - `ejrf_commerce` contiene y extiende logica comercial server-side.
-- `ejrf_ui` usa OWL y `web.assets_backend` para el cliente privado.
-- `ejrf_website` usa QWeb y `web.assets_frontend` para Website y Portal.
+- `ejrf_ui` implementa la aplicacion privada OWL y registra sus recursos en `web.assets_backend`.
+- `ejrf_website` usa controladores HTTP y QWeb server-side, con `web.assets_frontend`, para contenido publico y Portal.
+- Website publico no es una SPA: el HTML inicial debe ser indexable y estable. OWL se reserva para interacciones puntuales que aporten valor.
 - Ningun calculo fiscal, contable o de seguridad debe depender del navegador.
+
+## Perfil, onboarding y marca
+
+- `res.company` es la fuente del perfil de cada negocio; no se crea un modelo paralelo de empresa.
+- Se reutilizan `res.company` y `res.partner` para nombre legal, logo, datos de contacto y colores estandar. Los campos e-JRfacture se limitan a nombre comercial, descripcion, mensaje breve, WhatsApp, tipo de negocio, capacidades y estado del onboarding.
+- El perfil y el onboarding se leen/escriben para `env.company`, respetando acceso de lectura/escritura y restringiendo cambios a `base.group_system`.
+- Las capacidades se guardan como un objeto JSON de claves controladas, extensible por addons. Los clientes no determinan permisos ni reglas del servidor.
+- Los colores son hexadecimales de seis digitos validados; la interfaz elige texto de contraste para el color principal.
+- `ejrf_ui` ofrece un asistente OWL breve y un panel con conteos reales solo cuando el usuario tiene acceso a los modelos. Las funciones aun no implementadas se muestran como proximas etapas y no como enlaces activos.
+- La pagina publica de desarrollo se sirve desde `/ejrfacture` con QWeb; sus textos y estilo usan la identidad de la compania asociada al Website.
 
 ## Estrategia SaaS y tenants
 

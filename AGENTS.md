@@ -7,6 +7,8 @@
 - Reuse standard Odoo models; do not duplicate them without a documented technical reason.
 - Do not invent Dominican DGII or e-CF rules. Use current official documentation when that work is authorized.
 - Keep the business UX extremely simple and understandable to non-technical users.
+- Toda funcionalidad nueva debe evaluarse desde la perspectiva de un usuario que no conoce Odoo ni contabilidad.
+- No exponer funcionalidad avanzada simplemente porque Odoo la tenga disponible; mostrarla solo cuando aporte valor al perfil del negocio.
 - Test changes using the available project environment and report what was actually tested.
 - Do not access, alter, or delete databases other than the explicitly designated `ejrf_dev` development database.
 - Before beginning an operation, review the latest repository state and do not repeat tasks already verified.

@@ -1,0 +1,203 @@
+.ejrf_public_home {
+    --ejrf-primary: #2457d6;
+    --ejrf-secondary: #0d9488;
+    --ejrf-primary-contrast: #fff;
+    --ejrf-ink: #172033;
+    --ejrf-muted: #64748b;
+
+    color: var(--ejrf-ink);
+
+    .ejrf_public_hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 36rem;
+        padding: clamp(2rem, 6vw, 5rem) 0;
+        background:
+            radial-gradient(ellipse at 82% 28%, rgba(13, 148, 136, 0.12), transparent 35%),
+            linear-gradient(135deg, #f8fafc, #eef3fb);
+
+        > .container {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    .ejrf_public_brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.1rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+    }
+
+    .ejrf_public_logo,
+    .ejrf_public_mark {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.9rem;
+        object-fit: contain;
+    }
+
+    .ejrf_public_mark {
+        display: grid;
+        place-items: center;
+        color: var(--ejrf-primary-contrast);
+        background: var(--ejrf-primary);
+        font-size: 1.4rem;
+        font-weight: 800;
+    }
+
+    .ejrf_public_copy {
+        max-width: 46rem;
+        padding: clamp(5rem, 11vw, 9rem) 0 3rem;
+
+        h1 {
+            margin: 0 0 1.25rem;
+            font-size: clamp(2.6rem, 7vw, 5.5rem);
+            font-weight: 760;
+            letter-spacing: -0.065em;
+            line-height: 1.02;
+        }
+
+        p {
+            max-width: 38rem;
+            margin: 0 0 1.75rem;
+            color: var(--ejrf-muted);
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            line-height: 1.7;
+        }
+    }
+
+    .ejrf_public_eyebrow {
+        display: inline-block;
+        margin-bottom: 1rem;
+        color: var(--ejrf-secondary);
+        font-size: 0.78rem;
+        font-weight: 760;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .ejrf_public_button {
+        display: inline-flex;
+        min-height: 3rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.4rem;
+        border-radius: 0.8rem;
+        color: var(--ejrf-primary-contrast);
+        background: var(--ejrf-primary);
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--ejrf-primary-contrast);
+            filter: brightness(0.95);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--ejrf-secondary);
+            outline-offset: 3px;
+        }
+    }
+
+    .ejrf_public_orbit {
+        position: absolute;
+        z-index: -1;
+        border: 1px solid rgba(36, 87, 214, 0.15);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .ejrf_public_orbit_one {
+        top: 10%;
+        right: -9rem;
+        width: 34rem;
+        height: 34rem;
+    }
+
+    .ejrf_public_orbit_two {
+        top: 21%;
+        right: -3rem;
+        width: 22rem;
+        height: 22rem;
+        border-color: rgba(13, 148, 136, 0.2);
+    }
+
+    .ejrf_public_intro {
+        padding: clamp(4rem, 8vw, 7rem) 0;
+        text-align: center;
+
+        .container {
+            max-width: 56rem;
+        }
+
+        h2 {
+            margin: 0 auto 1rem;
+            font-size: clamp(1.9rem, 4vw, 3.2rem);
+            font-weight: 730;
+            letter-spacing: -0.045em;
+            line-height: 1.15;
+        }
+
+        p {
+            margin: 0;
+            color: var(--ejrf-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+    }
+
+    .ejrf_public_footer {
+        padding: 1.5rem 0;
+        border-top: 1px solid #e2e8f0;
+        color: var(--ejrf-muted);
+        font-size: 0.9rem;
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        span:first-child {
+            color: var(--ejrf-ink);
+            font-weight: 680;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .ejrf_public_hero {
+            min-height: 34rem;
+        }
+
+        .ejrf_public_copy {
+            padding: 6rem 0 2rem;
+        }
+
+        .ejrf_public_orbit_one {
+            top: 30%;
+            right: -23rem;
+        }
+
+        .ejrf_public_orbit_two {
+            top: 40%;
+            right: -16rem;
+        }
+
+        .ejrf_public_footer .container {
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

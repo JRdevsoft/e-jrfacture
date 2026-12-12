@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="public_homepage" name="e-JRfacture Business Homepage">
+        <t t-call="website.layout">
+            <main id="wrap" class="oe_structure ejrf_public_home"
+                t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (primary_color, secondary_color, primary_contrast)">
+                <section class="ejrf_public_hero">
+                    <div class="container">
+                        <div class="ejrf_public_brand">
+                            <img t-if="has_custom_logo"
+                                t-att-src="'/web/image/res.company/%s/logo' % company.id"
+                                t-att-alt="business_name"
+                                class="ejrf_public_logo"
+                                loading="eager"/>
+                            <span t-else="" class="ejrf_public_mark" aria-hidden="true">e</span>
+                            <span t-out="business_name"/>
+                        </div>
+                        <div class="ejrf_public_copy">
+                            <span class="ejrf_public_eyebrow">Una forma más sencilla de trabajar</span>
+                            <h1 t-out="business_tagline"/>
+                            <p t-if="business_description" t-out="business_description"/>
+                            <p t-else="">Conoce nuestro negocio y descubre cómo podemos ayudarte.</p>
+                            <a class="ejrf_public_button" href="#conocenos">Conoce más</a>
+                        </div>
+                        <div class="ejrf_public_orbit ejrf_public_orbit_one" aria-hidden="true"/>
+                        <div class="ejrf_public_orbit ejrf_public_orbit_two" aria-hidden="true"/>
+                    </div>
+                </section>
+                <section id="conocenos" class="ejrf_public_intro">
+                    <div class="container">
+                        <span class="ejrf_public_eyebrow">Cercanía y confianza</span>
+                        <h2>Un negocio pensado para atenderte mejor.</h2>
+                        <p t-if="business_description" t-out="business_description"/>
+                        <p t-else="">Estamos preparando una experiencia clara y cercana para nuestros clientes.</p>
+                    </div>
+                </section>
+                <footer class="ejrf_public_footer">
+                    <div class="container">
+                        <span t-out="business_name"/>
+                        <span>Una experiencia hecha para personas.</span>
+                    </div>
+                </footer>
+            </main>
+        </t>
+    </template>
+</odoo>
