@@ -544,6 +544,267 @@
         background: var(--ejrf-secondary);
     }
 
+    .ejrf_nav {
+        display: flex;
+        max-width: 100%;
+        gap: 0.35rem;
+        overflow-x: auto;
+    }
+
+    .ejrf_nav_button {
+        min-height: 2.5rem;
+        padding: 0.55rem 0.75rem;
+        border: 0;
+        border-radius: 0.65rem;
+        color: var(--ejrf-muted);
+        background: transparent;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .ejrf_nav_button.is_active {
+        color: var(--ejrf-primary);
+        background: #eef2ff;
+        font-weight: 700;
+    }
+
+    .ejrf_workspace {
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    .ejrf_workspace_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+
+        h1 {
+            margin: 0;
+        }
+    }
+
+    .ejrf_search input,
+    .ejrf_document_card input,
+    .ejrf_simple_form input,
+    .ejrf_simple_form select,
+    .ejrf_simple_form textarea {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--ejrf-border);
+        border-radius: 0.65rem;
+        background: #fff;
+    }
+
+    .ejrf_master_detail {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+        gap: 1rem;
+    }
+
+    .ejrf_list,
+    .ejrf_card_grid,
+    .ejrf_document_list {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+    }
+
+    .ejrf_list_item,
+    .ejrf_article_card,
+    .ejrf_document_item,
+    .ejrf_simple_form,
+    .ejrf_document_card {
+        border: 1px solid var(--ejrf-border);
+        border-radius: 0.85rem;
+        background: #fff;
+    }
+
+    .ejrf_list_item {
+        display: grid;
+        padding: 1rem;
+        gap: 0.25rem;
+
+        span {
+            color: var(--ejrf-muted);
+        }
+    }
+
+    .ejrf_card_grid {
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+
+    .ejrf_article_card {
+        display: grid;
+        min-height: 8.5rem;
+        align-content: start;
+        padding: 1rem;
+        gap: 0.45rem;
+
+        > span:last-child {
+            color: var(--ejrf-muted);
+        }
+    }
+
+    .ejrf_article_type {
+        color: var(--ejrf-secondary);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .ejrf_simple_form {
+        display: grid;
+        align-content: start;
+        padding: 1.25rem;
+        gap: 0.85rem;
+
+        label {
+            display: grid;
+            gap: 0.4rem;
+            color: var(--ejrf-ink);
+            font-size: 0.85rem;
+            font-weight: 650;
+        }
+    }
+
+    .ejrf_form_row,
+    .ejrf_line_inputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .ejrf_checkbox {
+        display: flex !important;
+        align-items: center;
+        gap: 0.5rem;
+
+        input {
+            width: 1.1rem;
+            min-height: auto;
+        }
+    }
+
+    .ejrf_document_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .ejrf_document_card {
+        display: grid;
+        padding: 1.25rem;
+        gap: 0.85rem;
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    .ejrf_partner_results,
+    .ejrf_product_results {
+        display: grid;
+        max-height: 14rem;
+        gap: 0.45rem;
+        overflow-y: auto;
+
+        button {
+            display: grid;
+            padding: 0.75rem;
+            border: 1px solid var(--ejrf-border);
+            border-radius: 0.65rem;
+            color: var(--ejrf-ink);
+            background: #fff;
+            text-align: left;
+
+            &.is_selected {
+                border-color: var(--ejrf-primary);
+                background: #eef2ff;
+            }
+        }
+    }
+
+    .ejrf_partner_results button span,
+    .ejrf_product_results button span {
+        color: var(--ejrf-muted);
+    }
+
+    .ejrf_selected {
+        margin: 0;
+        color: var(--ejrf-ink) !important;
+    }
+
+    .ejrf_line_inputs {
+        grid-template-columns: 6rem minmax(8rem, 1fr) auto;
+        align-items: end;
+
+        label {
+            display: grid;
+            gap: 0.4rem;
+        }
+    }
+
+    .ejrf_totals dl {
+        display: grid;
+        margin: 0;
+
+        div {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--ejrf-border);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 650;
+        }
+
+        .ejrf_total {
+            font-size: 1.15rem;
+        }
+    }
+
+    .ejrf_document_line {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 0.5rem;
+
+        button {
+            width: 2rem;
+            height: 2rem;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f5f9;
+            cursor: pointer;
+        }
+    }
+
+    .ejrf_full {
+        width: 100%;
+    }
+
+    .ejrf_empty_inline {
+        color: var(--ejrf-muted);
+    }
+
+    .ejrf_document_item {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1fr 1fr auto;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+
+        span {
+            color: var(--ejrf-muted);
+        }
+    }
+
     @media (max-width: 767.98px) {
         padding: 1rem;
 
@@ -575,6 +836,40 @@
 
         .ejrf_dashboard_header {
             align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .ejrf_nav {
+            width: 100%;
+        }
+
+        .ejrf_master_detail,
+        .ejrf_document_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ejrf_card_grid,
+        .ejrf_quick_grid,
+        .ejrf_metrics {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ejrf_form_row,
+        .ejrf_line_inputs {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ejrf_line_inputs .ejrf_button {
+            width: 100%;
+        }
+
+        .ejrf_document_item {
+            grid-template-columns: 1fr auto;
+            align-items: start;
+        }
+
+        .ejrf_document_item span {
+            grid-column: 1;
         }
 
         .ejrf_dashboard_content {

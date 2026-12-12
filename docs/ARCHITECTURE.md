@@ -47,6 +47,16 @@ Las dependencias deben ser aciclicas y minimas. Los modulos no deben duplicar mo
 - `ejrf_ui` ofrece un asistente OWL breve y un panel con conteos reales solo cuando el usuario tiene acceso a los modelos. Las funciones aun no implementadas se muestran como proximas etapas y no como enlaces activos.
 - La pagina publica de desarrollo se sirve desde `/ejrfacture` con QWeb; sus textos y estilo usan la identidad de la compania asociada al Website.
 
+## Flujo comercial simplificado
+
+- `ejrf_commerce` reutiliza `res.partner`, `product.template`, `product.product`, `sale.order` y `sale.order.line`; no crea documentos comerciales paralelos.
+- Las operaciones privadas se exponen mediante metodos RPC validados en el backend. La interfaz OWL presenta estos metodos sin duplicar el motor de calculo de Odoo.
+- Los totales e impuestos se leen de los registros nativos de `sale.order` y `sale.order.line`; el navegador solo presenta los valores calculados por el servidor.
+- Las cotizaciones se confirman con `sale.order.action_confirm()`. No se crean facturas ni movimientos fiscales en esta fase.
+- La venta rapida reutiliza `sale.order` y usa un unico contacto controlado por compania llamado "Consumidor final" cuando no se selecciona cliente.
+- Los listados buscan remotamente en el servidor con limite acotado. Las operaciones comprueban compania activa, permiso de lectura/escritura y acceso a los modelos nativos.
+- El catalogo publico no se instala en esta fase. Los campos de publicacion web no se exponen hasta que `website_sale` sea una necesidad real.
+
 ## Estrategia SaaS y tenants
 
 El modelo objetivo utiliza una base de datos independiente de Odoo por tenant. Dentro de un tenant, Odoo puede gestionar varias empresas y sucursales. El entorno local inicial puede usar una sola base de desarrollo.

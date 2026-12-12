@@ -5,7 +5,7 @@
     "category": "Services",
     "license": "LGPL-3",
     "author": "e-JRfacture",
-    "depends": ["web", "ejrf_core"],
+    "depends": ["web", "ejrf_core", "ejrf_commerce"],
     "data": [],
     "demo": [],
     "assets": {},

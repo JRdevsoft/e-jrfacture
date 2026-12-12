@@ -5,8 +5,10 @@
     "category": "Sales",
     "license": "LGPL-3",
     "author": "e-JRfacture",
-    "depends": ["sale", "ejrf_core"],
-    "data": [],
+    "depends": ["sale_management", "ejrf_core"],
+    "data": [
+        "security/security.xml",
+    ],
     "demo": [],
     "installable": True,
     "application": False,

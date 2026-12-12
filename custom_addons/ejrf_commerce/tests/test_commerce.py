@@ -1,0 +1,127 @@
+from odoo import Command
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestEjrfCommerce(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.company = self.env.company
+
+    def test_quick_contacts_search_and_company_safety(self):
+        partner = self.env["res.partner"].ejrf_create_quick_contact({
+            "name": "Cliente QA Commerce",
+            "company_type": "company",
+            "phone": "8095551234",
+            "email": "cliente.qa@example.test",
+        })
+        self.assertEqual(partner["name"], "Cliente QA Commerce")
+
+        found = self.env["res.partner"].ejrf_search_contacts("8095551234", 10)
+        self.assertTrue(any(item["id"] == partner["id"] for item in found))
+
+    def test_product_and_service_are_native_templates(self):
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Producto QA",
+            "type": "consu",
+            "code": "QA-P",
+            "price": 2500,
+        })
+        service = self.env["product.template"].ejrf_create_article({
+            "name": "Servicio QA",
+            "type": "service",
+            "code": "QA-S",
+            "price": 500,
+        })
+        self.assertFalse(product["type"] == "service")
+        self.assertEqual(service["type"], "service")
+        self.assertEqual(product["price"], 2500)
+        self.assertEqual(service["price"], 500)
+
+    def test_quote_uses_sale_models_calculates_and_confirms(self):
+        partner = self.env["res.partner"].ejrf_create_quick_contact({
+            "name": "Cliente Cotización QA",
+        })
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Cable QA",
+            "type": "consu",
+            "price": 500,
+        })
+        order = self.env["sale.order"].ejrf_create_document({
+            "partner_id": partner["id"],
+            "quick_sale": False,
+            "lines": [{
+                "product_id": product["product_id"],
+                "quantity": 2,
+                "price": 500,
+            }],
+        })
+        record = self.env["sale.order"].browse(order["id"])
+        self.assertEqual(record.partner_id.id, partner["id"])
+        self.assertEqual(record.order_line.product_id.id, product["product_id"])
+        self.assertEqual(record.amount_untaxed, 1000)
+
+        confirmed = self.env["sale.order"].ejrf_confirm(order["id"])
+        record.invalidate_recordset()
+        self.assertEqual(record.state, "sale")
+        self.assertEqual(confirmed["state"], "sale")
+
+    def test_quick_sale_creates_single_consumer_final_contact(self):
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Venta rápida QA",
+            "type": "service",
+            "price": 100,
+        })
+        first = self.env["sale.order"].ejrf_create_document({
+            "quick_sale": True,
+            "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 100}],
+        })
+        second = self.env["sale.order"].ejrf_create_document({
+            "quick_sale": True,
+            "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 100}],
+        })
+        first_record = self.env["sale.order"].browse(first["id"])
+        second_record = self.env["sale.order"].browse(second["id"])
+        self.assertEqual(first_record.partner_id.id, second_record.partner_id.id)
+        self.assertEqual(first_record.partner_id.name, "Consumidor final")
+
+    def test_regular_user_cannot_create_or_confirm_without_sale_permission(self):
+        regular = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Usuario comercio sin permisos",
+            "login": "ejrf-commerce-no-permission",
+            "company_id": self.company.id,
+            "company_ids": [Command.set([self.company.id])],
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+        })
+        with self.assertRaises(AccessError):
+            self.env["sale.order"].with_user(regular).ejrf_create_document({
+                "quick_sale": True,
+                "lines": [],
+            })
+
+    def test_missing_client_or_line_is_human_validation(self):
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].ejrf_create_document({
+                "quick_sale": False,
+                "lines": [],
+            })
+
+    def test_partner_from_another_company_is_rejected(self):
+        other_company = self.env["res.company"].create({"name": "Otra compañía QA"})
+        other_partner = self.env["res.partner"].with_company(other_company).create({
+            "name": "Cliente otra compañía",
+            "is_company": True,
+            "company_id": other_company.id,
+        })
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Artículo multiempresa QA",
+            "type": "consu",
+            "price": 100,
+        })
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].ejrf_create_document({
+                "partner_id": other_partner.id,
+                "quick_sale": False,
+                "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 100}],
+            })

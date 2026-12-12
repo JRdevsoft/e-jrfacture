@@ -26,6 +26,31 @@ export class EjrfMain extends Component {
             step: 0,
             metrics: [],
             recentActivity: [],
+            view: "dashboard",
+            commerce: {
+                salesToday: 0,
+                pendingQuotes: 0,
+                clients: 0,
+                articles: 0,
+                recent: [],
+                currency: "",
+                symbol: "",
+            },
+            clientQuery: "",
+            clients: [],
+            clientForm: {name: "", company_type: "person", phone: "", email: "", street: "", city: "", notes: ""},
+            productQuery: "",
+            products: [],
+            productForm: {name: "", type: "consu", code: "", price: 0, description: ""},
+            partnerSearch: "",
+            partnerResults: [],
+            selectedPartner: false,
+            documentLines: [],
+            documentId: false,
+            documentLine: {product_id: 0, quantity: 1, price: 0},
+            documentTotals: {subtotal: 0, tax: 0, total: 0, currency: "", symbol: ""},
+            recentDocuments: [],
+            quickSale: false,
             profile: {
                 trade_name: "",
                 description: "",
@@ -108,6 +133,7 @@ export class EjrfMain extends Component {
                 );
                 this.state.metrics = dashboard.metrics;
                 this.state.recentActivity = dashboard.recent_activity;
+                await this.loadCommerceDashboard();
             }
         } catch (error) {
             console.error("Could not load the e-JRfacture workspace.", error);
@@ -235,6 +261,267 @@ export class EjrfMain extends Component {
             this.notification.add(_t("No pudimos abrir tus clientes. Inténtalo nuevamente."), {
                 type: "danger",
             });
+        }
+    }
+
+    openCommerceView(view) {
+        this.state.view = view;
+        this.state.error = "";
+        if (view === "clients") {
+            this.searchClients();
+        } else if (view === "products") {
+            this.searchProducts();
+        } else if (view === "quotation" || view === "quick_sale") {
+            this.state.quickSale = view === "quick_sale";
+            this.startDocument(view === "quick_sale");
+        } else if (view === "documents") {
+            this.loadRecentDocuments();
+        } else if (view === "dashboard") {
+            this.loadCommerceDashboard();
+        }
+    }
+
+    async loadCommerceDashboard() {
+        try {
+            const data = await this.orm.call("sale.order", "ejrf_dashboard", []);
+            this.state.commerce = {
+                salesToday: data.sales_today,
+                pendingQuotes: data.pending_quotes,
+                clients: data.clients,
+                articles: data.articles,
+                recent: data.recent,
+                currency: data.currency,
+                symbol: data.symbol,
+            };
+        } catch (error) {
+            console.error("Could not load commerce dashboard data.", error);
+        }
+    }
+
+    async searchClients() {
+        try {
+            this.state.clients = await this.orm.call(
+                "res.partner",
+                "ejrf_search_contacts",
+                [this.state.clientQuery, 30]
+            );
+        } catch (error) {
+            this.state.error = _t("No pudimos buscar los clientes.");
+        }
+    }
+
+    async createClient() {
+        if (!this.state.clientForm.name.trim()) {
+            this.state.error = _t("Escribe el nombre del cliente.");
+            return;
+        }
+        try {
+            const record = await this.orm.call(
+                "res.partner",
+                "ejrf_create_quick_contact",
+                [this.state.clientForm]
+            );
+            this.state.clientForm = {name: "", company_type: "person", phone: "", email: "", street: "", city: "", notes: ""};
+            this.notification.add(_t("Cliente creado correctamente."), {type: "success"});
+            await this.searchClients();
+            if (this.state.partnerSearch) {
+                this.state.selectedPartner = record;
+            }
+        } catch (error) {
+            console.error("Could not create quick client.", error);
+            this.state.error = _t("No pudimos crear el cliente.");
+        }
+    }
+
+    async searchPartners() {
+        try {
+            this.state.partnerResults = await this.orm.call(
+                "res.partner",
+                "ejrf_search_contacts",
+                [this.state.partnerSearch, 10]
+            );
+        } catch (error) {
+            this.state.error = _t("No pudimos buscar clientes.");
+        }
+    }
+
+    selectPartner(partner) {
+        this.state.selectedPartner = partner;
+        this.state.partnerResults = [];
+    }
+
+    async searchProducts() {
+        try {
+            this.state.products = await this.orm.call(
+                "product.template",
+                "ejrf_search_articles",
+                [this.state.productQuery, 30]
+            );
+        } catch (error) {
+            this.state.error = _t("No pudimos buscar productos o servicios.");
+        }
+    }
+
+    async createProduct() {
+        if (!this.state.productForm.name.trim()) {
+            this.state.error = _t("Escribe el nombre del artículo.");
+            return;
+        }
+        try {
+            await this.orm.call(
+                "product.template",
+                "ejrf_create_article",
+                [this.state.productForm]
+            );
+            this.state.productForm = {name: "", type: "consu", code: "", price: 0, description: ""};
+            this.notification.add(_t("Artículo creado correctamente."), {type: "success"});
+            await this.searchProducts();
+        } catch (error) {
+            console.error("Could not create product or service.", error);
+            this.state.error = _t("No pudimos crear el artículo.");
+        }
+    }
+
+    startDocument(quick) {
+        this.state.quickSale = quick;
+        this.state.selectedPartner = false;
+        this.state.partnerSearch = "";
+        this.state.partnerResults = [];
+        this.state.documentLines = [];
+        this.state.documentId = false;
+        this.state.documentLine = {product_id: 0, quantity: 1, price: 0};
+        this.state.productQuery = "";
+        this.state.products = [];
+        this.state.documentTotals = {subtotal: 0, tax: 0, total: 0, currency: "", symbol: ""};
+    }
+
+    async searchDocumentProducts() {
+        await this.searchProducts();
+    }
+
+    selectDocumentProduct(product) {
+        this.state.documentLine = {
+            product_id: product.product_id,
+            quantity: 1,
+            price: product.price,
+        };
+    }
+
+    addDocumentLine() {
+        if (!this.state.documentLine.product_id) {
+            this.state.error = _t("Selecciona un producto o servicio.");
+            return;
+        }
+        if (Number(this.state.documentLine.quantity) <= 0) {
+            this.state.error = _t("La cantidad debe ser mayor que cero.");
+            return;
+        }
+        const product = this.state.products.find((item) => item.product_id === this.state.documentLine.product_id);
+        this.state.documentLines.push({
+            product_id: this.state.documentLine.product_id,
+            name: product ? product.name : _t("Artículo"),
+            quantity: Number(this.state.documentLine.quantity),
+            price: Number(this.state.documentLine.price),
+        });
+        this.state.documentLine = {product_id: 0, quantity: 1, price: 0};
+        this.state.error = "";
+        this.refreshDocumentTotals();
+    }
+
+    removeDocumentLine(index) {
+        this.state.documentLines.splice(index, 1);
+        this.refreshDocumentTotals();
+    }
+
+    removeDocumentLineByProduct(productId) {
+        const index = this.state.documentLines.findIndex((line) => line.product_id === productId);
+        if (index >= 0) {
+            this.removeDocumentLine(index);
+        }
+    }
+
+    refreshDocumentTotals() {
+        const subtotal = this.state.documentLines.reduce(
+            (sum, line) => sum + line.quantity * line.price,
+            0
+        );
+        this.state.documentTotals.subtotal = subtotal;
+        this.state.documentTotals.tax = 0;
+        this.state.documentTotals.total = subtotal;
+        this.state.documentTotals.symbol = this.state.commerce.symbol;
+        this.state.documentTotals.currency = this.state.commerce.currency;
+    }
+
+    async saveDocument(confirm) {
+        if (!this.state.quickSale && !this.state.selectedPartner) {
+            this.state.error = _t("Selecciona un cliente para continuar.");
+            return;
+        }
+        if (!this.state.documentLines.length) {
+            this.state.error = _t("Agrega al menos un producto o servicio.");
+            return;
+        }
+        try {
+            let order;
+            let confirmed = false;
+            if (confirm && this.state.documentId) {
+                order = await this.orm.call("sale.order", "ejrf_confirm", [this.state.documentId]);
+                confirmed = true;
+            } else {
+                order = await this.orm.call("sale.order", "ejrf_create_document", [{
+                    partner_id: this.state.selectedPartner ? this.state.selectedPartner.id : 0,
+                    quick_sale: this.state.quickSale,
+                    lines: this.state.documentLines,
+                }]);
+                this.state.documentId = order.id;
+                if (confirm) {
+                    order = await this.orm.call("sale.order", "ejrf_confirm", [order.id]);
+                    confirmed = true;
+                }
+            }
+            if (confirmed) {
+                this.state.documentTotals = {
+                    subtotal: order.subtotal,
+                    tax: order.tax,
+                    total: order.total,
+                    currency: order.currency,
+                    symbol: order.symbol,
+                };
+                this.notification.add(_t("Venta confirmada correctamente."), {type: "success"});
+            } else {
+                this.state.documentTotals = {
+                    subtotal: order.subtotal,
+                    tax: order.tax,
+                    total: order.total,
+                    currency: order.currency,
+                    symbol: order.symbol,
+                };
+                this.notification.add(_t("Cotización guardada correctamente."), {type: "success"});
+            }
+            await this.loadCommerceDashboard();
+        } catch (error) {
+            console.error("Could not save or confirm the document.", error);
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    humanizeCommerceError(error) {
+        const message = error && (error.data ? error.data.message : error.message);
+        if (message && /AccessError|permission|permiso/i.test(message)) {
+            return _t("No tienes permiso para realizar esta operación.");
+        }
+        return _t("No pudimos guardar la operación. Revisa los datos e inténtalo nuevamente.");
+    }
+
+    async loadRecentDocuments() {
+        try {
+            this.state.recentDocuments = await this.orm.call(
+                "sale.order",
+                "ejrf_recent_documents",
+                [20]
+            );
+        } catch (error) {
+            this.state.error = _t("No pudimos consultar las cotizaciones y ventas.");
         }
     }
 }

@@ -28,6 +28,15 @@ La persona usuaria debe poder avanzar en su trabajo sin aprender Odoo ni contabi
 
 No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consulta real; si una funcion o modelo no esta disponible, indicar que llegara en otra etapa.
 
+## Operaciones comerciales
+
+- Los contactos se buscan por nombre, telefono o email y se crean desde formularios cortos dentro del flujo.
+- Los productos y servicios usan un catalogo sencillo; el usuario no necesita conocer tipos internos de Odoo.
+- Cotizar y vender muestran cliente, articulos, cantidad, precio, subtotal, impuestos y total. Los totales proceden de `sale.order`.
+- La venta rapida evita pasos innecesarios y puede usar Consumidor final.
+- Las acciones confirmadas explican el resultado con lenguaje humano y conservan el acceso a cotizaciones y ventas recientes.
+- Las acciones futuras de facturacion, pagos, DGII y e-CF permanecen fuera de los accesos disponibles.
+
 ## Website publico
 
 El contenido indexable debe renderizarse con QWeb en el servidor. OWL se reserva para islas interactivas; no convertir el Website en una SPA.
