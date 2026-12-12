@@ -37,6 +37,14 @@ No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consul
 - Las acciones confirmadas explican el resultado con lenguaje humano y conservan el acceso a cotizaciones y ventas recientes.
 - Las acciones futuras de facturacion, pagos, DGII y e-CF permanecen fuera de los accesos disponibles.
 
+## Facturacion y cobros
+
+- Desde una venta confirmada se ofrece "Facturar". La factura queda emitida y publicada usando el flujo contable de Odoo.
+- Desde una factura pendiente se ofrece "Registrar cobro". El usuario elige monto y un metodo configurado en efectivo o banco.
+- Los valores visibles son Total, Pagado y Pendiente, provenientes de la factura real.
+- Los pagos parciales conservan el residual en cuentas por cobrar. Los filtros permiten todas, pendientes, parciales y vencidas.
+- Los estados usan lenguaje simple: Pendiente, Parcialmente cobrada, Cobrada y Vencida.
+
 ## Website publico
 
 El contenido indexable debe renderizarse con QWeb en el servidor. OWL se reserva para islas interactivas; no convertir el Website en una SPA.

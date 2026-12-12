@@ -125,3 +125,69 @@ class TestEjrfCommerce(TransactionCase):
                 "quick_sale": False,
                 "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 100}],
             })
+
+    def test_sale_invoice_partial_and_full_payment(self):
+        partner = self.env["res.partner"].ejrf_create_quick_contact({
+            "name": "Cliente factura QA",
+        })
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Servicio facturable QA",
+            "type": "service",
+            "price": 1000,
+        })
+        order = self.env["sale.order"].ejrf_create_document({
+            "partner_id": partner["id"],
+            "quick_sale": False,
+            "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 1000}],
+        })
+        confirmed = self.env["sale.order"].ejrf_confirm(order["id"])
+        invoice = self.env["sale.order"].ejrf_invoice_sale(order["id"])
+        move = self.env["account.move"].browse(invoice["id"])
+        self.assertEqual(move.state, "posted")
+        self.assertEqual(move.move_type, "out_invoice")
+        self.assertEqual(move.company_id.id, self.company.id)
+        self.assertEqual(move.amount_total, confirmed["total"])
+
+        journal = self.env["account.journal"].search([
+            ("company_id", "=", self.company.id),
+            ("type", "=", "cash"),
+            ("active", "=", True),
+        ], limit=1)
+        if not journal:
+            journal = self.env["account.journal"].create({
+                "name": "Caja QA Mandato 03",
+                "type": "cash",
+                "code": "QAC03",
+                "company_id": self.company.id,
+            })
+        partial = self.env["account.move"].ejrf_register_payment(invoice["id"], 400, journal.id)
+        self.assertEqual(partial["payment_state"], "partial")
+        self.assertEqual(partial["paid"], 400)
+        self.assertAlmostEqual(partial["pending"], move.amount_residual_signed)
+
+        paid = self.env["account.move"].ejrf_register_payment(invoice["id"], partial["pending"], journal.id)
+        self.assertEqual(paid["payment_state"], "paid")
+        self.assertEqual(paid["pending"], 0)
+
+    def test_receivables_filter_and_partner_balance(self):
+        partner = self.env["res.partner"].ejrf_create_quick_contact({
+            "name": "Cliente por cobrar QA",
+        })
+        product = self.env["product.template"].ejrf_create_article({
+            "name": "Producto por cobrar QA",
+            "type": "consu",
+            "price": 750,
+        })
+        order = self.env["sale.order"].ejrf_create_document({
+            "partner_id": partner["id"],
+            "quick_sale": False,
+            "lines": [{"product_id": product["product_id"], "quantity": 1, "price": 750}],
+        })
+        self.env["sale.order"].ejrf_confirm(order["id"])
+        invoice = self.env["sale.order"].ejrf_invoice_sale(order["id"])
+        receivables = self.env["account.move"].ejrf_receivables("pending")
+        self.assertTrue(any(item["id"] == invoice["id"] for item in receivables))
+
+        balance = self.env["res.partner"].ejrf_partner_balance(partner["id"])
+        self.assertGreaterEqual(balance["open_count"], 1)
+        self.assertGreater(balance["open_total"], 0)

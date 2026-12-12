@@ -805,6 +805,39 @@
         }
     }
 
+    .ejrf_order_detail_grid {
+        display: grid;
+        grid-template-columns: minmax(16rem, 0.9fr) minmax(18rem, 1.1fr);
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .ejrf_order_item {
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--ejrf-primary);
+        }
+    }
+
+    .ejrf_invoice_summary {
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.85rem;
+        border-radius: 0.7rem;
+        background: #f8fafc;
+    }
+
+    .ejrf_filter_row {
+        display: flex;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+    }
+
+    .ejrf_receivable_item {
+        grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr 0.8fr 0.8fr auto;
+    }
+
     @media (max-width: 767.98px) {
         padding: 1rem;
 
@@ -846,6 +879,15 @@
         .ejrf_master_detail,
         .ejrf_document_grid {
             grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ejrf_order_detail_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ejrf_receivable_item,
+        .ejrf_order_item {
+            grid-template-columns: 1fr auto;
         }
 
         .ejrf_card_grid,

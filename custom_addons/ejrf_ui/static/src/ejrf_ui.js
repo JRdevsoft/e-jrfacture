@@ -30,12 +30,23 @@ export class EjrfMain extends Component {
             commerce: {
                 salesToday: 0,
                 pendingQuotes: 0,
+                pendingInvoices: 0,
+                receivable: 0,
+                collectionsToday: 0,
                 clients: 0,
                 articles: 0,
                 recent: [],
                 currency: "",
                 symbol: "",
             },
+            orders: [],
+            selectedOrder: false,
+            invoice: false,
+            paymentMethods: [],
+            paymentAmount: 0,
+            paymentJournalId: 0,
+            receivables: [],
+            receivableFilter: "all",
             clientQuery: "",
             clients: [],
             clientForm: {name: "", company_type: "person", phone: "", email: "", street: "", city: "", notes: ""},
@@ -105,9 +116,6 @@ export class EjrfMain extends Component {
 
     get futureRecommendations() {
         const recommendations = [
-            ["fast_sales", _t("Venta rápida")],
-            ["quotations", _t("Cotizaciones")],
-            ["orders", _t("Pedidos")],
             ["credit_sales", _t("Ventas a crédito")],
             ["inventory", _t("Inventario")],
             ["online_catalog", _t("Catálogo en línea")],
@@ -278,6 +286,10 @@ export class EjrfMain extends Component {
             this.loadRecentDocuments();
         } else if (view === "dashboard") {
             this.loadCommerceDashboard();
+        } else if (view === "orders") {
+            this.loadOrders();
+        } else if (view === "receivables") {
+            this.loadReceivables();
         }
     }
 
@@ -287,6 +299,9 @@ export class EjrfMain extends Component {
             this.state.commerce = {
                 salesToday: data.sales_today,
                 pendingQuotes: data.pending_quotes,
+                pendingInvoices: data.pending_invoices || 0,
+                receivable: data.receivable || 0,
+                collectionsToday: data.collections_today || 0,
                 clients: data.clients,
                 articles: data.articles,
                 recent: data.recent,
@@ -522,6 +537,94 @@ export class EjrfMain extends Component {
             );
         } catch (error) {
             this.state.error = _t("No pudimos consultar las cotizaciones y ventas.");
+        }
+    }
+
+    async loadOrders() {
+        try {
+            this.state.orders = await this.orm.call("sale.order", "ejrf_confirmed_orders", [50]);
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    async openOrder(orderId) {
+        try {
+            this.state.selectedOrder = await this.orm.call("sale.order", "ejrf_order_detail", [orderId]);
+            this.state.invoice = this.state.selectedOrder.invoices && this.state.selectedOrder.invoices[0]
+                ? this.state.selectedOrder.invoices[0]
+                : false;
+            if (this.state.invoice) {
+                await this.loadPaymentMethods();
+                this.state.paymentAmount = this.state.invoice.pending;
+            }
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    async invoiceSelectedOrder() {
+        if (!this.state.selectedOrder) {
+            return;
+        }
+        try {
+            this.state.invoice = await this.orm.call(
+                "sale.order",
+                "ejrf_invoice_sale",
+                [this.state.selectedOrder.id]
+            );
+            this.state.paymentAmount = this.state.invoice.pending;
+            await this.loadPaymentMethods();
+            await this.loadOrders();
+            this.notification.add(_t("Factura emitida correctamente."), {type: "success"});
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    async loadPaymentMethods() {
+        try {
+            this.state.paymentMethods = await this.orm.call("account.move", "ejrf_payment_methods", []);
+            if (this.state.paymentMethods.length && !this.state.paymentJournalId) {
+                this.state.paymentJournalId = this.state.paymentMethods[0].id;
+            }
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    async registerPayment() {
+        if (!this.state.invoice) {
+            this.state.error = _t("Primero emite la factura.");
+            return;
+        }
+        if (!this.state.paymentJournalId) {
+            this.state.error = _t("Configura al menos un método de cobro para continuar.");
+            return;
+        }
+        try {
+            this.state.invoice = await this.orm.call("account.move", "ejrf_register_payment", [
+                this.state.invoice.id,
+                Number(this.state.paymentAmount),
+                Number(this.state.paymentJournalId),
+            ]);
+            this.state.paymentAmount = this.state.invoice.pending;
+            await this.loadCommerceDashboard();
+            this.notification.add(_t("Pago registrado correctamente."), {type: "success"});
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        }
+    }
+
+    async loadReceivables() {
+        try {
+            this.state.receivables = await this.orm.call(
+                "account.move",
+                "ejrf_receivables",
+                [this.state.receivableFilter, 100]
+            );
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
         }
     }
 }

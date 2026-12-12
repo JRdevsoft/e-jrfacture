@@ -55,6 +55,30 @@ class EjrfPartnerCommerce(models.Model):
             "city": record.city or "",
         }
 
+    @api.model
+    def ejrf_partner_balance(self, partner_id):
+        partner = self.browse(int(partner_id))
+        if not partner.exists():
+            raise ValidationError(_("Selecciona un cliente válido."))
+        partner.check_access("read")
+        if partner.company_id and partner.company_id != self.env.company:
+            raise ValidationError(_("Selecciona un cliente de la compañía activa."))
+        moves = self.env["account.move"].search([
+            ("company_id", "=", self.env.company.id),
+            ("partner_id", "=", partner.id),
+            ("move_type", "=", "out_invoice"),
+            ("state", "=", "posted"),
+        ])
+        open_moves = moves.filtered(lambda move: move.payment_state not in ("paid", "reversed"))
+        return {
+            "partner_id": partner.id,
+            "partner_name": partner.name,
+            "open_count": len(open_moves),
+            "open_total": sum(open_moves.mapped("amount_residual_signed")),
+            "currency": self.env.company.currency_id.name,
+            "symbol": self.env.company.currency_id.symbol,
+        }
+
 
 class EjrfProductCommerce(models.Model):
     _inherit = "product.template"
@@ -258,4 +282,94 @@ class EjrfSaleCommerce(models.Model):
             data["recent"] = [record.ejrf_serialize() for record in self.search([
                 ("company_id", "=", company.id)
             ], limit=8, order="date_order desc")]
+        if "account.move" in self.env.registry.models:
+            Move = self.env["account.move"]
+            if Move.has_access("read"):
+                open_moves = Move.search([
+                    ("company_id", "=", company.id),
+                    ("move_type", "=", "out_invoice"),
+                    ("state", "=", "posted"),
+                    ("payment_state", "not in", ["paid", "in_payment", "reversed"]),
+                ])
+                data["pending_invoices"] = len(open_moves)
+                data["receivable"] = sum(open_moves.mapped("amount_residual_signed"))
+        if "account.payment" in self.env.registry.models:
+            Payment = self.env["account.payment"]
+            if Payment.has_access("read"):
+                today = fields.Date.today()
+                data["collections_today"] = sum(Payment.search([
+                    ("company_id", "=", company.id),
+                    ("payment_type", "=", "inbound"),
+                    ("state", "=", "posted"),
+                    ("date", "=", today),
+                ]).mapped("amount"))
         return data
+
+    @api.model
+    def ejrf_confirmed_orders(self, limit=50):
+        if not self.has_access("read"):
+            raise AccessError(_("No tienes permiso para consultar ventas."))
+        company = self.env.company
+        records = self.search([
+            ("company_id", "=", company.id),
+            ("state", "=", "sale"),
+        ], limit=min(max(int(limit), 1), 100), order="date_order desc")
+        result = []
+        for order in records:
+            item = order.ejrf_serialize()
+            invoices = order.invoice_ids
+            item["invoice_count"] = len(invoices)
+            item["invoice_state"] = _("Sin facturar")
+            if invoices:
+                posted = invoices.filtered(lambda move: move.state == "posted")
+                if posted:
+                    unpaid = posted.filtered(lambda move: move.payment_state not in ("paid", "reversed"))
+                    item["invoice_state"] = _("Facturada")
+                    if unpaid:
+                        if any(move.payment_state == "partial" for move in unpaid):
+                            item["invoice_state"] = _("Parcialmente cobrada")
+                        else:
+                            item["invoice_state"] = _("Pendiente de cobro")
+                    else:
+                        item["invoice_state"] = _("Cobrada")
+                else:
+                    item["invoice_state"] = _("Factura en borrador")
+            result.append(item)
+        return result
+
+    @api.model
+    def ejrf_order_detail(self, order_id):
+        order = self.browse(int(order_id))
+        if not order.exists():
+            raise ValidationError(_("La venta no existe."))
+        order.check_access("read")
+        if order.company_id != self.env.company:
+            raise ValidationError(_("No puedes consultar una venta de otra compañía."))
+        data = order.ejrf_serialize()
+        data["invoices"] = [self.env["account.move"].browse(move.id).ejrf_serialize() for move in order.invoice_ids]
+        data["invoice_count"] = len(order.invoice_ids)
+        return data
+
+    @api.model
+    def ejrf_invoice_sale(self, order_id):
+        order = self.browse(int(order_id))
+        if not order.exists():
+            raise ValidationError(_("La venta no existe."))
+        order.check_access("write")
+        if order.company_id != self.env.company:
+            raise ValidationError(_("No puedes facturar una venta de otra compañía."))
+        if order.state != "sale":
+            raise ValidationError(_("Confirma la venta antes de facturarla."))
+        if order.invoice_ids.filtered(lambda move: move.state in ("draft", "posted") and move.move_type == "out_invoice"):
+            invoice = order.invoice_ids.filtered(lambda move: move.move_type == "out_invoice")[:1]
+            return invoice.ejrf_serialize()
+        try:
+            invoices = order._create_invoices()
+        except Exception as error:
+            raise ValidationError(_("La venta no puede facturarse en este momento.")) from error
+        if not invoices:
+            raise ValidationError(_("La venta no puede facturarse en este momento."))
+        invoice = invoices.filtered(lambda move: move.move_type == "out_invoice")[:1] or invoices[:1]
+        if invoice.state == "draft":
+            invoice.action_post()
+        return invoice.ejrf_serialize()

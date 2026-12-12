@@ -183,6 +183,10 @@
                             t-on-click="() => this.openCommerceView('quotation')">Cotizar</button>
                         <button type="button" t-att-class="this.state.view === 'quick_sale' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('quick_sale')">Nueva venta</button>
+                        <button type="button" t-att-class="this.state.view === 'orders' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                            t-on-click="() => this.openCommerceView('orders')">Ventas</button>
+                        <button type="button" t-att-class="this.state.view === 'receivables' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                            t-on-click="() => this.openCommerceView('receivables')">Cobros</button>
                     </nav>
                 </header>
                 <div class="ejrf_dashboard_content">
@@ -217,6 +221,18 @@
                         <article class="ejrf_metric_card">
                             <span class="ejrf_metric_label">Productos / servicios</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.articles"/>
+                        </article>
+                        <article class="ejrf_metric_card">
+                            <span class="ejrf_metric_label">Facturas pendientes</span>
+                            <strong class="ejrf_metric_value" t-out="this.state.commerce.pendingInvoices"/>
+                        </article>
+                        <article class="ejrf_metric_card">
+                            <span class="ejrf_metric_label">Por cobrar</span>
+                            <strong class="ejrf_metric_value" t-out="this.state.commerce.symbol + ' ' + this.state.commerce.receivable.toFixed(2)"/>
+                        </article>
+                        <article class="ejrf_metric_card">
+                            <span class="ejrf_metric_label">Cobros de hoy</span>
+                            <strong class="ejrf_metric_value" t-out="this.state.commerce.symbol + ' ' + this.state.commerce.collectionsToday.toFixed(2)"/>
                         </article>
                     </section>
 
@@ -257,6 +273,20 @@
                                 <span class="ejrf_quick_icon" aria-hidden="true">01</span>
                                 <strong>Productos / servicios</strong>
                                 <span>Consulta y crea artículos.</span>
+                                <span class="ejrf_quick_status">Disponible</span>
+                            </button>
+                            <button type="button" class="ejrf_quick_card is_available"
+                                t-on-click="() => this.openCommerceView('receivables')">
+                                <span class="ejrf_quick_icon" aria-hidden="true">04</span>
+                                <strong>Cobros</strong>
+                                <span>Consulta cuentas por cobrar.</span>
+                                <span class="ejrf_quick_status">Disponible</span>
+                            </button>
+                            <button type="button" class="ejrf_quick_card is_available"
+                                t-on-click="() => this.openCommerceView('orders')">
+                                <span class="ejrf_quick_icon" aria-hidden="true">05</span>
+                                <strong>Ventas</strong>
+                                <span>Factura y cobra ventas confirmadas.</span>
                                 <span class="ejrf_quick_status">Disponible</span>
                             </button>
                             <t t-foreach="this.futureRecommendations"
@@ -415,6 +445,95 @@
                                     <button type="button" class="ejrf_button ejrf_button_primary ejrf_full"
                                         t-on-click="() => this.saveDocument(true)">Confirmar venta</button>
                                 </aside>
+                            </div>
+                        </section>
+                    </t>
+
+                    <t t-if="this.state.view === 'orders'">
+                        <section class="ejrf_workspace">
+                            <header class="ejrf_workspace_header">
+                                <div><span class="ejrf_eyebrow">Ventas confirmadas</span><h1>Pedidos y facturas</h1></div>
+                            </header>
+                            <div class="ejrf_order_detail_grid">
+                                <div class="ejrf_document_list">
+                                    <article t-foreach="this.state.orders" t-as="order" t-key="order.id"
+                                        class="ejrf_document_item ejrf_order_item"
+                                        t-on-click="() => this.openOrder(order.id)">
+                                        <strong t-out="order.name"/>
+                                        <span t-out="order.partner_name"/>
+                                        <span t-out="order.date"/>
+                                        <strong t-out="order.symbol + ' ' + order.total.toFixed(2)"/>
+                                        <span t-out="order.invoice_state"/>
+                                    </article>
+                                </div>
+                                <aside t-if="this.state.selectedOrder" class="ejrf_document_card ejrf_totals">
+                                    <h2 t-out="this.state.selectedOrder.name"/>
+                                    <p><strong t-out="this.state.selectedOrder.partner_name"/></p>
+                                    <div t-foreach="this.state.selectedOrder.lines" t-as="line" t-key="line.id" class="ejrf_document_line">
+                                        <span t-out="line.quantity + ' × ' + line.name"/>
+                                        <strong t-out="line.subtotal.toFixed(2)"/>
+                                    </div>
+                                    <dl>
+                                        <div><dt>Subtotal</dt><dd t-out="this.state.selectedOrder.subtotal.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
+                                        <div><dt>Impuestos</dt><dd t-out="this.state.selectedOrder.tax.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
+                                        <div class="ejrf_total"><dt>Total</dt><dd t-out="this.state.selectedOrder.total.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
+                                    </dl>
+                                    <button t-if="!this.state.invoice" type="button" class="ejrf_button ejrf_button_primary ejrf_full"
+                                        t-on-click="this.invoiceSelectedOrder">Facturar</button>
+                                    <t t-if="this.state.invoice">
+                                        <div class="ejrf_invoice_summary">
+                                            <strong t-out="this.state.invoice.name"/>
+                                            <span t-out="this.state.invoice.payment_state_label"/>
+                                            <span t-out="'Pagado: ' + this.state.invoice.paid.toFixed(2)"/>
+                                            <span t-out="'Pendiente: ' + this.state.invoice.pending.toFixed(2)"/>
+                                        </div>
+                                        <label t-if="this.state.invoice.pending > 0">Monto
+                                            <input type="number" min="0.01" step="0.01" t-model.proxy="this.state.paymentAmount"/>
+                                        </label>
+                                        <label t-if="this.state.invoice.pending > 0">Método
+                                            <select t-model.proxy="this.state.paymentJournalId">
+                                                <option t-foreach="this.state.paymentMethods" t-as="method" t-key="method.id"
+                                                    t-att-value="method.id" t-out="method.name"/>
+                                            </select>
+                                        </label>
+                                        <p t-if="!this.state.paymentMethods.length" class="ejrf_error_message">
+                                            Configura al menos un método de cobro para continuar.
+                                        </p>
+                                        <button t-if="this.state.invoice.pending > 0 &amp;&amp; this.state.paymentMethods.length"
+                                            type="button" class="ejrf_button ejrf_button_primary ejrf_full"
+                                            t-on-click="this.registerPayment">Registrar cobro</button>
+                                    </t>
+                                </aside>
+                            </div>
+                        </section>
+                    </t>
+
+                    <t t-if="this.state.view === 'receivables'">
+                        <section class="ejrf_workspace">
+                            <header class="ejrf_workspace_header">
+                                <div><span class="ejrf_eyebrow">Saldos pendientes</span><h1>Cuentas por cobrar</h1></div>
+                            </header>
+                            <div class="ejrf_filter_row">
+                                <button type="button" t-att-class="this.state.receivableFilter === 'all' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                                    t-on-click="() => { this.state.receivableFilter = 'all'; this.loadReceivables(); }">Todas</button>
+                                <button type="button" t-att-class="this.state.receivableFilter === 'pending' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                                    t-on-click="() => { this.state.receivableFilter = 'pending'; this.loadReceivables(); }">Pendientes</button>
+                                <button type="button" t-att-class="this.state.receivableFilter === 'partial' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                                    t-on-click="() => { this.state.receivableFilter = 'partial'; this.loadReceivables(); }">Parcialmente pagadas</button>
+                                <button type="button" t-att-class="this.state.receivableFilter === 'overdue' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                                    t-on-click="() => { this.state.receivableFilter = 'overdue'; this.loadReceivables(); }">Vencidas</button>
+                            </div>
+                            <div class="ejrf_document_list">
+                                <article t-foreach="this.state.receivables" t-as="invoice" t-key="invoice.id" class="ejrf_document_item ejrf_receivable_item">
+                                    <strong t-out="invoice.partner_name"/>
+                                    <span t-out="invoice.name"/>
+                                    <span t-out="invoice.due_date || 'Sin vencimiento'"/>
+                                    <strong t-out="invoice.symbol + ' ' + invoice.total.toFixed(2)"/>
+                                    <span t-out="'Pagado ' + invoice.paid.toFixed(2)"/>
+                                    <strong t-out="'Pendiente ' + invoice.pending.toFixed(2)"/>
+                                    <span t-out="invoice.overdue ? 'Vencida' : invoice.payment_state_label"/>
+                                </article>
+                                <p t-if="!this.state.receivables.length" class="ejrf_empty_inline">No hay cuentas por cobrar con este filtro.</p>
                             </div>
                         </section>
                     </t>

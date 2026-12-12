@@ -5,7 +5,7 @@
     "category": "Sales",
     "license": "LGPL-3",
     "author": "e-JRfacture",
-    "depends": ["sale_management", "ejrf_core"],
+    "depends": ["sale_management", "account", "ejrf_core"],
     "data": [
         "security/security.xml",
     ],

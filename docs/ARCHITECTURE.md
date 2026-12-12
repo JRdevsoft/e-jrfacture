@@ -57,6 +57,15 @@ Las dependencias deben ser aciclicas y minimas. Los modulos no deben duplicar mo
 - Los listados buscan remotamente en el servidor con limite acotado. Las operaciones comprueban compania activa, permiso de lectura/escritura y acceso a los modelos nativos.
 - El catalogo publico no se instala en esta fase. Los campos de publicacion web no se exponen hasta que `website_sale` sea una necesidad real.
 
+## Facturacion, cobros y cuentas por cobrar
+
+- `ejrf_commerce` usa `account.move` para facturas de venta y `account.payment.register` para registrar cobros sobre facturas existentes.
+- Las facturas se crean desde `sale.order` mediante el flujo oficial de facturacion de Odoo y se publican con el metodo oficial `action_post`.
+- Los pagos parciales y completos se registran mediante el asistente contable estandar. El saldo residual proviene de `account.move.amount_residual_signed`.
+- Las cuentas por cobrar consultan facturas de cliente publicadas y sus estados de pago nativos; no mantienen estados paralelos.
+- Los metodos de cobro se obtienen de diarios `cash` y `bank` de la compania activa. El navegador no crea diarios ni metodos contables.
+- Los metodos RPC verifican compania, permisos y modelo contable antes de crear, publicar o cobrar.
+
 ## Estrategia SaaS y tenants
 
 El modelo objetivo utiliza una base de datos independiente de Odoo por tenant. Dentro de un tenant, Odoo puede gestionar varias empresas y sucursales. El entorno local inicial puede usar una sola base de desarrollo.
