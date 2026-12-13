@@ -100,6 +100,23 @@ class TestEjrfCommerce(TransactionCase):
                 "lines": [],
             })
 
+    def test_normalized_roles_do_not_grant_system_privilege(self):
+        role_ids = (
+            self.env.ref("ejrf_commerce.group_ejrf_sales").id,
+            self.env.ref("ejrf_commerce.group_ejrf_billing").id,
+            self.env.ref("ejrf_commerce.group_ejrf_consulta").id,
+        )
+        for index, role_id in enumerate(role_ids):
+            user = self.env["res.users"].with_context(no_reset_password=True).create({
+                "name": "Usuario rol QA %s" % index,
+                "login": "ejrf-role-qa-%s" % index,
+                "company_id": self.company.id,
+                "company_ids": [Command.set([self.company.id])],
+                "group_ids": [Command.set([role_id])],
+            })
+            self.assertFalse(user.has_group("base.group_system"))
+            self.assertFalse(user.has_group("base.group_erp_manager"))
+
     def test_missing_client_or_line_is_human_validation(self):
         with self.assertRaises(ValidationError):
             self.env["sale.order"].ejrf_create_document({

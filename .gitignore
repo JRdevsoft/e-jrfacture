@@ -13,6 +13,7 @@ env/
 *.log
 odoo.conf
 config/odoo.dev.conf
+config/odoo.ejrf_*.conf
 filestore/
 addons/*/static/src/**/*.map
 logs/
@@ -37,6 +38,7 @@ credentials/
 *.sql
 *.sqlite
 *.sqlite3
+backups/
 
 # Editors and operating systems
 .vscode/

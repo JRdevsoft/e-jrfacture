@@ -18,6 +18,17 @@
 
 La provision de PostgreSQL no modifica bases ajenas. La inicializacion local de Odoo y la instalacion de `ejrf_core` en `ejrf_dev` fueron completadas y verificadas.
 
+## Operacion SaaS local
+
+Scripts disponibles:
+
+- `scripts/provision-tenant.ps1`: provisiona una base independiente nueva. Los tenants QA requieren el prefijo `ejrf_qa_`.
+- `scripts/backup-tenant.ps1`: genera dump PostgreSQL y filestore.
+- `scripts/restore-tenant.ps1`: restaura exclusivamente a una base `ejrf_qa_*` inexistente.
+- `scripts/health-check.ps1`: verifica PostgreSQL, modulos, login HTTP y Website.
+
+Los scripts usan `.env` local. No aceptan passwords sensibles como argumentos.
+
 ## Requisitos
 
 1. Windows con Python 3.14.10 disponible.
