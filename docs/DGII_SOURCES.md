@@ -2,6 +2,30 @@
 
 Fecha de revisión: 12 de diciembre de 2026.
 
+Fuente principal: https://www.dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscalesElectronicosE-CF/Paginas/documentacionSobreE-CF.aspx
+
+| Archivo oficial | Versión | SHA-256 |
+|---|---|---|
+| e-CF 31 v.1.0.xsd | v1.0 | 6f2909a93d84919518d2ae3c77fead4b35c3e8c95996b8af67b0040c2e2be298 |
+| e-CF 32 v.1.0.xsd | v1.0 | 151676df03c61335b4ac1eca97f99395488d57ea92793b49353602871e651f3c |
+| e-CF 33 v.1.0.xsd | v1.0 | 087cd71beba11c19cf548e22b96363cb4aa210dc6f5c3c8a62122a42c88d2866 |
+| e-CF 34 v.1.0.xsd | v1.0 | 6c62ebabdea9a6f6d62ae85d9e1c2eb788f44f3f0b61945fe116700c4eaac2da |
+| e-CF 41 v.1.0.xsd | v1.0 | eae1993c637375bc1cbe80932411d87f5680cd54e77e4d1b2752d72a6c8b2ab3 |
+| e-CF 43 v.1.0.xsd | v1.0 | 776f030980c2c50cf0221e9263c55f367c8631727adff00ab45e2c7c1abafc52 |
+| e-CF 44 v.1.0.xsd | v1.0 | 19834f37a9f0e2db40f00c80d07c2bf92f9019f23474480f32cef1ba06af4e67 |
+| e-CF 45 v.1.0.xsd | v1.0 | 030492cc8ef7d1a09a89b16b241f8e5c4920dfd09c0b629b1db8e68406ecd6ca |
+| e-CF 46 v.1.0.xsd | v1.0 | e7f8613ade25c7efb88e84d34d7c0ad330d1b22238ad9ef90c80aed01911d67b |
+| e-CF 47 v.1.0.xsd | v1.0 | 14daf18f52f63dd80e439a18fb60a102d74e71243ee90ee253367f61ce8e1994 |
+| RFCE 32 v.1.0.xsd | v1.0 | 6aad535875661b05eef072963295202fc94b3b320b257791feb8d3c39a5f8ee6 |
+| ARECF v1.0.xsd | v1.0 | c6d186167159110959eb3f54706ecc7462ad9128fc2c3e03440c8352b1c66f10 |
+| ANECF v.1.0.xsd | v1.0 | af2e6a16c2900dfa55264d6ebec58ccbbbb25c1eb9821ee18ccc44fc142d0e78 |
+| ACECF v.1.0.xsd | v1.0 | 072f65de202df8ec136a8d4493e0592172690a4e181047245401cc2e7b23c095 |
+| Semilla v.1.0.xsd | v1.0 | bebef2033c930a30c8cef45b513db00403423125a7f3f48e100a73e3e355f67e |
+
+## Limitación técnica detectada
+
+Los XSD descargados son oficiales. Algunas variantes requieren tipos o inclusiones no embebidas en los archivos individuales. No se modificaron ni se completaron artificialmente; por ello no se debe afirmar validación XSD PASS hasta disponer de los paquetes completos oficialmente publicados o de la resolución oficial de dependencias.
+
 | Documento | Estado | Origen oficial | Uso en e-JRfacture |
 |---|---|---|---|
 | Portal de Certificación DGII | Consultado | https://ecf.dgii.gov.do/certecf/portalcertificacion/ | Confirma que la certificación requiere credenciales autorizadas; no se accedió con datos reales. |

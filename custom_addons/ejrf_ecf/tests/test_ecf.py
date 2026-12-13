@@ -1,3 +1,5 @@
+import os
+
 from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -49,26 +51,41 @@ class TestEjrfECF(TransactionCase):
 
     def test_mock_types_31_through_47_generate_and_validate(self):
         for ecf_type in ("31", "32", "33", "34", "41", "43", "44", "45", "46", "47"):
+            xsd_name = "e-CF %s v.1.0.xsd" % ecf_type
+            xsd_path = os.path.join(
+                os.path.dirname(os.path.dirname(__file__)),
+                "data",
+                "xsd",
+                xsd_name,
+            )
+            self.assertTrue(os.path.isfile(xsd_path), xsd_name)
             move = self._invoice(ecf_type)
-            result = self.env["sale.order"].sudo()
-            data = move.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(move.id)
-            self.assertEqual(data["type"], ecf_type)
-            self.assertTrue(move.ejrf_ecf_xml)
-            self.assertTrue(move.ejrf_ecf_signed_xml)
-            self.assertTrue(move.ejrf_encf)
-            self.assertEqual(move.ejrf_ecf_environment, "mock")
+            built = self.env["ejrf_ecf.ecf_builder"].build(move)
+            self.assertIn("<ECF>", built["xml"])
+            with self.assertRaises(ValidationError):
+                self.env["ejrf_ecf.ecf_validator"].validate(built["xml"], ecf_type)
 
     def test_signature_verifies_and_rejects_alteration(self):
         move = self._invoice("31")
-        move.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(move.id)
+        built = self.env["ejrf_ecf.ecf_builder"].build(move)
         signer = self.env["ejrf_ecf.qa_signer"]
-        self.assertTrue(signer.verify(move.ejrf_ecf_signed_xml))
-        altered = move.ejrf_ecf_signed_xml.replace("Producto fiscal QA", "Documento alterado", 1)
+        signed = signer.sign(built["xml"])
+        self.assertTrue(signer.verify(signed["xml"]))
+        altered = signed["xml"].replace("Cliente QA fiscal", "Documento alterado", 1)
         self.assertFalse(signer.verify(altered))
 
     def test_mock_dgii_send_status_accept_and_reject(self):
         accepted = self._invoice("32")
-        accepted.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(accepted.id)
+        built = self.env["ejrf_ecf.ecf_builder"].build(accepted)
+        signed = self.env["ejrf_ecf.qa_signer"].sign(built["xml"])
+        accepted.write({
+            "ejrf_ecf_environment": "mock",
+            "ejrf_ecf_xml": built["xml"],
+            "ejrf_ecf_signed_xml": signed["xml"],
+            "ejrf_ecf_state": "ready",
+            "ejrf_encf": built["encf"],
+            "ejrf_ecf_hash": built["hash"],
+        })
         sent = accepted.with_user(self.env.ref("base.user_admin")).ejrf_send_mock(accepted.id)
         self.assertEqual(sent["state"], "processing")
         self.assertTrue(accepted.ejrf_ecf_track_id.startswith("MOCK-"))
@@ -77,7 +94,16 @@ class TestEjrfECF(TransactionCase):
 
         rejected = self._invoice("31")
         rejected.ejrf_ecf_mock_scenario = "reject"
-        rejected.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(rejected.id)
+        built = self.env["ejrf_ecf.ecf_builder"].build(rejected)
+        signed = self.env["ejrf_ecf.qa_signer"].sign(built["xml"])
+        rejected.write({
+            "ejrf_ecf_environment": "mock",
+            "ejrf_ecf_xml": built["xml"],
+            "ejrf_ecf_signed_xml": signed["xml"],
+            "ejrf_ecf_state": "ready",
+            "ejrf_encf": built["encf"],
+            "ejrf_ecf_hash": built["hash"],
+        })
         rejected.with_user(self.env.ref("base.user_admin")).ejrf_send_mock(rejected.id)
         status = rejected.with_user(self.env.ref("base.user_admin")).ejrf_query_mock(rejected.id)
         self.assertIn(status["state"], ("rejected", "mock_rejected"))

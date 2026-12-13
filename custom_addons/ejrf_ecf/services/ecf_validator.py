@@ -18,11 +18,12 @@ class EjrfECFValidator(models.AbstractModel):
         except ET.ParseError as error:
             raise ValidationError(_("El XML generado no es válido.") ) from error
 
+        xsd_name = "e-CF %s v.1.0.xsd" % ecf_type
         xsd_path = os.path.join(
             os.path.dirname(os.path.dirname(__file__)),
             "data",
             "xsd",
-            "eCF%s.xsd" % ecf_type,
+            xsd_name,
         )
         if os.path.isfile(xsd_path):
             try:
@@ -38,8 +39,6 @@ class EjrfECFValidator(models.AbstractModel):
                 raise ValidationError(_("No pudimos leer el esquema oficial configurado.")) from error
             return {"valid": True, "mode": "official-xsd", "type": ecf_type}
 
-        if "<EjrfMockECF" in xml_text and 'environment="MOCK"' in xml_text:
-            return {"valid": True, "mode": "mock-only", "type": ecf_type}
         raise ValidationError(
             _("No hay un XSD oficial vigente configurado para este comprobante.")
         )

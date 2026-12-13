@@ -14,7 +14,7 @@ La generación oficial de e-CF queda bloqueada hasta que existan:
 
 ## Certificados
 
-No se almacenan certificados privados ni contraseñas en archivos versionados. El modo MOCK usa una llave efímera Ed25519 exclusivamente para pruebas.
+No se almacenan certificados privados ni contraseñas en archivos versionados. El modo QA genera una llave RSA 2048 y certificado X.509 efímero de un solo uso, claramente marcado como TEST/Development. No representa un certificado DGII real.
 
 El modelo SaaS futuro puede usar:
 

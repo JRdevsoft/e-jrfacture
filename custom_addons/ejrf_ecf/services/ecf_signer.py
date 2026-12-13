@@ -1,9 +1,13 @@
-import base64
 import hashlib
-from xml.etree import ElementTree as ET
-
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+from datetime import datetime, timedelta, timezone
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+from signxml import XMLSigner, XMLVerifier
+from signxml import methods
+from signxml.exceptions import InvalidSignature
+from lxml import etree
 
 from odoo import models
 
@@ -13,20 +17,39 @@ class EjrfQASigner(models.AbstractModel):
     _description = "Ephemeral e-CF QA signer"
 
     def sign(self, xml_text):
-        private_key = Ed25519PrivateKey.generate()
-        public_key = private_key.public_key()
-        signature = private_key.sign(xml_text.encode("utf-8"))
-        public_pem = public_key.public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
-
-        root = ET.fromstring(xml_text)
-        qa_signature = ET.SubElement(root, "EjrfQaSignature")
-        ET.SubElement(qa_signature, "Algorithm").text = "Ed25519"
-        ET.SubElement(qa_signature, "PublicKey").text = base64.b64encode(public_pem).decode("ascii")
-        ET.SubElement(qa_signature, "Signature").text = base64.b64encode(signature).decode("ascii")
-        security_code = hashlib.sha256(signature).hexdigest()[:32].upper()
-        ET.SubElement(root, "EjrfQaSecurityCode").text = security_code
-        ET.indent(root, space="  ")
-        signed_xml = ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
+        private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        subject = x509.Name([
+            x509.NameAttribute(NameOID.COMMON_NAME, "e-JRfacture QA TEST certificate"),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "e-JRfacture Development Only"),
+        ])
+        now = datetime.now(timezone.utc)
+        certificate = (
+            x509.CertificateBuilder()
+            .subject_name(subject)
+            .issuer_name(subject)
+            .public_key(private_key.public_key())
+            .serial_number(x509.random_serial_number())
+            .not_valid_before(now - timedelta(minutes=5))
+            .not_valid_after(now + timedelta(days=1))
+            .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+            .sign(private_key, hashes.SHA256())
+        )
+        cert_pem = certificate.public_bytes(serialization.Encoding.PEM)
+        key_pem = private_key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        )
+        root = etree.fromstring(xml_text.encode("utf-8"))
+        signer = XMLSigner(
+            method=methods.enveloped,
+            signature_algorithm="rsa-sha256",
+            digest_algorithm="sha256",
+            c14n_algorithm="http://www.w3.org/2001/10/xml-exc-c14n#",
+        )
+        signed = signer.sign(root, key=key_pem, cert=cert_pem)
+        signed_xml = etree.tostring(signed, xml_declaration=True, encoding="utf-8").decode("utf-8")
+        security_code = hashlib.sha256(signed_xml.encode("utf-8")).hexdigest()[:32].upper()
         return {
             "xml": signed_xml,
             "security_code": security_code,
@@ -34,23 +57,15 @@ class EjrfQASigner(models.AbstractModel):
         }
 
     def verify(self, signed_xml):
-        from cryptography.hazmat.primitives.serialization import load_pem_public_key
-
-        root = ET.fromstring(signed_xml)
-        qa_signature = root.find("EjrfQaSignature")
-        if qa_signature is None:
-            return False
-        public_pem = base64.b64decode(qa_signature.find("PublicKey").text)
-        signature = base64.b64decode(qa_signature.find("Signature").text)
-        root.remove(qa_signature)
-        security_node = root.find("EjrfQaSecurityCode")
-        if security_node is not None:
-            root.remove(security_node)
-        ET.indent(root, space="  ")
-        unsigned_xml = ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
-        public_key = load_pem_public_key(public_pem)
         try:
-            public_key.verify(signature, unsigned_xml.encode("utf-8"))
+            root = etree.fromstring(signed_xml.encode("utf-8"))
+            cert_text = root.find(".//{http://www.w3.org/2000/09/xmldsig#}X509Certificate")
+            if cert_text is None or not cert_text.text:
+                return False
+            import base64
+            cert_der = base64.b64decode(cert_text.text)
+            certificate = x509.load_der_x509_certificate(cert_der)
+            XMLVerifier().verify(root, x509_cert=certificate)
             return True
-        except Exception:
+        except (InvalidSignature, ValueError, TypeError):
             return False
