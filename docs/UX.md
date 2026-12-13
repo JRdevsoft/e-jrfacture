@@ -45,6 +45,13 @@ No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consul
 - Los pagos parciales conservan el residual en cuentas por cobrar. Los filtros permiten todas, pendientes, parciales y vencidas.
 - Los estados usan lenguaje simple: Pendiente, Parcialmente cobrada, Cobrada y Vencida.
 
+## Facturación electrónica
+
+- En ambiente MOCK se muestra una alerta visible y el estado se identifica como MOCK. Nunca se presenta como aceptación DGII real.
+- El usuario comercial ve únicamente el tipo humano, e-NCF, estado y acciones. Los XML y respuestas técnicas quedan disponibles solo para personas autorizadas.
+- Un rechazo muestra una explicación útil y exige corrección antes de un nuevo envío.
+- La sección técnica no permite convertir manualmente un rechazo o procesamiento en aceptación.
+
 ## Website publico
 
 El contenido indexable debe renderizarse con QWeb en el servidor. OWL se reserva para islas interactivas; no convertir el Website en una SPA.

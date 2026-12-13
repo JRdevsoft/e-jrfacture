@@ -12,3 +12,4 @@
 - Test changes using the available project environment and report what was actually tested.
 - Do not access, alter, or delete databases other than the explicitly designated `ejrf_dev` development database.
 - Before beginning an operation, review the latest repository state and do not repeat tasks already verified.
+- Ningún agente puede modificar reglas fiscales dominicanas de e-JRfacture basándose únicamente en memoria, blogs o suposiciones. Antes de cambiar reglas e-CF deberá comprobar la documentación oficial vigente de DGII y registrar la fuente/versionado relevante.

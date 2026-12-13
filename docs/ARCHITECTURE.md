@@ -97,3 +97,11 @@ La interfaz debe evitar tecnicismos internos de Odoo y priorizar objetivos human
 - No borrar bases o repositorios.
 - No representar datos de demostracion como datos productivos.
 
+## Facturacion electronica Dominicana
+
+- `ejrf_ecf` extiende `account.move` y `res.company`; no crea facturas comerciales paralelas.
+- Los metadatos fiscales, XML, XML firmado, TrackID, respuestas y contingencias estan separados del estado contable.
+- La preparacion y firma oficiales quedan bloqueadas sin XSD oficiales vigentes y configuracion autorizada.
+- `MOCK` es el ambiente predeterminado y no puede confundirse con una respuesta DGII real.
+- El transporte futuro se implementa mediante adaptadores reemplazables; no se realizan llamadas reales en este repositorio.
+

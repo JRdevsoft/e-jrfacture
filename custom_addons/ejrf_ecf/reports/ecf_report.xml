@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ejrf_ecf_report_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Comprobante electrónico</h2>
+                    <div class="alert alert-warning" role="alert"
+                         t-if="doc.ejrf_ecf_environment == 'mock'">
+                        Modo de desarrollo / MOCK DGII — no fiscal
+                    </div>
+                    <p><strong>Tipo:</strong> <t t-out="doc.ejrf_ecf_type or 'No seleccionado'"/></p>
+                    <p><strong>e-NCF:</strong> <t t-out="doc.ejrf_encf or 'Pendiente'"/></p>
+                    <p><strong>Estado:</strong> <t t-out="dict(doc._fields['ejrf_ecf_state'].selection).get(doc.ejrf_ecf_state)"/></p>
+                    <p t-if="doc.ejrf_ecf_environment == 'mock'">
+                        <img t-att-src="doc.ejrf_qr_data_uri()" style="width:120px;height:120px"/>
+                        <br/><small>QR MOCK, no válido para consulta fiscal DGII.</small>
+                    </p>
+                    <table class="table table-sm">
+                        <thead><tr><th>Descripción</th><th class="text-end">Cantidad</th><th class="text-end">Precio</th><th class="text-end">Importe</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="doc.invoice_line_ids" t-as="line">
+                                <td t-out="line.name"/>
+                                <td class="text-end" t-out="line.quantity"/>
+                                <td class="text-end" t-out="line.price_unit"/>
+                                <td class="text-end" t-out="line.price_subtotal"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-end"><strong>Total:</strong> <t t-out="doc.amount_total"/> <t t-out="doc.currency_id.symbol"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="ejrf_ecf_report">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="ejrf_ecf.ejrf_ecf_report_document"/>
+        </t>
+    </template>
+
+    <record id="action_report_ejrf_ecf" model="ir.actions.report">
+        <field name="name">Comprobante electrónico</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ejrf_ecf.ejrf_ecf_report</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
