@@ -22,9 +22,13 @@ Fuente principal: https://www.dgii.gov.do/cicloContribuyente/facturacion/comprob
 | ACECF v.1.0.xsd | v1.0 | 072f65de202df8ec136a8d4493e0592172690a4e181047245401cc2e7b23c095 |
 | Semilla v.1.0.xsd | v1.0 | bebef2033c930a30c8cef45b513db00403423125a7f3f48e100a73e3e355f67e |
 
-## Limitación técnica detectada
+## Diagnóstico técnico exacto
 
-Los XSD descargados son oficiales. Algunas variantes requieren tipos o inclusiones no embebidas en los archivos individuales. No se modificaron ni se completaron artificialmente; por ello no se debe afirmar validación XSD PASS hasta disponer de los paquetes completos oficialmente publicados o de la resolución oficial de dependencias.
+Los 15 esquemas fueron compilados con lxml/libxml2. Ningún archivo contiene `xs:import`, `xs:include`, `xs:redefine` ni `schemaLocation`; no existe una dependencia faltante que resolver.
+
+e-CF 31, RFCE 32 y ACECF contienen defectos internos que impiden la compilación con el motor principal. Los archivos oficiales originales se conservaron sin modificación y sus hashes no cambiaron.
+
+Los 10 e-CF 32-47 restantes compilan con el motor principal; ARECF, ANECF y Semilla también. El diagnóstico completo, los hashes y los errores exactos están en `DGII_XSD_STATUS.md`.
 
 | Documento | Estado | Origen oficial | Uso en e-JRfacture |
 |---|---|---|---|

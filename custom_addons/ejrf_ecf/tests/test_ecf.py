@@ -1,5 +1,6 @@
 import os
 
+from lxml import etree
 from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -49,6 +50,93 @@ class TestEjrfECF(TransactionCase):
         move.action_post()
         return move
 
+    XSD_NS = "http://www.w3.org/2001/XMLSchema"
+
+    def _fill_simple_fixture(self, element, simple_types):
+        name = element.get("name") or ""
+        type_name = (element.get("type") or "").split(":")[-1]
+        simple = simple_types.get(type_name)
+        if simple is not None:
+            enumeration = simple.find("{%s}restriction/{%s}enumeration" % (self.XSD_NS, self.XSD_NS))
+            if enumeration is not None:
+                return enumeration.get("value")
+            restriction = simple.find("{%s}restriction" % self.XSD_NS)
+            if restriction is not None:
+                length = restriction.find("{%s}length" % self.XSD_NS)
+                minimum = restriction.find("{%s}minLength" % self.XSD_NS)
+                size = int(length.get("value")) if length is not None else (
+                    int(minimum.get("value")) if minimum is not None else 1
+                )
+                if "RNC" in name:
+                    return "131000000"
+                if "eNCF" in name:
+                    return "E" + ("1" * max(size - 1, 12))
+                if "FechaHora" in name:
+                    return "01-01-2020 12:00:00"
+                if "Fecha" in name:
+                    return "01-01-2020"
+                if size > 1:
+                    return "1" * size
+        if "RNC" in name:
+            return "131000000"
+        if "eNCF" in name:
+            return "E" + ("1" * 12)
+        if "FechaHora" in name:
+            return "01-01-2020 12:00:00"
+        if "Fecha" in name:
+            return "01-01-2020"
+        if "Monto" in name or "Total" in name or "Precio" in name:
+            return "1.00"
+        if "Cantidad" in name:
+            return "1.00"
+        return "1"
+
+    def _fill_fixture_complex(self, root_schema, complex_type, parent, simple_types):
+        sequence = complex_type.find("{%s}sequence" % self.XSD_NS)
+        if sequence is None:
+            return
+        for child in sequence:
+            if child.tag == "{%s}element" % self.XSD_NS:
+                if child.get("minOccurs", "1") != "0":
+                    self._fill_fixture_element(root_schema, child, parent, simple_types)
+            elif child.tag == "{%s}choice" % self.XSD_NS:
+                options = child.findall("{%s}element" % self.XSD_NS)
+                if options:
+                    self._fill_fixture_element(root_schema, options[0], parent, simple_types)
+            elif child.tag == "{%s}any" % self.XSD_NS:
+                if child.get("minOccurs", "1") != "0":
+                    etree.SubElement(parent, "DGIIQA")
+
+    def _fill_fixture_element(self, root_schema, element, parent, simple_types):
+        name = element.get("name")
+        if not name:
+            return
+        inline = element.find("{%s}complexType" % self.XSD_NS)
+        type_name = (element.get("type") or "").split(":")[-1]
+        named = root_schema.find("{%s}complexType[@name='%s']" % (self.XSD_NS, type_name))
+        complex_type = inline if inline is not None else named
+        if complex_type is None:
+            etree.SubElement(parent, name).text = self._fill_simple_fixture(element, simple_types)
+            return
+        container = etree.SubElement(parent, name)
+        self._fill_fixture_complex(root_schema, complex_type, container, simple_types)
+
+    def _minimal_ecf_fixture(self, xsd_path):
+        parser = etree.XMLParser(resolve_entities=False)
+        root_schema = etree.parse(xsd_path, parser).getroot()
+        simple_types = {
+            node.get("name"): node
+            for node in root_schema.findall("{%s}simpleType" % self.XSD_NS)
+            if node.get("name")
+        }
+        ecf = root_schema.find("{%s}element[@name='ECF']" % self.XSD_NS)
+        document = etree.Element("ECF")
+        if ecf is not None:
+            self._fill_fixture_complex(
+                root_schema, ecf.find("{%s}complexType" % self.XSD_NS), document, simple_types
+            )
+        return etree.tostring(document, xml_declaration=True, encoding="utf-8")
+
     def test_mock_types_31_through_47_generate_and_validate(self):
         for ecf_type in ("31", "32", "33", "34", "41", "43", "44", "45", "46", "47"):
             xsd_name = "e-CF %s v.1.0.xsd" % ecf_type
@@ -62,8 +150,51 @@ class TestEjrfECF(TransactionCase):
             move = self._invoice(ecf_type)
             built = self.env["ejrf_ecf.ecf_builder"].build(move)
             self.assertIn("<ECF>", built["xml"])
-            with self.assertRaises(ValidationError):
-                self.env["ejrf_ecf.ecf_validator"].validate(built["xml"], ecf_type)
+            if ecf_type == "31":
+                validation = self.env["ejrf_ecf.ecf_validator"].validate(
+                    built["xml"], ecf_type, environment="mock"
+                )
+                self.assertEqual(validation["mode"], "official-xsd-unavailable-mock")
+                self.assertEqual(validation["xsd_status"], "OFFICIAL_SCHEMA_INVALID")
+            else:
+                with self.assertRaises(ValidationError):
+                    self.env["ejrf_ecf.ecf_validator"].validate(
+                        built["xml"], ecf_type, environment="mock"
+                    )
+
+    def test_invalid_xml_fixture_fails_for_compilable_ecf_schemas(self):
+        for ecf_type in ("32", "33", "34", "41", "43", "44", "45", "46", "47"):
+            move = self._invoice(ecf_type)
+            xsd_name = "e-CF %s v.1.0.xsd" % ecf_type
+            xsd_path = os.path.join(
+                os.path.dirname(os.path.dirname(__file__)),
+                "data",
+                "xsd",
+                xsd_name,
+            )
+            schema = etree.XMLSchema(etree.parse(xsd_path))
+            fixture = self._minimal_ecf_fixture(xsd_path)
+            self.assertTrue(schema.validate(etree.fromstring(fixture)),
+                            "Valid fixture failed for %s: %s" % (
+                                ecf_type,
+                                "; ".join(error.message for error in schema.error_log),
+                            ))
+            invalid_document = etree.fromstring(b"<ECF/>")
+            self.assertFalse(schema.validate(invalid_document), xsd_name)
+
+    def test_official_xsd_compile_failures_are_expected_not_skipped(self):
+        cases = {
+            "e-CF 31 v.1.0.xsd": "IndicadorServicioTodoIncluidoType",
+            "ACECF v.1.0.xsd": "not a valid regular expression",
+            "RFCE 32 v.1.0.xsd": "not a valid regular expression",
+        }
+        xsd_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "xsd")
+        for filename, expected_fragment in cases.items():
+            with self.subTest(filename=filename):
+                xsd_path = os.path.join(xsd_dir, filename)
+                with self.assertRaises(etree.XMLSchemaParseError) as raised:
+                    etree.XMLSchema(etree.parse(xsd_path))
+                self.assertIn(expected_fragment, str(raised.exception))
 
     def test_signature_verifies_and_rejects_alteration(self):
         move = self._invoice("31")

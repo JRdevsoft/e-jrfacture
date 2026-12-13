@@ -11,7 +11,7 @@ class EjrfECFValidator(models.AbstractModel):
     _name = "ejrf_ecf.ecf_validator"
     _description = "e-CF XML validator"
 
-    def validate(self, xml_text, ecf_type):
+    def validate(self, xml_text, ecf_type, environment="mock"):
         xml_bytes = xml_text.encode("utf-8")
         try:
             ET.fromstring(xml_bytes)
@@ -29,14 +29,26 @@ class EjrfECFValidator(models.AbstractModel):
             try:
                 schema_doc = etree.parse(xsd_path)
                 schema = etree.XMLSchema(schema_doc)
-                document = etree.fromstring(xml_bytes)
-                if not schema.validate(document):
-                    detail = "; ".join(error.message for error in schema.error_log)
-                    raise ValidationError(
-                        _("Esta factura necesita una corrección antes de enviarse a DGII. Detalle técnico: %s") % detail
-                    )
             except etree.XMLSchemaError as error:
-                raise ValidationError(_("No pudimos leer el esquema oficial configurado.")) from error
+                detail = str(error)
+                if environment == "mock":
+                    return {
+                        "valid": True,
+                        "mode": "official-xsd-unavailable-mock",
+                        "type": ecf_type,
+                        "official_xsd_compile_error": detail,
+                        "xsd_status": "OFFICIAL_SCHEMA_INVALID",
+                    }
+                raise ValidationError(
+                    _("Validación XSD bloqueada: el esquema oficial no compila. Detalle técnico: %s") % detail
+                ) from error
+
+            document = etree.fromstring(xml_bytes)
+            if not schema.validate(document):
+                detail = "; ".join(error.message for error in schema.error_log)
+                raise ValidationError(
+                    _("Esta factura necesita una corrección antes de enviarse a DGII. Detalle técnico: %s") % detail
+                )
             return {"valid": True, "mode": "official-xsd", "type": ecf_type}
 
         raise ValidationError(

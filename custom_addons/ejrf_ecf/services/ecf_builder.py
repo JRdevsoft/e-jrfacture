@@ -28,7 +28,20 @@ class EjrfOfficialECFBuilder(models.AbstractModel):
             raise ValueError("El XSD oficial no define el elemento raíz ECF.")
         ecf_element = ecf_element[0]
         ecf_root = ET.Element("ECF")
-        self._fill_element(move, ecf_element, ecf_root, root_schema, ns)
+        complex_node = self._resolve_complex(ecf_element, root_schema, ns)
+        if complex_node is not None:
+            sequence = complex_node.find("{%s}sequence" % XSD_NS)
+            if sequence is not None:
+                for child in sequence:
+                    if child.tag == "{%s}element" % XSD_NS:
+                        required = child.get("minOccurs", "1") not in ("0",)
+                        if required:
+                            self._fill_element(move, child, ecf_root, root_schema, ns)
+                    elif child.tag == "{%s}choice" % XSD_NS:
+                        for choice_child in child.findall("{%s}element" % XSD_NS):
+                            if self._name_available(move, choice_child.get("name")):
+                                self._fill_element(move, choice_child, ecf_root, root_schema, ns)
+                                break
         ET.indent(ecf_root, space="  ")
         xml = ET.tostring(ecf_root, encoding="utf-8", xml_declaration=True)
         encf = "E%s%09d" % (ecf_type, move.id)

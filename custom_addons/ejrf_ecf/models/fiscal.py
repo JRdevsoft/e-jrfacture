@@ -181,7 +181,9 @@ class AccountMove(models.Model):
             if not move.partner_id:
                 raise ValidationError(_("Falta el receptor fiscal de la factura."))
             result = self.env["ejrf_ecf.ecf_builder"].build(move)
-            self.env["ejrf_ecf.ecf_validator"].validate(result["xml"], move.ejrf_ecf_type)
+            validation = self.env["ejrf_ecf.ecf_validator"].validate(
+                result["xml"], move.ejrf_ecf_type, environment="mock"
+            )
             signed = self.env["ejrf_ecf.qa_signer"].sign(result["xml"])
             move.write({
                 "ejrf_ecf_environment": "mock",

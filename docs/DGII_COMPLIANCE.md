@@ -6,7 +6,7 @@ El módulo `ejrf_ecf` proporciona preparación técnica, separación fiscal, fir
 
 La generación oficial de e-CF queda bloqueada hasta que existan:
 
-- XSD oficiales vigentes cargados;
+- XSD oficiales vigentes cargados y compilables en el motor principal;
 - documentación técnica oficial versionada;
 - autorización/certificación del emisor;
 - certificado o servicio remoto autorizado;

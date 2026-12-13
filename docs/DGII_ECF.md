@@ -6,7 +6,7 @@ El motor está separado en:
 
 - `models/fiscal.py`: metadatos fiscales sobre `account.move` y configuración por `res.company`;
 - `ecf_builder.py`: generador QA determinístico;
-- `ecf_validator.py`: validación XML local y carga futura de XSD oficiales;
+- `ecf_validator.py`: validación XML estructural, compilación XSD y bloqueo explícito de esquemas oficiales no compilables;
 - `ecf_signer.py`: firma QA efímera;
 - `dgii_client.py`: adaptador MOCK reemplazable;
 - reportes: representación QWeb/PDF y QR QA.
@@ -24,7 +24,9 @@ Nunca existe fallback automático a producción.
 
 ## Tipos
 
-El módulo modela los tipos oficiales 31, 32, 33, 34, 41, 43, 44, 45, 46 y 47 sin afirmar que su XML está listo hasta disponer del XSD oficial correspondiente.
+El módulo modela los tipos oficiales 31, 32, 33, 34, 41, 43, 44, 45, 46 y 47.
+
+Ante un XSD compilable, la validación XSD es obligatoria. Ante e-CF 31, cuyo XSD oficial no compila con lxml/libxml2, el motor solo permite MOCK/desarrollo con una marca técnica explícita de `official-xsd-unavailable-mock`; nunca afirma validación XSD real ni habilita producción fiscal.
 
 ## Estados
 
