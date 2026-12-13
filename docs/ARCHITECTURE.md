@@ -55,7 +55,11 @@ Las dependencias deben ser aciclicas y minimas. Los modulos no deben duplicar mo
 - Las cotizaciones se confirman con `sale.order.action_confirm()`. No se crean facturas ni movimientos fiscales en esta fase.
 - La venta rapida reutiliza `sale.order` y usa un unico contacto controlado por compania llamado "Consumidor final" cuando no se selecciona cliente.
 - Los listados buscan remotamente en el servidor con limite acotado. Las operaciones comprueban compania activa, permiso de lectura/escritura y acceso a los modelos nativos.
-- El catalogo publico no se instala en esta fase. Los campos de publicacion web no se exponen hasta que `website_sale` sea una necesidad real.
+- `ejrf_website` usa `website_sale`, `product.template`, `sale.order` y Portal sin crear catalogos, carritos ni cotizaciones paralelos.
+- Las rutas publicas `/tienda` y `/tienda/articulo/<id>` renderizan QWeb y filtran siempre por Website y compania. La publicacion usa `is_published`, `website_id`, `sale_ok` y los mecanismos nativos de `website_sale`.
+- Los articulos pueden configurarse con modos comerciales `ejrf_web_mode`: pedido directo, cotizacion o ambos. `ejrf_show_web_price` controla la presentacion sin alterar la lista de precios de Odoo.
+- Los pedidos y cotizaciones publicos crean `res.partner` y `sale.order` mediante un metodo restringido del backend. El origen se conserva en `ejrf_web_origin` y en `sale.order.origin`.
+- La coincidencia conservadora de contactos usa email o telefono exacto dentro de la compania; ante ambiguedad se crea una relacion nueva sin fusionar registros.
 
 ## Facturacion, cobros y cuentas por cobrar
 

@@ -211,6 +211,14 @@
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.pendingQuotes"/>
                         </article>
                         <article class="ejrf_metric_card">
+                            <span class="ejrf_metric_label">Pedidos web nuevos</span>
+                            <strong class="ejrf_metric_value" t-out="this.state.commerce.webOrders"/>
+                        </article>
+                        <article class="ejrf_metric_card">
+                            <span class="ejrf_metric_label">Solicitudes web nuevas</span>
+                            <strong class="ejrf_metric_value" t-out="this.state.commerce.webQuotes"/>
+                        </article>
+                        <article class="ejrf_metric_card">
                             <span class="ejrf_metric_label">Ventas hoy</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.salesToday"/>
                         </article>

@@ -83,6 +83,21 @@ class EjrfPartnerCommerce(models.Model):
 class EjrfProductCommerce(models.Model):
     _inherit = "product.template"
 
+    ejrf_web_mode = fields.Selection(
+        [
+            ("order", "Venta directa"),
+            ("quote", "Solicitud de cotización"),
+            ("both", "Pedido y cotización"),
+        ],
+        string="Modo comercial web",
+        default="order",
+        help="Define cómo puede solicitarse este artículo desde la tienda pública.",
+    )
+    ejrf_show_web_price = fields.Boolean(
+        string="Mostrar precio en web",
+        default=True,
+    )
+
     @api.model
     def ejrf_search_articles(self, query="", limit=20):
         self.check_access("read")
@@ -135,6 +150,18 @@ class EjrfProductCommerce(models.Model):
 
 class EjrfSaleCommerce(models.Model):
     _inherit = "sale.order"
+
+    ejrf_web_origin = fields.Selection(
+        [
+            ("internal", "Interno"),
+            ("web_order", "Pedido web"),
+            ("web_quote", "Solicitud de cotización web"),
+        ],
+        string="Origen e-JRfacture",
+        default="internal",
+        required=True,
+        copy=False,
+    )
 
     def _ejrf_state_label(self):
         labels = {
@@ -258,6 +285,8 @@ class EjrfSaleCommerce(models.Model):
             "recent": [],
             "sales_today": 0,
             "pending_quotes": 0,
+            "web_orders": 0,
+            "web_quotes": 0,
             "clients": 0,
             "articles": 0,
         }
@@ -273,6 +302,14 @@ class EjrfSaleCommerce(models.Model):
             today = fields.Date.today()
             data["pending_quotes"] = self.search_count([
                 ("company_id", "=", company.id), ("state", "=", "draft")
+            ])
+            data["web_orders"] = self.search_count([
+                ("company_id", "=", company.id),
+                ("ejrf_web_origin", "=", "web_order"),
+            ])
+            data["web_quotes"] = self.search_count([
+                ("company_id", "=", company.id),
+                ("ejrf_web_origin", "=", "web_quote"),
             ])
             data["sales_today"] = self.search_count([
                 ("company_id", "=", company.id),
@@ -304,6 +341,89 @@ class EjrfSaleCommerce(models.Model):
                     ("date", "=", today),
                 ]).mapped("amount"))
         return data
+
+    @api.model
+    def ejrf_create_public_request(self, values):
+        if not isinstance(values, dict):
+            raise ValidationError(_("Los datos enviados no son válidos."))
+
+        company = self.env.company
+        website = self.env["website"].browse(int(values.get("website_id") or 0))
+        if not website.exists() or website.company_id and website.company_id != company:
+            raise ValidationError(_("No pudimos identificar la tienda solicitada."))
+
+        name = (values.get("name") or "").strip()
+        email = (values.get("email") or "").strip()
+        phone = (values.get("phone") or "").strip()
+        whatsapp = (values.get("whatsapp") or "").strip()
+        company_name = (values.get("company_name") or "").strip()
+        message = (values.get("message") or "").strip()
+        if len(name) < 2 or len(name) > 120:
+            raise ValidationError(_("Escribe tu nombre completo."))
+        if len(email) > 254 or email and ("@" not in email or " " in email):
+            raise ValidationError(_("Revisa tu correo electrónico."))
+        if len(phone) > 40 or len(whatsapp) > 40:
+            raise ValidationError(_("Revisa los datos de teléfono."))
+        if len(company_name) > 120 or len(message) > 2000:
+            raise ValidationError(_("Uno de los datos excede el tamaño permitido."))
+
+        partner_domain = [("company_id", "in", [False, company.id]), ("active", "=", True)]
+        partner = self.env["res.partner"]
+        if email:
+            partner = partner.search(partner_domain + [("email", "=ilike", email)], limit=1)
+        if not partner and phone:
+            partner = partner.search(partner_domain + [("phone", "=ilike", phone)], limit=1)
+        if not partner:
+            partner = partner.create({
+                "name": company_name or name,
+                "is_company": bool(company_name),
+                "phone": phone or False,
+                "email": email or False,
+                "company_id": company.id,
+                "comment": "Contacto creado desde una solicitud pública de e-JRfacture."
+                + (" WhatsApp indicado: " + whatsapp if whatsapp else ""),
+            })
+
+        line_commands = []
+        requested_origin = values.get("origin")
+        origin = "web_quote" if requested_origin == "web_quote" else "web_order"
+        items = values.get("lines") or []
+        if not isinstance(items, list) or not items:
+            raise ValidationError(_("Selecciona al menos un artículo."))
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValidationError(_("Revisa los artículos solicitados."))
+            product = self.env["product.product"].browse(int(item.get("product_id") or 0))
+            if not product.exists():
+                raise ValidationError(_("Selecciona un artículo publicado válido."))
+            if product.company_id and product.company_id != company:
+                raise ValidationError(_("El artículo no pertenece a esta tienda."))
+            template = product.product_tmpl_id
+            if not template.is_published:
+                raise ValidationError(_("El artículo ya no está disponible."))
+            if template.website_id and template.website_id != website:
+                raise ValidationError(_("El artículo no pertenece a esta tienda."))
+            quantity = float(item.get("quantity") or 0)
+            if quantity <= 0 or quantity > 10000:
+                raise ValidationError(_("Indica una cantidad válida."))
+            line_commands.append(Command.create({
+                "product_id": product.id,
+                "product_uom_qty": quantity,
+            }))
+
+        order = self.create({
+            "partner_id": partner.id,
+            "company_id": company.id,
+            "ejrf_web_origin": origin,
+            "origin": "Web / solicitud de cotización" if origin == "web_quote" else "Web / pedido",
+            "note": message or False,
+            "order_line": line_commands,
+        })
+        return {
+            "order_id": order.id,
+            "name": order.name,
+            "origin": origin,
+        }
 
     @api.model
     def ejrf_confirmed_orders(self, limit=50):

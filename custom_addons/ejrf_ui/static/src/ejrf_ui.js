@@ -30,6 +30,8 @@ export class EjrfMain extends Component {
             commerce: {
                 salesToday: 0,
                 pendingQuotes: 0,
+                webOrders: 0,
+                webQuotes: 0,
                 pendingInvoices: 0,
                 receivable: 0,
                 collectionsToday: 0,
@@ -299,6 +301,8 @@ export class EjrfMain extends Component {
             this.state.commerce = {
                 salesToday: data.sales_today,
                 pendingQuotes: data.pending_quotes,
+                webOrders: data.web_orders || 0,
+                webQuotes: data.web_quotes || 0,
                 pendingInvoices: data.pending_invoices || 0,
                 receivable: data.receivable || 0,
                 collectionsToday: data.collections_today || 0,

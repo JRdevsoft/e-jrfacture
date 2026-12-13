@@ -152,6 +152,7 @@ class ResCompany(models.Model):
             "description": company.ejrf_short_description or "",
             "tagline": company.ejrf_tagline or "",
             "whatsapp": company.ejrf_whatsapp or "",
+            "phone": company.phone or "",
             "business_type": company.ejrf_business_type or "",
             "capabilities": capabilities,
             "primary_color": self._ejrf_safe_color(company.primary_color, _DEFAULT_PRIMARY_COLOR),

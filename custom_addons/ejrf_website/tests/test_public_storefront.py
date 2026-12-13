@@ -1,0 +1,102 @@
+from odoo import Command
+from odoo.exceptions import ValidationError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestEjrfPublicStorefront(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.company = self.env.company
+        self.website = self.env["website"].search([
+            ("company_id", "=", self.company.id),
+        ], limit=1)
+        if not self.website:
+            self.website = self.env["website"].create({
+                "name": "QA e-JRfacture",
+                "company_id": self.company.id,
+            })
+
+    def _product(self, published=True, name="Artículo QA web"):
+        product = self.env["product.template"].create({
+            "name": name,
+            "type": "consu",
+            "list_price": 125,
+            "sale_ok": True,
+            "is_published": published,
+            "company_id": self.company.id,
+            "website_id": self.website.id,
+            "ejrf_web_mode": "both",
+            "ejrf_show_web_price": True,
+        })
+        return product
+
+    def test_public_quote_creates_partner_order_and_origin(self):
+        product = self._product()
+        result = self.env["sale.order"].with_company(self.company).sudo().ejrf_create_public_request({
+            "website_id": self.website.id,
+            "origin": "web_quote",
+            "name": "Cliente Web QA",
+            "company_name": "",
+            "phone": "8095550101",
+            "whatsapp": "",
+            "email": "web.qa@example.test",
+            "message": "Necesito una propuesta.",
+            "lines": [{"product_id": product.product_variant_id.id, "quantity": 2}],
+        })
+        order = self.env["sale.order"].browse(result["order_id"])
+        self.assertEqual(order.partner_id.email, "web.qa@example.test")
+        self.assertEqual(order.ejrf_web_origin, "web_quote")
+        self.assertEqual(order.order_line.product_uom_qty, 2)
+        self.assertEqual(order.amount_untaxed, 250)
+
+    def test_public_request_reuses_exact_safe_contact(self):
+        partner = self.env["res.partner"].create({
+            "name": "Contacto existente",
+            "email": "existente@example.test",
+            "company_id": self.company.id,
+        })
+        product = self._product(name="Pedido QA")
+        result = self.env["sale.order"].with_company(self.company).sudo().ejrf_create_public_request({
+            "website_id": self.website.id,
+            "origin": "web_order",
+            "name": "Otro nombre",
+            "phone": "",
+            "whatsapp": "",
+            "email": "existente@example.test",
+            "message": "",
+            "lines": [{"product_id": product.product_variant_id.id, "quantity": 1}],
+        })
+        order = self.env["sale.order"].browse(result["order_id"])
+        self.assertEqual(order.partner_id.id, partner.id)
+        self.assertEqual(order.ejrf_web_origin, "web_order")
+        self.assertEqual(order.state, "draft")
+
+    def test_unpublished_or_wrong_website_article_is_rejected(self):
+        unpublished = self._product(published=False, name="Artículo oculto")
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].with_company(self.company).sudo().ejrf_create_public_request({
+                "website_id": self.website.id,
+                "origin": "web_quote",
+                "name": "Cliente QA",
+                "email": "oculto@example.test",
+                "phone": "",
+                "whatsapp": "",
+                "message": "",
+                "lines": [{"product_id": unpublished.product_variant_id.id, "quantity": 1}],
+            })
+
+        other_company = self.env["res.company"].create({"name": "Otra tienda QA"})
+        other_product = self._product(name="Artículo otra compañía")
+        other_product.with_company(other_company).write({"company_id": other_company.id})
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].with_company(self.company).sudo().ejrf_create_public_request({
+                "website_id": self.website.id,
+                "origin": "web_order",
+                "name": "Cliente QA",
+                "email": "seguridad@example.test",
+                "phone": "",
+                "whatsapp": "",
+                "message": "",
+                "lines": [{"product_id": other_product.product_variant_id.id, "quantity": 1}],
+            })
