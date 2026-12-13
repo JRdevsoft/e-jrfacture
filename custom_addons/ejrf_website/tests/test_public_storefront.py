@@ -72,7 +72,7 @@ class TestEjrfPublicStorefront(TransactionCase):
         self.assertEqual(order.ejrf_web_origin, "web_order")
         self.assertEqual(order.state, "draft")
 
-    def test_unpublished_or_wrong_website_article_is_rejected(self):
+    def test_unpublished_article_is_rejected(self):
         unpublished = self._product(published=False, name="Artículo oculto")
         with self.assertRaises(ValidationError):
             self.env["sale.order"].with_company(self.company).sudo().ejrf_create_public_request({
@@ -86,6 +86,21 @@ class TestEjrfPublicStorefront(TransactionCase):
                 "lines": [{"product_id": unpublished.product_variant_id.id, "quantity": 1}],
             })
 
+    def test_quote_only_product_cannot_be_ordered_and_nonfinite_quantity_rejected(self):
+        product = self._product()
+        product.ejrf_web_mode = "quote"
+        values = {
+            "website_id": self.website.id, "origin": "web_order", "name": "Cliente modos QA",
+            "email": "modos@example.test", "lines": [{"product_id": product.product_variant_id.id, "quantity": 1}],
+        }
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].ejrf_create_public_request(values)
+        values["origin"] = "web_quote"
+        values["lines"][0]["quantity"] = float("nan")
+        with self.assertRaises(ValidationError):
+            self.env["sale.order"].ejrf_create_public_request(values)
+
+    def test_other_company_article_is_rejected(self):
         other_company = self.env["res.company"].create({"name": "Otra tienda QA"})
         other_product = self._product(name="Artículo otra compañía")
         other_product.with_company(other_company).write({"company_id": other_company.id})

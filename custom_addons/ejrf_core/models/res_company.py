@@ -78,8 +78,13 @@ class ResCompany(models.Model):
         ]
 
     @api.model
+    def _ejrf_is_profile_admin(self):
+        business_group = self.env.ref("ejrf_commerce.group_ejrf_administrator", raise_if_not_found=False)
+        return self.env.su or self.env.user.has_group("base.group_system") or bool(business_group and self.env.user.has_group("ejrf_commerce.group_ejrf_administrator"))
+
+    @api.model
     def _ejrf_check_profile_admin(self):
-        if not self.env.su and not self.env.user.has_group("base.group_system"):
+        if not self._ejrf_is_profile_admin():
             raise AccessError(_("Solo una persona administradora puede cambiar la configuración del negocio."))
 
     @api.model
@@ -171,7 +176,7 @@ class ResCompany(models.Model):
             "company_id": company.id,
             "company_name": company.name,
             "onboarding_completed": company.ejrf_onboarding_completed,
-            "can_configure": self.env.su or self.env.user.has_group("base.group_system"),
+            "can_configure": self._ejrf_is_profile_admin(),
             "profile": self._ejrf_company_profile(company),
             "business_types": self._ejrf_business_types(),
             "capability_options": self._ejrf_capability_options(),
@@ -181,7 +186,7 @@ class ResCompany(models.Model):
     def ejrf_save_onboarding(self, data):
         self._ejrf_check_profile_admin()
         company = self.env.company
-        company.check_access("write")
+        company.check_access("read")
 
         if not isinstance(data, dict):
             raise ValidationError(_("No pudimos leer la configuración. Revisa la información e inténtalo nuevamente."))
@@ -232,7 +237,8 @@ class ResCompany(models.Model):
         if logo_data:
             values["logo"] = self._ejrf_validate_logo(logo_data)
 
-        company.write(values)
+        # Only the validated profile fields of the active, accessible company.
+        company.sudo().write(values)
         return self.ejrf_get_onboarding_state()
 
     @api.model

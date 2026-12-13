@@ -2,7 +2,7 @@ import os
 
 from lxml import etree
 from odoo import Command
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -49,6 +49,28 @@ class TestEjrfECF(TransactionCase):
         })
         move.action_post()
         return move
+
+    def test_technical_xml_and_status_cannot_be_forged_by_billing_user(self):
+        move = self._invoice()
+        user = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Cobros sin fiscal QA", "login": "ejrf-fiscal-restricted-qa",
+            "company_id": self.company.id, "company_ids": [Command.set([self.company.id])],
+            "group_ids": [Command.set([self.env.ref("ejrf_commerce.group_ejrf_billing").id])],
+        })
+        with self.assertRaises(AccessError):
+            move.with_user(user).read(["ejrf_ecf_xml"])
+        with self.assertRaises(AccessError):
+            move.with_user(user).write({"ejrf_ecf_state": "accepted"})
+        with self.assertRaises(AccessError):
+            move.with_user(user).with_context(_ejrf_fiscal_result=True).write({"ejrf_ecf_state": "accepted"})
+        with self.assertRaises(AccessError):
+            self.env["account.move"].with_user(user).create({"move_type": "out_invoice", "partner_id": self.partner.id, "ejrf_ecf_state": "accepted"})
+
+    def test_fiscal_action_rejects_other_active_company(self):
+        move = self._invoice()
+        other = self.env["res.company"].create({"name": "Otra compañía fiscal M08 QA"})
+        with self.assertRaises(ValidationError):
+            self.env["account.move"].with_company(other).ejrf_prepare_electronic(move.id)
 
     XSD_NS = "http://www.w3.org/2001/XMLSchema"
 
@@ -206,35 +228,22 @@ class TestEjrfECF(TransactionCase):
         self.assertFalse(signer.verify(altered))
 
     def test_mock_dgii_send_status_accept_and_reject(self):
-        accepted = self._invoice("32")
-        built = self.env["ejrf_ecf.ecf_builder"].build(accepted)
-        signed = self.env["ejrf_ecf.qa_signer"].sign(built["xml"])
-        accepted.write({
-            "ejrf_ecf_environment": "mock",
-            "ejrf_ecf_xml": built["xml"],
-            "ejrf_ecf_signed_xml": signed["xml"],
-            "ejrf_ecf_state": "ready",
-            "ejrf_encf": built["encf"],
-            "ejrf_ecf_hash": built["hash"],
-        })
+        accepted = self._invoice("31")
+        prepared = accepted.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(accepted.id)
+        self.assertEqual(prepared["state"], "ready")
+        self.assertTrue(self.env["ejrf_ecf.qa_signer"].verify(accepted.ejrf_ecf_signed_xml))
         sent = accepted.with_user(self.env.ref("base.user_admin")).ejrf_send_mock(accepted.id)
         self.assertEqual(sent["state"], "processing")
         self.assertTrue(accepted.ejrf_ecf_track_id.startswith("MOCK-"))
         status = accepted.with_user(self.env.ref("base.user_admin")).ejrf_query_mock(accepted.id)
         self.assertEqual(status["state"], "accepted")
+        html, _ = self.env["ir.actions.report"]._render_qweb_html("ejrf_ecf.action_report_ejrf_ecf", accepted.ids)
+        self.assertIn(b"MOCK", html)
+        self.assertIn(accepted.ejrf_encf.encode(), html)
 
         rejected = self._invoice("31")
         rejected.ejrf_ecf_mock_scenario = "reject"
-        built = self.env["ejrf_ecf.ecf_builder"].build(rejected)
-        signed = self.env["ejrf_ecf.qa_signer"].sign(built["xml"])
-        rejected.write({
-            "ejrf_ecf_environment": "mock",
-            "ejrf_ecf_xml": built["xml"],
-            "ejrf_ecf_signed_xml": signed["xml"],
-            "ejrf_ecf_state": "ready",
-            "ejrf_encf": built["encf"],
-            "ejrf_ecf_hash": built["hash"],
-        })
+        rejected.with_user(self.env.ref("base.user_admin")).ejrf_prepare_electronic(rejected.id)
         rejected.with_user(self.env.ref("base.user_admin")).ejrf_send_mock(rejected.id)
         status = rejected.with_user(self.env.ref("base.user_admin")).ejrf_query_mock(rejected.id)
         self.assertIn(status["state"], ("rejected", "mock_rejected"))

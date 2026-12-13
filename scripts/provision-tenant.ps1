@@ -93,7 +93,7 @@ $tenantConfigContents = @(
 
 $python = Join-Path $script:ProjectRoot ".venv\Scripts\python.exe"
 $runner = Join-Path $script:ProjectRoot "scripts\run-odoo.py"
-$modules = "base,web,mail,contacts,sale_management,account,website,website_sale,portal,ejrf_core,ejrf_commerce,ejrf_ui,ejrf_website,ejrf_ecf"
+$modules = "base,web,mail,contacts,sale_management,account,website,website_sale,portal,ejrf_core,ejrf_commerce,ejrf_ui,ejrf_website,ejrf_ecf,ejrf_ai"
 
 & $python $runner --config $tenantConfig -d $Slug --init $modules --without-demo --stop-after-init
 if ($LASTEXITCODE -ne 0) {

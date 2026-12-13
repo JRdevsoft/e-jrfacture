@@ -13,6 +13,7 @@
     "assets": {
         "web.assets_frontend": [
             "ejrf_website/static/src/scss/ejrf_public.scss",
+            "ejrf_website/static/src/js/submit.js",
         ],
     },
     "installable": True,

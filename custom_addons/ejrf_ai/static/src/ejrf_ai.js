@@ -1,13 +1,13 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy } from "@odoo/owl";
+import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
 
 export class EjrfAiAssistant extends Component {
     static template = "ejrf_ai.Assistant";
 
     setup() {
-        this.rpc = useService("rpc");
-        this.state = useState({
+        this.rpc = rpc;
+        this.state = proxy({
             open: false,
             processing: false,
             conversationId: false,
@@ -58,6 +58,9 @@ export class EjrfAiAssistant extends Component {
             this.state.conversationId = result.conversation_id || this.state.conversationId;
             this.state.status = result.status || this.state.status;
             this.state.messages.push({role: "assistant", text: result.reply});
+            if (result.result) {
+                this.state.messages.push({role: "assistant", text: this.formatResult(result.result)});
+            }
             this.state.confirmation = result.confirmation || false;
         } catch {
             this.state.messages.push({
@@ -70,8 +73,21 @@ export class EjrfAiAssistant extends Component {
     }
 
     getScreenContext() {
-        const action = window.location.hash || "";
-        return action.includes("ejrf") ? {record_model: "", record_id: 0} : {};
+        const workspace = document.querySelector('[data-ejrf-record-model]');
+        return workspace ? {
+            record_model: workspace.dataset.ejrfRecordModel,
+            record_id: Number(workspace.dataset.ejrfRecordId),
+        } : {};
+    }
+
+    formatResult(result) {
+        if (Array.isArray(result)) {
+            return result.length ? result.map(item => `${item.name || item.partner_name || 'Resultado'}${item.pending !== undefined ? ': pendiente ' + item.pending.toFixed(2) : ''}`).join('\n') : 'No hay resultados.';
+        }
+        if (result.company_name) {
+            return `Ventas de hoy: ${result.sales_today}. Cotizaciones pendientes: ${result.pending_quotes}.`;
+        }
+        return result.name ? `${result.name}${result.id ? ' (número ' + result.id + ')' : ''}` : 'Consulta realizada.';
     }
 
     async confirm() {
@@ -88,6 +104,9 @@ export class EjrfAiAssistant extends Component {
                 role: "assistant",
                 text: result.status === "OK" ? "Operación realizada." : "No pudimos realizar la operación.",
             });
+            if (result.result) {
+                this.state.messages.push({role: "assistant", text: this.formatResult(result.result)});
+            }
         } catch (error) {
             this.state.confirmation = false;
             this.state.messages.push({
@@ -99,8 +118,17 @@ export class EjrfAiAssistant extends Component {
         }
     }
 
-    cancelConfirmation() {
-        this.state.confirmation = false;
+    async cancelConfirmation() {
+        if (!this.state.confirmation || this.state.processing) return;
+        this.state.processing = true;
+        try {
+            await this.rpc("/ejrf_ai/cancel", {token: this.state.confirmation.token});
+            this.state.confirmation = false;
+        } catch {
+            this.state.messages.push({role: "assistant", text: "No pudimos cancelar la operación. Inténtalo nuevamente."});
+        } finally {
+            this.state.processing = false;
+        }
     }
 }
 

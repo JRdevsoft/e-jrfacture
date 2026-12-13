@@ -20,7 +20,10 @@ El provisioning acepta solo `ejrf_[a-z0-9]+(?:_[a-z0-9]+)*`, longitud 5-63. Los 
 
 ## Subdominio y dbfilter
 
-El host determina el tenant. La plantilla usa `dbfilter = ^ejrf_[a-z0-9]+(?:_[a-z0-9]+)*$`.
+El host determina el tenant. La plantilla usa `dbfilter = ^ejrf_%d$` y requiere
+que el primer componente del hostname sea el slug, por ejemplo
+`comercialabc.example.test` → `ejrf_comercialabc`. Un filtro que acepta todos
+los nombres `ejrf_*` no constituye aislamiento por host.
 
 Ejemplo en reverse proxy:
 
@@ -28,7 +31,12 @@ Ejemplo en reverse proxy:
 - Tenant `comercialabc`
 - Base `ejrf_comercialabc`
 
-La relacion exacta debe implementarse en proxy/DNS sin listas internas de clientes.
+El proxy debe rechazar hosts desconocidos y sobrescribir los headers reenviados.
+Para slugs con guiones bajos, dominios personalizados u otra convención, usa
+servicios/configuraciones con filtro exacto por base y una relación de host
+explícita. La plantilla no resuelve automáticamente esos casos. El aislamiento
+debe probarse con el proxy real antes de exponerlo. Desarrollo conserva un filtro
+exacto a `ejrf_dev`.
 
 ## Database Manager
 
@@ -44,6 +52,12 @@ Internet -> HTTPS -> reverse proxy -> Odoo. Habilitar proxy headers confiables, 
 - `backup-tenant.ps1`: dump PostgreSQL + filestore;
 - `restore-tenant.ps1`: restore solo a destinos QA no existentes;
 - `health-check.ps1`: comprueba HTTP, base y modulos.
+- Health valida cada addon obligatorio; `-RequireAI` añade la comprobación de IA.
+- Provisioning instala también `ejrf_ai`, deshabilitado por defecto por compañía.
+
+El drill histórico está en `SAAS_QA_DRILL.md`. No se repitió en Mandato 08 porque
+`AGENTS.md` limita las operaciones de base de datos a `ejrf_dev`. El backup smoke
+actual no prueba restauración ni consistencia de una copia con escrituras activas.
 
 ## Fiscal
 

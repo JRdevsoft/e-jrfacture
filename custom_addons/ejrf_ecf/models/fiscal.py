@@ -20,6 +20,9 @@ ECF_TYPES = [
     ("47", "47 - Comprobante Electrónico para Pagos al Exterior"),
 ]
 
+# An object identity cannot be supplied by a JSON/RPC caller.
+_FISCAL_RESULT_TOKEN = object()
+
 
 class ResCompany(models.Model):
     _inherit = "res.company"
@@ -88,9 +91,9 @@ class AccountMove(models.Model):
     ejrf_ecf_signed_at = fields.Datetime(string="Firmado", copy=False)
     ejrf_ecf_sent_at = fields.Datetime(string="Enviado", copy=False)
     ejrf_ecf_security_code = fields.Char(string="Código de seguridad", copy=False)
-    ejrf_ecf_xml = fields.Text(string="XML generado", copy=False)
-    ejrf_ecf_signed_xml = fields.Text(string="XML firmado", copy=False)
-    ejrf_ecf_response = fields.Text(string="Respuesta fiscal", copy=False)
+    ejrf_ecf_xml = fields.Text(string="XML generado", copy=False, groups="ejrf_ecf.group_ecf_billing")
+    ejrf_ecf_signed_xml = fields.Text(string="XML firmado", copy=False, groups="ejrf_ecf.group_ecf_billing")
+    ejrf_ecf_response = fields.Text(string="Respuesta fiscal", copy=False, groups="ejrf_ecf.group_ecf_billing")
     ejrf_ecf_error = fields.Text(string="Error técnico", copy=False)
     ejrf_ecf_hash = fields.Char(string="Hash", size=64, copy=False)
     ejrf_ecf_retry_count = fields.Integer(string="Reintentos", default=0, copy=False)
@@ -108,7 +111,33 @@ class AccountMove(models.Model):
     ejrf_ecf_contingency_start = fields.Datetime(string="Inicio contingencia", copy=False)
     ejrf_ecf_contingency_end = fields.Datetime(string="Fin contingencia", copy=False)
 
+    def write(self, values):
+        protected = set(values) & {
+            "ejrf_encf", "ejrf_ecf_environment", "ejrf_ecf_state", "ejrf_ecf_track_id",
+            "ejrf_ecf_generated_at", "ejrf_ecf_signed_at", "ejrf_ecf_sent_at",
+            "ejrf_ecf_security_code", "ejrf_ecf_xml", "ejrf_ecf_signed_xml",
+            "ejrf_ecf_response", "ejrf_ecf_error", "ejrf_ecf_hash", "ejrf_ecf_retry_count",
+        }
+        if protected and not self.env.su and self.env.context.get("_ejrf_fiscal_result") is not _FISCAL_RESULT_TOKEN:
+            raise AccessError(_("El estado electrónico solo puede cambiar mediante las acciones autorizadas."))
+        return super().write(values)
+
+    @api.model_create_multi
+    def create(self, values_list):
+        if not self.env.su:
+            for values in values_list:
+                if any(values.get(key) for key in ("ejrf_ecf_xml", "ejrf_ecf_signed_xml", "ejrf_ecf_track_id", "ejrf_encf")) or values.get("ejrf_ecf_state", "draft") != "draft":
+                    raise AccessError(_("Prepara el comprobante con las acciones autorizadas después de crear la factura."))
+        return super().create(values_list)
+
+    def _ejrf_write_result(self, values):
+        return self.with_context(_ejrf_fiscal_result=_FISCAL_RESULT_TOKEN).write(values)
+
     def _ejrf_check_ecf_permission(self, admin=False):
+        if any(move.company_id != self.env.company for move in self):
+            raise ValidationError(_("Selecciona un documento de la compañía activa."))
+        if self and not self.try_lock_for_update():
+            raise ValidationError(_("El comprobante se está procesando. Inténtalo nuevamente."))
         if not self.env.su:
             group = "ejrf_ecf.group_ecf_admin" if admin else "ejrf_ecf.group_ecf_billing"
             if not self.env.user.has_group(group):
@@ -185,7 +214,7 @@ class AccountMove(models.Model):
                 result["xml"], move.ejrf_ecf_type, environment="mock"
             )
             signed = self.env["ejrf_ecf.qa_signer"].sign(result["xml"])
-            move.write({
+            move._ejrf_write_result({
                 "ejrf_ecf_environment": "mock",
                 "ejrf_ecf_xml": result["xml"],
                 "ejrf_ecf_signed_xml": signed["xml"],
@@ -218,7 +247,7 @@ class AccountMove(models.Model):
             raise ValidationError(_("Este comprobante ya fue enviado."))
         client = self.env["ejrf_ecf.dgii_client"].mock()
         response = client.send(move)
-        move.write({
+        move._ejrf_write_result({
             "ejrf_ecf_track_id": response["track_id"],
             "ejrf_ecf_sent_at": fields.Datetime.now(),
             "ejrf_ecf_state": "processing",
@@ -252,7 +281,7 @@ class AccountMove(models.Model):
             raise ValidationError(_("Este comprobante aún no tiene TrackID MOCK."))
         client = self.env["ejrf_ecf.dgii_client"].mock()
         result = client.status(move)
-        move.write({
+        move._ejrf_write_result({
             "ejrf_ecf_state": result["state"],
             "ejrf_ecf_response": result["message"],
             "ejrf_ecf_error": result.get("error"),

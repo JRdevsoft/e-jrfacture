@@ -1,8 +1,8 @@
 # Fuentes DGII
 
-Fecha de revisión: 12 de diciembre de 2026.
+Fecha de revisión: 13 de diciembre de 2026.
 
-Fuente principal: https://www.dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscalesElectronicosE-CF/Paginas/documentacionSobreE-CF.aspx
+Fuente principal: https://dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscalesElectronicosE-CF/Paginas/documentacionSobreE-CF.aspx
 
 | Archivo oficial | Versión | SHA-256 |
 |---|---|---|
@@ -28,7 +28,15 @@ Los 15 esquemas fueron compilados con lxml/libxml2. Ningún archivo contiene `xs
 
 e-CF 31, RFCE 32 y ACECF contienen defectos internos que impiden la compilación con el motor principal. Los archivos oficiales originales se conservaron sin modificación y sus hashes no cambiaron.
 
-Los 10 e-CF 32-47 restantes compilan con el motor principal; ARECF, ANECF y Semilla también. El diagnóstico completo, los hashes y los errores exactos están en `DGII_XSD_STATUS.md`.
+Los nueve e-CF 32-47 restantes compilan con el motor principal; ARECF, ANECF y
+Semilla también. El diagnóstico completo está en `DGII_XSD_STATUS.md`.
+
+Mandato 08: se volvió a leer la página oficial y se descargaron en memoria sus
+15 enlaces XSD; los 15 SHA-256 coinciden con este inventario, sin reemplazar
+archivos. El portal identifica E31/E32 como v1.0 modificados el 16/10/2025,
+RFCE el 20/06/2023 y ACECF el 21/12/2022. La comprobación local reproducible es
+`scripts/audit-xsd.py`; la comparación en red se conserva en
+`logs/mvp-official-xsd.json`. No se cambiaron reglas, tasas ni cálculos fiscales.
 
 | Documento | Estado | Origen oficial | Uso en e-JRfacture |
 |---|---|---|---|
@@ -36,6 +44,8 @@ Los 10 e-CF 32-47 restantes compilan con el motor principal; ARECF, ANECF y Semi
 | Facturador Gratuito DGII | Consultado | https://fg.dgii.gov.do/ecf/portalfg | Identifica la herramienta oficial de referencia; no sustituye especificaciones técnicas ni XSD. |
 | Sitio institucional DGII | Consultado | https://www.dgii.gov.do/ | Se verificó disponibilidad institucional. Los enlaces técnicos públicos exactos no estuvieron disponibles sin autenticación. |
 
-No se encontraron ni se descargaron documentos técnicos oficiales públicos con versión verificable desde enlaces directos disponibles en esta revisión. Por ello no se incluyó ningún XSD oficial y no se implementó una estructura XML fiscal productiva basada en memoria.
+La indisponibilidad de enlaces documentada en una fase inicial quedó superada
+para los XSD: existen 15 originales oficiales verificados. Esto no implica
+certificación del generador, de la firma QA ni del transporte MOCK.
 
 Antes de activar producción, el responsable autorizado debe descargar desde el portal oficial vigente los documentos requeridos y registrar versión, fecha de publicación/modificación y licencia de uso.

@@ -248,10 +248,18 @@
                             <h1 t-out="'Solicitar cotización' if mode == 'quote' else 'Realizar pedido'"/>
                             <p t-if="product" t-out="product.name"/>
                             <div t-if="values.get('error')" class="ejrf_form_error" role="alert" t-out="values['error']"/>
-                            <form t-att-action="'/tienda/cotizacion?product_id=%s' % product.id if product else '/tienda/cotizacion'"
+                            <form t-att-action="'/tienda/pedido' if mode == 'order' else '/tienda/cotizacion'"
                                   method="post" class="ejrf_request_form">
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <input t-if="product" type="hidden" name="product_id" t-att-value="product.id"/>
+                                <t t-else="">
+                                    <label for="ejrf_requested_product">Producto o servicio</label>
+                                    <select id="ejrf_requested_product" name="product_id" required="required">
+                                        <option value="">Selecciona un artículo</option>
+                                        <option t-foreach="available_products" t-as="article" t-att-value="article.id" t-out="article.name"/>
+                                    </select>
+                                    <p><a href="/tienda">Ver el catálogo completo</a></p>
+                                </t>
                                 <label for="ejrf_name">Nombre</label>
                                 <input id="ejrf_name" name="name" required="required" maxlength="120" t-att-value="values.get('name')"/>
                                 <label for="ejrf_company">Empresa (opcional)</label>

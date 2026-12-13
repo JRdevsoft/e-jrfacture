@@ -38,35 +38,41 @@ class MockAIProvider(AIProvider):
         if "producto" in text and ("buscar" in text or "muéstrame" in text or "muestrame" in text):
             query = text.replace("busca", "").replace("buscar", "").replace("producto", "").replace("muéstrame", "").replace("muestrame", "").strip()
             return {"reply": "Voy a buscar el producto.", "tool": "product_search", "arguments": {"query": query}}
-        if "cotización qa" in text or "cotizacion qa" in text:
-            return {"reply": "Voy a preparar una cotización QA.", "tool": "quotation_create", "arguments": {"quick_qa": True}}
         if "crear cotización" in text or "crear cotizacion" in text:
-            return {"reply": "Voy a preparar una cotización.", "tool": "quotation_create", "arguments": {}}
+            match = re.search(r"cliente\s+(\d+)\s+art[ií]culo\s+(\d+)\s+cantidad\s+([\d.]+)\s+precio\s+([\d.]+)", text)
+            arguments = {"partner_id": int(match[1]), "lines": [{"product_id": int(match[2]), "quantity": float(match[3]), "price": float(match[4])}]} if match else {}
+            return {"reply": "Voy a preparar una cotización.", "tool": "quotation_create", "arguments": arguments}
         if "crear venta" in text or "crea una venta" in text:
             return {"reply": "Voy a preparar una venta.", "tool": "sale_create", "arguments": {}}
         if "confirma" in text or "confirmar" in text:
             order_id = context.get("record_id") if context.get("record_model") == "sale.order" else 0
+            target = re.search(r"venta\s+(\d+)", text)
+            order_id = int(target[1]) if target else order_id
             return {"reply": "Confirmar requiere autorización.", "tool": "sale_confirm", "arguments": {"order_id": order_id}}
         if "genera" in text and "factura" in text:
             order_id = context.get("record_id") if context.get("record_model") == "sale.order" else 0
+            target = re.search(r"venta\s+(\d+)", text)
+            order_id = int(target[1]) if target else order_id
             return {"reply": "Generar una factura requiere confirmación.", "tool": "invoice_create", "arguments": {"order_id": order_id}}
         if "estado" in text and ("e-cf" in text or "ecf" in text):
             return {"reply": "Voy a consultar el estado e-CF.", "tool": "ecf_status", "arguments": {"move_id": context.get("record_id") if context.get("record_model") == "account.move" else 0}}
         payment = re.search(r"(?:pago|cobro)\s+(?:de\s+)?([\d,.]+)", text)
         if payment:
             amount = float(payment.group(1).replace(",", ""))
+            target = re.search(r"factura\s+(\d+)", text)
+            method = re.search(r"m[eé]todo\s+(\d+)", text)
             return {
                 "reply": "Voy a preparar el cobro.",
                 "tool": "payment_register",
                 "arguments": {
-                    "move_id": context.get("record_id") if context.get("record_model") == "account.move" else 0,
+                    "move_id": int(target[1]) if target else (context.get("record_id") if context.get("record_model") == "account.move" else 0),
                     "amount": amount,
-                    "journal_id": 0,
+                    "journal_id": int(method[1]) if method else 0,
                 },
             }
         if "publica" in text or "despublica" in text:
             published = "despublica" not in text
-            query = text.replace("publica", "").replace("despublica", "").replace("producto", "").strip()
+            query = re.sub(r"^(?:despublica|publica)\s+(?:producto\s+)?", "", text).strip()
             return {
                 "reply": "Voy a preparar el cambio de publicación.",
                 "tool": "website_publish",

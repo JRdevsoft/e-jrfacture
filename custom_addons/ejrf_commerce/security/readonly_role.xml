@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Global mutation rules are needed: ACLs grant access additively, and
+         base.group_user already grants contact creation to internal users. -->
+    <record id="consulta_partner_readonly" model="ir.access">
+        <field name="name">Consulta: clientes solo lectura</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="operation">cud</field>
+        <field name="domain">[('id', '=', False)] if user.has_group('ejrf_commerce.group_ejrf_consulta') and not (user.has_group('ejrf_commerce.group_ejrf_sales') or user.has_group('ejrf_commerce.group_ejrf_billing') or user.has_group('base.group_system')) else [(1, '=', 1)]</field>
+    </record>
+    <record id="consulta_product_readonly" model="ir.access">
+        <field name="name">Consulta: artículos solo lectura</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="operation">cud</field>
+        <field name="domain">[('id', '=', False)] if user.has_group('ejrf_commerce.group_ejrf_consulta') and not (user.has_group('ejrf_commerce.group_ejrf_sales') or user.has_group('ejrf_commerce.group_ejrf_billing') or user.has_group('base.group_system')) else [(1, '=', 1)]</field>
+    </record>
+    <record id="consulta_sale_readonly" model="ir.access">
+        <field name="name">Consulta: ventas solo lectura</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="operation">cud</field>
+        <field name="domain">[('id', '=', False)] if user.has_group('ejrf_commerce.group_ejrf_consulta') and not (user.has_group('ejrf_commerce.group_ejrf_sales') or user.has_group('ejrf_commerce.group_ejrf_billing') or user.has_group('base.group_system')) else [(1, '=', 1)]</field>
+    </record>
+    <record id="consulta_invoice_readonly" model="ir.access">
+        <field name="name">Consulta: facturas solo lectura</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">cud</field>
+        <field name="domain">[('id', '=', False)] if user.has_group('ejrf_commerce.group_ejrf_consulta') and not (user.has_group('ejrf_commerce.group_ejrf_sales') or user.has_group('ejrf_commerce.group_ejrf_billing') or user.has_group('base.group_system')) else [(1, '=', 1)]</field>
+    </record>
+</odoo>

@@ -1,3 +1,5 @@
+import math
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
@@ -18,8 +20,8 @@ class EjrfAccountMoveCommerce(models.Model):
         today = fields.Date.today()
         due = self.invoice_date_due
         overdue = bool(due and due < today and self.payment_state not in ("paid", "reversed"))
-        residual = max(float(self.amount_residual_signed or 0), 0)
-        paid = max(float(self.amount_total_signed - self.amount_residual_signed), 0)
+        residual = max(float(self.amount_residual or 0), 0)
+        paid = max(float(self.amount_total - self.amount_residual), 0)
         return {
             "id": self.id,
             "name": self.name,
@@ -66,6 +68,10 @@ class EjrfAccountMoveCommerce(models.Model):
         if not move.exists():
             raise ValidationError(_("La factura no existe."))
         move.check_access("write")
+        self.env["account.payment.register"].check_access("create")
+        if not move.try_lock_for_update():
+            raise ValidationError(_("La factura se está cobrando. Inténtalo nuevamente."))
+        move.invalidate_recordset()
         if move.company_id != self.env.company:
             raise ValidationError(_("No puedes cobrar una factura de otra compañía."))
         if move.move_type != "out_invoice":
@@ -78,8 +84,8 @@ class EjrfAccountMoveCommerce(models.Model):
             payment_amount = float(amount)
         except (TypeError, ValueError):
             raise ValidationError(_("El monto del pago debe ser válido."))
-        residual = float(move.amount_residual_signed or 0)
-        if payment_amount <= 0:
+        residual = float(move.amount_residual or 0)
+        if not math.isfinite(payment_amount) or payment_amount <= 0:
             raise ValidationError(_("El monto del pago debe ser mayor que cero."))
         if payment_amount > residual + 0.0001:
             raise ValidationError(_("El monto del pago no puede superar el saldo pendiente."))
@@ -98,7 +104,7 @@ class EjrfAccountMoveCommerce(models.Model):
             ).create({
                 "journal_id": journal.id,
                 "amount": payment_amount,
-                "payment_date": fields.Date.today(),
+                "payment_date": fields.Date.context_today(self.with_context(tz=self.env.context.get("tz") or self.env.user.tz or "America/Santo_Domingo")),
             })
             wizard.action_create_payments()
         except AccessError:

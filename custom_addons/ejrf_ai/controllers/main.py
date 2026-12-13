@@ -7,7 +7,7 @@ class EjrfAIController(http.Controller):
     def status(self, **kwargs):
         company = request.env.company
         if not company.ejrf_ai_enabled:
-            return {"status": "NOT_CONFIGURED", "provider": company.ejrf_ai_provider}
+            return {"status": "DISABLED", "provider": company.ejrf_ai_provider}
         return {
             "status": "MOCK" if company.ejrf_ai_provider == "mock" else "NOT_CONFIGURED",
             "provider": company.ejrf_ai_provider,
@@ -15,15 +15,17 @@ class EjrfAIController(http.Controller):
 
     @http.route("/ejrf_ai/chat", type="jsonrpc", auth="user", methods=["POST"], csrf=True)
     def chat(self, **kwargs):
-        payload = request.jsonrequest or {}
         result = request.env["ejrf.ai.assistant"].chat(
-            payload.get("message"),
-            payload.get("conversation_id"),
-            payload.get("context") or {},
+            kwargs.get("message"),
+            kwargs.get("conversation_id"),
+            kwargs.get("context") or {},
         )
         return result
 
     @http.route("/ejrf_ai/confirm", type="jsonrpc", auth="user", methods=["POST"], csrf=True)
     def confirm(self, **kwargs):
-        payload = request.jsonrequest or {}
-        return request.env["ejrf.ai.assistant"].confirm(payload.get("token"))
+        return request.env["ejrf.ai.assistant"].confirm(kwargs.get("token"))
+
+    @http.route("/ejrf_ai/cancel", type="jsonrpc", auth="user", methods=["POST"], csrf=True)
+    def cancel(self, **kwargs):
+        return request.env["ejrf.ai.assistant"].cancel(kwargs.get("token"))

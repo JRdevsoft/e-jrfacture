@@ -35,7 +35,8 @@ No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consul
 - Cotizar y vender muestran cliente, articulos, cantidad, precio, subtotal, impuestos y total. Los totales proceden de `sale.order`.
 - La venta rapida evita pasos innecesarios y puede usar Consumidor final.
 - Las acciones confirmadas explican el resultado con lenguaje humano y conservan el acceso a cotizaciones y ventas recientes.
-- Las acciones futuras de facturacion, pagos, DGII y e-CF permanecen fuera de los accesos disponibles.
+- Facturación y cobros tienen acciones operativas; DGII real permanece bloqueada.
+  El flujo fiscal MOCK conserva avisos explícitos y permisos propios.
 
 ## Facturacion y cobros
 
@@ -63,3 +64,13 @@ Los formularios publicos solicitan solo nombre, empresa opcional, telefono, What
 ## Regla para cambios futuros
 
 Toda funcionalidad nueva debe evaluarse desde la perspectiva de un usuario que no conoce Odoo ni contabilidad. No exponer funcionalidad avanzada simplemente porque Odoo la tenga disponible; mostrarla solo cuando aporte valor al perfil del negocio.
+
+## Cierre Mandato 08
+
+- Cotizaciones y pedidos permiten abrir, ajustar y confirmar el documento.
+- Confirmar una venta abre su detalle para continuar con factura y cobro.
+- Clientes, publicación y perfil tienen accesos dentro de e-JRfacture.
+- Los guardados y cobros muestran progreso y evitan envíos simultáneos.
+- La navegación móvil se distribuye en varias líneas y conserva espacio inferior.
+- La vista previa identifica importes estimados; el servidor calcula los definitivos.
+- Plantillas del asistente y SCSS compatibles con este entorno Odoo 20.

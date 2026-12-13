@@ -6,7 +6,7 @@
     "license": "LGPL-3",
     "author": "e-JRfacture",
     "depends": ["ejrf_ui", "ejrf_ecf"],
-    "data": [],
+    "data": ["views/res_company_views.xml"],
     "assets": {
         "web.assets_backend": [
             "ejrf_ai/static/src/**/*",

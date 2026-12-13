@@ -52,7 +52,27 @@ Solo se envían datos mínimos necesarios al proveedor externo. Contenido almace
 
 ## Límites y costo
 
-Cada compañía puede configurar proveedor, modelo lógico, solicitudes por minuto/día y tamaño máximo de mensaje. MVP no implementa cobro SaaS.
+La administración de sistema configura proveedor y límites desde la compañía.
+Se aplican por usuario y compañía, por minuto y ventana móvil de 24 horas,
+contando la auditoría persistida. No son una cuota de facturación ni un limitador
+distribuido de concurrencia para un proveedor externo. El proveedor externo es
+una interfaz sin transporte implementado; añadir una API key no lo habilita.
+MVP no implementa cobro SaaS.
+
+Las cotizaciones necesitan cliente y líneas explícitos. Mock admite la entrada
+controlada `crear cotización cliente <id> artículo <id> cantidad <n> precio <n>`.
+No se crean contactos ni servicios QA automáticamente. Confirmar/facturar usa el
+documento abierto o un número explícito de venta. Un cobro requiere factura,
+monto y método explícitos. Publicar resuelve un nombre completo único antes de
+presentar la confirmación.
+
+Cancelar invalida el token en servidor. Confirmar revalida permisos y que IA esté
+habilitada, y bloquea la fila de confirmación. El registro cerrado valida tipos y
+rechaza argumentos adicionales. Las herramientas se ejecutan en savepoints para
+no conservar operaciones incompletas ante errores manejados.
+
+El historial visible vive en la sesión del componente; no es un historial
+persistente recuperable. La auditoría de acciones permanece en servidor.
 
 ## Estados
 

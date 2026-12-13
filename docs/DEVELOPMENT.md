@@ -8,7 +8,9 @@
 - PostgreSQL cliente/servidor: 19.0; servicio `postgresql-x64-19`, inicio automatico. `psql` y `pg_config` estan en `C:\Program Files\PostgreSQL\19\bin`; los scripts agregan temporalmente ese directorio al `PATH` del proceso.
 - Rol de desarrollo `ejrf_odoo`: LOGIN y CREATEDB, sin superusuario. Base `ejrf_dev`: propiedad de `ejrf_odoo`, acepta conexiones y tiene esquema Odoo inicializado.
 - Estado actual del servicio: `postgresql-x64-19` ejecutandose, con inicio automatico; conexion TCP a `127.0.0.1:5432` verificada.
-- Odoo inicializo `ejrf_dev`; `base`, `ejrf_core`, `ejrf_ui`, `ejrf_website` y sus dependencias `website`, `portal` y `sale` figuran instalados. `website_sale` permanece sin instalar.
+- Odoo inicializó `ejrf_dev`. Al cierre del Mandato 08 figuran instalados
+  `ejrf_core`, `ejrf_commerce`, `ejrf_ui`, `ejrf_website`, `ejrf_ecf`, `ejrf_ai`
+  y sus dependencias, incluyendo `website_sale`.
 - Odoo HTTP: `http://localhost:8069/web/login` respondio HTTP 200. El proceso de desarrollo permanece ejecutandose.
 - La ruta publica `http://localhost:8069/ejrfacture` responde HTTP 200 y muestra el contenido de e-JRfacture. La validacion actual no produjo errores de renderizado; los errores iniciales de la ruta y las advertencias QWeb de `t-esc` quedaron corregidos con el uso de `request.env.website` y `t-out`.
 - El log conserva una advertencia no critica de Odoo Mail: `markdown2` no esta instalado, por lo que el renderizado Markdown no esta disponible. Tambien registro `PermissionError` durante la limpieza del filestore en Odoo core al terminar pruebas anteriores; no se modifico el core.
@@ -16,7 +18,8 @@
 - Para compilar en Windows se uso Visual Studio Community 18 con MSVC 14.52 y Windows SDK. `rl-renderPM==4.0.3` se compilo desde el checkout upstream exacto `.runtime/rl-renderPM-mirror` (commit `887cae2b77ea1c2c050d3e4152c7a607ec717087`), que incluye fuentes omitidas por el sdist de PyPI. `config/odoo-build-constraints.txt` fija wheel 0.43.0 solo durante la construccion aislada.
 - `.env` y la configuracion local generada estan excluidos de Git.
 
-La provision de PostgreSQL no modifica bases ajenas. La inicializacion local de Odoo y la instalacion de `ejrf_core` en `ejrf_dev` fueron completadas y verificadas.
+La inicialización local fue completada. Mandato 08 operó solamente `ejrf_dev`;
+los resultados actuales y las reservas están en `MVP_QA_EVIDENCE.md`.
 
 ## Operacion SaaS local
 

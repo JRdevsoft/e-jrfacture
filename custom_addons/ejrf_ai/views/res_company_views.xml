@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="company_ai_settings" model="ir.ui.view">
+        <field name="name">ejrf.company.ai.settings</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Asistente e-JRfacture" groups="base.group_system">
+                    <div class="alert alert-info" role="status">Mock local es solo para pruebas. El proveedor externo permanece sin conexión hasta su implementación y configuración autorizada.</div>
+                    <field name="ejrf_ai_enabled" string="Habilitar asistente"/>
+                    <field name="ejrf_ai_provider" string="Proveedor"/>
+                    <field name="ejrf_ai_requests_per_minute" string="Consultas por minuto y usuario"/>
+                    <field name="ejrf_ai_requests_per_day" string="Consultas por día y usuario"/>
+                    <field name="ejrf_ai_max_message_length" string="Tamaño máximo del mensaje"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

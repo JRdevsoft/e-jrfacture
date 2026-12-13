@@ -8,6 +8,8 @@
     "depends": ["sale_management", "account", "website_sale", "ejrf_core"],
     "data": [
         "security/security.xml",
+        "security/readonly_role.xml",
+        "security/ir.access.csv",
         "views/ejrf_commerce_views.xml",
     ],
     "demo": [],

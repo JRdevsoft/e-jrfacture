@@ -13,7 +13,6 @@ if (-not $BackupRoot) {
     $BackupRoot = Join-Path $script:ProjectRoot "backups\tenant"
 }
 $environment = Write-DevConfig
-Test-DevPostgres -Environment $environment
 $pgDump = Get-Command pg_dump -ErrorAction SilentlyContinue
 if (-not $pgDump) {
     throw "pg_dump no esta disponible."
@@ -23,7 +22,7 @@ $previousPassword = $env:PGPASSWORD
 try {
     $env:PGPASSWORD = $environment.Settings["ODOO_DB_PASSWORD"]
     $psql = (Get-PostgresClient).Source
-    $exists = & $psql -h 127.0.0.1 -p 5432 -U ejrf_odoo -d postgres -v ON_ERROR_STOP=1 -Atqc "SELECT 1 FROM pg_database WHERE datname='$Database'"
+    $exists = & $psql -h 127.0.0.1 -p 5432 -U ejrf_odoo -d $Database -v ON_ERROR_STOP=1 -Atqc "SELECT 1"
     if ($LASTEXITCODE -ne 0 -or $exists -ne "1") {
         throw "La base '$Database' no existe."
     }

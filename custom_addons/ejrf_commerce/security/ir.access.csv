@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,operation
+sales_product_template,Ventas artículos,product.model_product_template,group_ejrf_sales,cru
+sales_product_variant,Ventas variantes,product.model_product_product,group_ejrf_sales,cru
+consulta_sale_order,Consulta ventas,sale.model_sale_order,group_ejrf_consulta,r
+consulta_sale_line,Consulta líneas venta,sale.model_sale_order_line,group_ejrf_consulta,r
+consulta_invoice,Consulta facturas,account.model_account_move,group_ejrf_consulta,r
+consulta_invoice_line,Consulta líneas factura,account.model_account_move_line,group_ejrf_consulta,r
+consulta_journal,Consulta métodos cobro,account.model_account_journal,group_ejrf_consulta,r
+consulta_payment,Consulta cobros,account.model_account_payment,group_ejrf_consulta,r

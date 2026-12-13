@@ -1,8 +1,8 @@
-import re
+import math
 
 from odoo import http
 from odoo.http import request
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class EjrfWebsiteController(http.Controller):
@@ -181,7 +181,7 @@ class EjrfWebsiteController(http.Controller):
             quantity = float(quantity)
         except (TypeError, ValueError):
             raise ValidationError("Indica una cantidad válida.")
-        if quantity <= 0 or quantity > 10000:
+        if not math.isfinite(quantity) or quantity <= 0 or quantity > 10000:
             raise ValidationError("Indica una cantidad válida.")
         product_id = kwargs.get("product_id")
         lines = []
@@ -227,7 +227,8 @@ class EjrfWebsiteController(http.Controller):
     def quote_request(self, product_id=None, **kwargs):
         if http.request.httprequest.method == "POST":
             try:
-                result = self._public_request("web_quote", dict(kwargs, product_id=product_id))
+                with request.env.cr.savepoint():
+                    result = self._public_request("web_quote", dict(kwargs, product_id=product_id))
                 return request.render(
                     "ejrf_website.public_request_received",
                     {
@@ -236,7 +237,7 @@ class EjrfWebsiteController(http.Controller):
                         "request_name": result["name"],
                     },
                 )
-            except ValidationError as error:
+            except (AccessError, ValidationError) as error:
                 kwargs["error"] = error.args[0] if error.args else "No pudimos procesar tu solicitud."
         return self._render_request_form("quote", product_id, kwargs)
 
@@ -250,7 +251,8 @@ class EjrfWebsiteController(http.Controller):
     )
     def order_request(self, product_id=None, **kwargs):
         try:
-            result = self._public_request("web_order", dict(kwargs, product_id=product_id))
+            with request.env.cr.savepoint():
+                result = self._public_request("web_order", dict(kwargs, product_id=product_id))
             return request.render(
                 "ejrf_website.public_request_received",
                 {
@@ -259,7 +261,7 @@ class EjrfWebsiteController(http.Controller):
                     "request_name": result["name"],
                 },
             )
-        except ValidationError as error:
+        except (AccessError, ValidationError) as error:
             kwargs["error"] = error.args[0] if error.args else "No pudimos procesar tu solicitud."
         return self._render_request_form("order", product_id, kwargs)
 
@@ -268,7 +270,11 @@ class EjrfWebsiteController(http.Controller):
         profile = company._ejrf_company_profile(company)
         product = request.env["product.template"]
         if product_id:
-            candidate = product.browse(int(product_id))
+            try:
+                candidate_id = int(product_id)
+            except (TypeError, ValueError):
+                candidate_id = 0
+            candidate = product.search(self._published_domain(website, company) + [("id", "=", candidate_id)], limit=1)
             if (
                 candidate.exists()
                 and candidate.is_published
@@ -289,6 +295,10 @@ class EjrfWebsiteController(http.Controller):
                 "mode": mode,
                 "product": product,
                 "values": kwargs,
+                "available_products": request.env["product.template"].search(
+                    self._published_domain(website, company) + [("ejrf_web_mode", "in", ["quote", "both"])],
+                    limit=50, order="name",
+                ) if not product else request.env["product.template"],
                 "no_header": True,
                 "no_footer": True,
             },

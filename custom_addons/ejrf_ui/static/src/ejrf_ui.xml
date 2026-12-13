@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="ejrf_ui.Main" owl="1">
-        <main class="o_ejrf_app" t-att-style="this.themeStyle">
+        <main class="o_ejrf_app" t-att-style="this.themeStyle"
+            t-att-data-ejrf-record-model="this.state.view === 'orders' &amp;&amp; this.state.selectedOrder ? (this.state.invoice ? 'account.move' : 'sale.order') : (this.state.documentId ? 'sale.order' : '')"
+            t-att-data-ejrf-record-id="this.state.view === 'orders' &amp;&amp; this.state.selectedOrder ? (this.state.invoice ? this.state.invoice.id : this.state.selectedOrder.id) : this.state.documentId">
             <div t-if="this.state.loading" class="ejrf_loading" role="status" aria-live="polite">
                 <span class="fa fa-spinner fa-spin" aria-hidden="true"/>
                 <span>Cargando tu espacio...</span>
@@ -18,7 +20,7 @@
                 <h1>Tu negocio todavía necesita configuración</h1>
                 <p>Pídele a la persona administradora de tu negocio que complete la configuración inicial.</p>
             </section>
-            <section t-elif="!this.state.onboardingCompleted" class="ejrf_onboarding">
+            <section t-elif="!this.state.onboardingCompleted || this.state.editingProfile" class="ejrf_onboarding">
                 <header class="ejrf_brand">
                     <span class="ejrf_brand_mark" aria-hidden="true">e</span>
                     <span>e-JRfacture</span>
@@ -144,6 +146,7 @@
                     <p t-if="this.state.error" class="ejrf_error_message" role="alert" t-out="this.state.error"/>
 
                     <footer class="ejrf_wizard_footer">
+                        <button t-if="this.state.editingProfile" type="button" class="ejrf_button ejrf_button_ghost" t-on-click="() => { this.state.editingProfile = false; this.load(); }">Cancelar</button>
                         <button t-if="this.state.step > 0" type="button" class="ejrf_button ejrf_button_ghost"
                             t-att-disabled="this.state.saving" t-on-click="this.previousStep">
                             Atrás
@@ -179,17 +182,22 @@
                             t-on-click="() => this.openCommerceView('clients')">Clientes</button>
                         <button type="button" t-att-class="this.state.view === 'products' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('products')">Artículos</button>
+                        <button type="button" class="ejrf_nav_button" t-on-click="() => this.openCommerceView('documents')">Cotizaciones y pedidos</button>
+                        <a href="/tienda" target="_blank" class="ejrf_nav_button">Mi catálogo</a>
+                        <button t-if="this.state.canConfigure" type="button" class="ejrf_nav_button" t-on-click="() => { this.state.editingProfile = true; this.state.step = 1; }">Configuración</button>
                         <button type="button" t-att-class="this.state.view === 'quotation' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('quotation')">Cotizar</button>
                         <button type="button" t-att-class="this.state.view === 'quick_sale' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('quick_sale')">Nueva venta</button>
                         <button type="button" t-att-class="this.state.view === 'orders' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('orders')">Ventas</button>
-                        <button type="button" t-att-class="this.state.view === 'receivables' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
+                        <button t-if="this.state.commerce.canReadAccounting" type="button" t-att-class="this.state.view === 'receivables' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'"
                             t-on-click="() => this.openCommerceView('receivables')">Cobros</button>
                     </nav>
                 </header>
                 <div class="ejrf_dashboard_content">
+                    <p t-if="this.state.error" class="ejrf_error_message" role="alert" t-out="this.state.error"/>
+                    <p t-if="this.state.busy" role="status" aria-live="polite">Guardando operación…</p>
                     <t t-if="this.state.view === 'dashboard'">
                     <section class="ejrf_welcome">
                         <span class="ejrf_eyebrow" t-out="this.greeting"/>
@@ -200,7 +208,7 @@
                     <p t-if="this.state.error" class="ejrf_error_message" role="alert" t-out="this.state.error"/>
 
                     <section class="ejrf_metrics" aria-label="Resumen del negocio">
-                        <t t-foreach="this.state.metrics" t-as="metric" t-key="metric.key">
+                        <t t-foreach="this.state.metrics.filter(metric => !['contacts', 'quotations'].includes(metric.key))" t-as="metric" t-key="metric.key">
                             <article class="ejrf_metric_card">
                                 <span class="ejrf_metric_label" t-out="metric.label"/>
                                 <strong class="ejrf_metric_value" t-out="metric.count"/>
@@ -230,15 +238,15 @@
                             <span class="ejrf_metric_label">Productos / servicios</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.articles"/>
                         </article>
-                        <article class="ejrf_metric_card">
+                        <article class="ejrf_metric_card" t-if="this.state.commerce.canReadAccounting">
                             <span class="ejrf_metric_label">Facturas pendientes</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.pendingInvoices"/>
                         </article>
-                        <article class="ejrf_metric_card">
+                        <article class="ejrf_metric_card" t-if="this.state.commerce.canReadAccounting">
                             <span class="ejrf_metric_label">Por cobrar</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.symbol + ' ' + this.state.commerce.receivable.toFixed(2)"/>
                         </article>
-                        <article class="ejrf_metric_card">
+                        <article class="ejrf_metric_card" t-if="this.state.commerce.canReadAccounting">
                             <span class="ejrf_metric_label">Cobros de hoy</span>
                             <strong class="ejrf_metric_value" t-out="this.state.commerce.symbol + ' ' + this.state.commerce.collectionsToday.toFixed(2)"/>
                         </article>
@@ -321,7 +329,7 @@
                                 class="ejrf_activity_item">
                                 <span class="ejrf_activity_dot" aria-hidden="true"/>
                                 <strong t-out="activity.name"/>
-                                <span t-out="activity.state"/>
+                                <span t-out="this.activityLabel(activity.state)"/>
                                 <time t-out="activity.date"/>
                             </article>
                         </div>
@@ -337,19 +345,20 @@
                         <section class="ejrf_workspace">
                             <header class="ejrf_workspace_header">
                                 <div><span class="ejrf_eyebrow">Personas</span><h1>Clientes</h1></div>
-                                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="() => this.state.clientForm.name = ''">Nuevo cliente</button>
+                                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="() => { this.state.editingClient = false; this.state.clientForm = {name: '', phone: '', email: '', street: '', city: '', notes: '', company_type: 'person'}; }">Nuevo cliente</button>
                             </header>
-                            <div class="ejrf_search"><input type="search" placeholder="Buscar por nombre, teléfono o email"
+                            <div class="ejrf_search"><input type="search" aria-label="Buscar clientes" placeholder="Buscar por nombre, teléfono o email"
                                 t-model.proxy="this.state.clientQuery" t-on-input="this.searchClients"/></div>
                             <div class="ejrf_master_detail">
                                 <div class="ejrf_list">
                                     <article t-foreach="this.state.clients" t-as="client" t-key="client.id" class="ejrf_list_item">
                                         <strong t-out="client.name"/><span t-out="client.phone || client.email"/>
+                                        <button type="button" class="ejrf_text_button" t-on-click="() => this.editClient(client)">Editar</button>
                                     </article>
                                     <p t-if="!this.state.clients.length" class="ejrf_empty_inline">No hay clientes para mostrar.</p>
                                 </div>
                                 <form class="ejrf_simple_form" t-on-submit.prevent="this.createClient">
-                                    <h2>Nuevo cliente</h2>
+                                    <h2 t-out="this.state.editingClient ? 'Editar cliente' : 'Nuevo cliente'"/>
                                     <label>Nombre / razón social<input required="required" t-model.proxy="this.state.clientForm.name"/></label>
                                     <div class="ejrf_form_row">
                                         <label>Tipo<select t-model.proxy="this.state.clientForm.company_type"><option value="person">Persona</option><option value="company">Empresa</option></select></label>
@@ -359,7 +368,7 @@
                                     <label>Dirección<input t-model.proxy="this.state.clientForm.street"/></label>
                                     <label>Ciudad<input t-model.proxy="this.state.clientForm.city"/></label>
                                     <label>Notas<textarea rows="3" t-model.proxy="this.state.clientForm.notes"/></label>
-                                    <button type="submit" class="ejrf_button ejrf_button_primary">Guardar cliente</button>
+                                    <button type="submit" t-att-disabled="this.state.busy" class="ejrf_button ejrf_button_primary">Guardar cliente</button>
                                 </form>
                             </div>
                         </section>
@@ -368,7 +377,7 @@
                     <t t-if="this.state.view === 'products'">
                         <section class="ejrf_workspace">
                             <header class="ejrf_workspace_header"><div><span class="ejrf_eyebrow">Catálogo</span><h1>Productos y servicios</h1></div></header>
-                            <div class="ejrf_search"><input type="search" placeholder="Buscar por nombre o código"
+                            <div class="ejrf_search"><input type="search" aria-label="Buscar artículos" placeholder="Buscar por nombre o código"
                                 t-model.proxy="this.state.productQuery" t-on-input="this.searchProducts"/></div>
                             <div class="ejrf_master_detail">
                                 <div class="ejrf_card_grid">
@@ -377,6 +386,14 @@
                                         <strong t-out="product.name"/>
                                         <span t-out="product.code"/>
                                         <strong t-out="(product.price || 0).toFixed(2) + ' ' + product.currency"/>
+                                        <label>Disponible en web
+                                            <select t-model.proxy="product.web_mode">
+                                                <option value="order">Pedidos</option>
+                                                <option value="quote">Cotizaciones</option>
+                                                <option value="both">Pedidos y cotizaciones</option>
+                                            </select>
+                                        </label>
+                                        <button type="button" class="ejrf_button ejrf_button_outline" t-att-disabled="this.state.busy" t-on-click="() => this.publishProduct(product)" t-out="product.is_published ? 'Retirar de la web' : 'Publicar en web'"/>
                                     </article>
                                     <p t-if="!this.state.products.length" class="ejrf_empty_inline">No hay artículos para mostrar.</p>
                                 </div>
@@ -389,7 +406,7 @@
                                     </div>
                                     <label>Precio de venta<input type="number" min="0" step="0.01" t-model.proxy="this.state.productForm.price"/></label>
                                     <label>Descripción<textarea rows="3" t-model.proxy="this.state.productForm.description"/></label>
-                                    <button type="submit" class="ejrf_button ejrf_button_primary">Guardar artículo</button>
+                                    <button type="submit" t-att-disabled="this.state.busy" class="ejrf_button ejrf_button_primary">Guardar artículo</button>
                                 </form>
                             </div>
                         </section>
@@ -408,7 +425,7 @@
                                 <div>
                                     <section class="ejrf_document_card" t-if="!this.state.quickSale">
                                         <h2>Cliente</h2>
-                                        <input type="search" placeholder="Buscar cliente..." t-model.proxy="this.state.partnerSearch" t-on-input="this.searchPartners"/>
+                                        <input type="search" aria-label="Buscar cliente" placeholder="Buscar cliente..." t-model.proxy="this.state.partnerSearch" t-on-input="this.searchPartners"/>
                                         <div t-if="this.state.partnerResults.length" class="ejrf_partner_results">
                                             <button type="button" t-foreach="this.state.partnerResults" t-as="partner" t-key="partner.id"
                                                 t-on-click="() => this.selectPartner(partner)">
@@ -420,7 +437,7 @@
                                     </section>
                                     <section class="ejrf_document_card">
                                         <h2>Productos y servicios</h2>
-                                        <input type="search" placeholder="Buscar..." t-model.proxy="this.state.productQuery" t-on-input="this.searchDocumentProducts"/>
+                                        <input type="search" aria-label="Buscar productos o servicios" placeholder="Buscar..." t-model.proxy="this.state.productQuery" t-on-input="this.searchDocumentProducts"/>
                                         <div class="ejrf_product_results">
                                             <button type="button" t-foreach="this.state.products" t-as="product" t-key="product.id"
                                                 t-att-class="this.state.documentLine.product_id === product.product_id ? 'ejrf_product_result is_selected' : 'ejrf_product_result'"
@@ -443,15 +460,16 @@
                                         <button type="button" t-on-click="() => this.removeDocumentLineByProduct(line.product_id)" aria-label="Eliminar">×</button>
                                     </div>
                                     <p t-if="!this.state.documentLines.length" class="ejrf_empty_inline">Agrega artículos a la operación.</p>
+                                    <p t-if="!this.state.documentId || this.state.documentDirty">Importe estimado. Los impuestos y el total definitivo se calculan al guardar.</p>
                                     <dl>
                                         <div><dt>Subtotal</dt><dd t-out="this.state.documentTotals.subtotal.toFixed(2) + ' ' + this.state.documentTotals.currency"/></div>
-                                        <div><dt>Impuestos</dt><dd t-out="this.state.documentTotals.tax.toFixed(2) + ' ' + this.state.documentTotals.currency"/></div>
+                                        <div><dt>Impuestos</dt><dd t-out="!this.state.documentId || this.state.documentDirty ? 'Se calculan al guardar' : this.state.documentTotals.tax.toFixed(2) + ' ' + this.state.documentTotals.currency"/></div>
                                         <div class="ejrf_total"><dt>Total</dt><dd t-out="this.state.documentTotals.total.toFixed(2) + ' ' + this.state.documentTotals.currency"/></div>
                                     </dl>
                                     <button t-if="!this.state.quickSale" type="button" class="ejrf_button ejrf_button_outline ejrf_full"
-                                        t-on-click="() => this.saveDocument(false)">Guardar cotización</button>
+                                        t-att-disabled="this.state.busy" t-on-click="() => this.saveDocument(false)">Guardar cotización</button>
                                     <button type="button" class="ejrf_button ejrf_button_primary ejrf_full"
-                                        t-on-click="() => this.saveDocument(true)">Confirmar venta</button>
+                                        t-att-disabled="this.state.busy" t-on-click="() => this.saveDocument(true)">Confirmar venta</button>
                                 </aside>
                             </div>
                         </section>
@@ -464,7 +482,7 @@
                             </header>
                             <div class="ejrf_order_detail_grid">
                                 <div class="ejrf_document_list">
-                                    <article t-foreach="this.state.orders" t-as="order" t-key="order.id"
+                                    <button type="button" t-foreach="this.state.orders" t-as="order" t-key="order.id"
                                         class="ejrf_document_item ejrf_order_item"
                                         t-on-click="() => this.openOrder(order.id)">
                                         <strong t-out="order.name"/>
@@ -472,7 +490,7 @@
                                         <span t-out="order.date"/>
                                         <strong t-out="order.symbol + ' ' + order.total.toFixed(2)"/>
                                         <span t-out="order.invoice_state"/>
-                                    </article>
+                                    </button>
                                 </div>
                                 <aside t-if="this.state.selectedOrder" class="ejrf_document_card ejrf_totals">
                                     <h2 t-out="this.state.selectedOrder.name"/>
@@ -487,7 +505,7 @@
                                         <div class="ejrf_total"><dt>Total</dt><dd t-out="this.state.selectedOrder.total.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
                                     </dl>
                                     <button t-if="!this.state.invoice" type="button" class="ejrf_button ejrf_button_primary ejrf_full"
-                                        t-on-click="this.invoiceSelectedOrder">Facturar</button>
+                                        t-att-disabled="this.state.busy" t-on-click="this.invoiceSelectedOrder">Facturar</button>
                                     <t t-if="this.state.invoice">
                                         <div class="ejrf_invoice_summary">
                                             <strong t-out="this.state.invoice.name"/>
@@ -509,7 +527,7 @@
                                         </p>
                                         <button t-if="this.state.invoice.pending > 0 &amp;&amp; this.state.paymentMethods.length"
                                             type="button" class="ejrf_button ejrf_button_primary ejrf_full"
-                                            t-on-click="this.registerPayment">Registrar cobro</button>
+                                            t-att-disabled="this.state.busy" t-on-click="this.registerPayment">Registrar cobro</button>
                                     </t>
                                 </aside>
                             </div>
@@ -553,8 +571,10 @@
                                 <article t-foreach="this.state.recentDocuments" t-as="document" t-key="document.id" class="ejrf_document_item">
                                     <strong t-out="document.name"/><span t-out="document.partner_name"/><span t-out="document.date"/>
                                     <strong t-out="document.symbol + ' ' + document.total.toFixed(2)"/><span t-out="document.state_label"/>
+                                    <button type="button" class="ejrf_button ejrf_button_outline" t-on-click="() => this.openDocument(document.id)">Abrir</button>
                                 </article>
                             </div>
+                            <p t-if="!this.state.recentDocuments.length" class="ejrf_empty_inline">Aún no hay cotizaciones ni pedidos. Usa Cotizar o Nueva venta para comenzar.</p>
                         </section>
                     </t>
                 </div>

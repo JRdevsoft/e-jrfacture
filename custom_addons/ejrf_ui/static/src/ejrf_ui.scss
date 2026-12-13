@@ -12,6 +12,7 @@
 
     min-height: 100%;
     padding: clamp(1rem, 3vw, 2.5rem);
+    padding-bottom: 6rem;
     color: var(--ejrf-ink);
     background: var(--ejrf-background);
     font-family: inherit;
@@ -874,6 +875,8 @@
 
         .ejrf_nav {
             width: 100%;
+            flex-wrap: wrap;
+            overflow-x: visible;
         }
 
         .ejrf_master_detail,

@@ -16,8 +16,11 @@ export class EjrfMain extends Component {
         this.state = proxy({
             loading: true,
             saving: false,
+            busy: false,
+            editingClient: false,
             error: "",
             onboardingCompleted: false,
+            editingProfile: false,
             canConfigure: false,
             companyId: false,
             companyName: "",
@@ -40,6 +43,8 @@ export class EjrfMain extends Component {
                 recent: [],
                 currency: "",
                 symbol: "",
+                canReadSales: false,
+                canReadAccounting: false,
             },
             orders: [],
             selectedOrder: false,
@@ -60,6 +65,7 @@ export class EjrfMain extends Component {
             selectedPartner: false,
             documentLines: [],
             documentId: false,
+            documentDirty: true,
             documentLine: {product_id: 0, quantity: 1, price: 0},
             documentTotals: {subtotal: 0, tax: 0, total: 0, currency: "", symbol: ""},
             recentDocuments: [],
@@ -106,6 +112,10 @@ export class EjrfMain extends Component {
         return businessType ? businessType.label : _t("Tu negocio");
     }
 
+    activityLabel(state) {
+        return {draft: _t("Cotización"), sent: _t("Cotización enviada"), sale: _t("Venta confirmada"), done: _t("Venta confirmada"), cancel: _t("Cancelada")}[state] || _t("Documento");
+    }
+
     get canContinue() {
         if (this.state.step === 1) {
             return Boolean(this.state.profile.business_type);
@@ -118,10 +128,7 @@ export class EjrfMain extends Component {
 
     get futureRecommendations() {
         const recommendations = [
-            ["credit_sales", _t("Ventas a crédito")],
             ["inventory", _t("Inventario")],
-            ["online_catalog", _t("Catálogo en línea")],
-            ["online_sales", _t("Ventas en línea")],
             ["multiple_branches", _t("Sucursales")],
         ];
         return recommendations
@@ -239,6 +246,7 @@ export class EjrfMain extends Component {
             const data = await this.orm.call("res.company", "ejrf_save_onboarding", [values]);
             this.applyProfileState(data);
             this.notification.add(_t("Tu negocio quedó configurado."), { type: "success" });
+            this.state.editingProfile = false;
         } catch (error) {
             console.error("Could not save the e-JRfacture business profile.", error);
             this.state.error = _t("No pudimos guardar los cambios. Revisa la información e inténtalo nuevamente.");
@@ -255,6 +263,7 @@ export class EjrfMain extends Component {
             );
             this.state.metrics = dashboard.metrics;
             this.state.recentActivity = dashboard.recent_activity;
+            await this.loadCommerceDashboard();
         } catch (error) {
             console.error("The profile was saved but the dashboard could not be loaded.", error);
             this.state.error = _t(
@@ -264,14 +273,7 @@ export class EjrfMain extends Component {
     }
 
     async openClients() {
-        try {
-            await this.action.doAction("ejrf_ui.action_ejrf_contacts");
-        } catch (error) {
-            console.error("Could not open the customer list.", error);
-            this.notification.add(_t("No pudimos abrir tus clientes. Inténtalo nuevamente."), {
-                type: "danger",
-            });
-        }
+        this.openCommerceView("clients");
     }
 
     openCommerceView(view) {
@@ -311,6 +313,8 @@ export class EjrfMain extends Component {
                 recent: data.recent,
                 currency: data.currency,
                 symbol: data.symbol,
+                canReadSales: data.can_read_sales,
+                canReadAccounting: data.can_read_accounting,
             };
         } catch (error) {
             console.error("Could not load commerce dashboard data.", error);
@@ -330,16 +334,20 @@ export class EjrfMain extends Component {
     }
 
     async createClient() {
+        if (this.state.busy) return;
         if (!this.state.clientForm.name.trim()) {
             this.state.error = _t("Escribe el nombre del cliente.");
             return;
         }
+        this.state.busy = true;
+        this.state.error = "";
         try {
             const record = await this.orm.call(
                 "res.partner",
-                "ejrf_create_quick_contact",
-                [this.state.clientForm]
+                this.state.editingClient ? "ejrf_update_contact" : "ejrf_create_quick_contact",
+                this.state.editingClient ? [this.state.editingClient, this.state.clientForm] : [this.state.clientForm]
             );
+            this.state.editingClient = false;
             this.state.clientForm = {name: "", company_type: "person", phone: "", email: "", street: "", city: "", notes: ""};
             this.notification.add(_t("Cliente creado correctamente."), {type: "success"});
             await this.searchClients();
@@ -349,6 +357,33 @@ export class EjrfMain extends Component {
         } catch (error) {
             console.error("Could not create quick client.", error);
             this.state.error = _t("No pudimos crear el cliente.");
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    editClient(client) {
+        this.state.editingClient = client.id;
+        this.state.clientForm = {...this.state.clientForm, ...client};
+    }
+
+    async openDocument(orderId) {
+        try {
+            const order = await this.orm.call("sale.order", "ejrf_order_detail", [orderId]);
+            if (order.state === "sale") {
+                this.openCommerceView("orders");
+                await this.openOrder(order.id);
+                return;
+            }
+            this.startDocument(false);
+            this.state.view = "quotation";
+            this.state.documentId = order.id;
+            this.state.documentDirty = false;
+            this.state.selectedPartner = {id: order.partner_id, name: order.partner_name};
+            this.state.documentLines = order.lines;
+            this.state.documentTotals = order;
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
         }
     }
 
@@ -382,10 +417,13 @@ export class EjrfMain extends Component {
     }
 
     async createProduct() {
+        if (this.state.busy) return;
         if (!this.state.productForm.name.trim()) {
             this.state.error = _t("Escribe el nombre del artículo.");
             return;
         }
+        this.state.busy = true;
+        this.state.error = "";
         try {
             await this.orm.call(
                 "product.template",
@@ -398,6 +436,22 @@ export class EjrfMain extends Component {
         } catch (error) {
             console.error("Could not create product or service.", error);
             this.state.error = _t("No pudimos crear el artículo.");
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    async publishProduct(product) {
+        if (this.state.busy) return;
+        this.state.busy = true;
+        try {
+            await this.orm.call("product.template", "ejrf_set_article_publication", [product.id, !product.is_published, product.web_mode]);
+            await this.searchProducts();
+            this.notification.add(_t("Publicación actualizada."), {type: "success"});
+        } catch (error) {
+            this.state.error = this.humanizeCommerceError(error);
+        } finally {
+            this.state.busy = false;
         }
     }
 
@@ -436,7 +490,11 @@ export class EjrfMain extends Component {
             return;
         }
         const product = this.state.products.find((item) => item.product_id === this.state.documentLine.product_id);
-        this.state.documentLines.push({
+        const existing = this.state.documentLines.find(line => line.product_id === this.state.documentLine.product_id);
+        if (existing) {
+            existing.quantity += Number(this.state.documentLine.quantity);
+            existing.price = Number(this.state.documentLine.price);
+        } else this.state.documentLines.push({
             product_id: this.state.documentLine.product_id,
             name: product ? product.name : _t("Artículo"),
             quantity: Number(this.state.documentLine.quantity),
@@ -460,6 +518,7 @@ export class EjrfMain extends Component {
     }
 
     refreshDocumentTotals() {
+        this.state.documentDirty = true;
         const subtotal = this.state.documentLines.reduce(
             (sum, line) => sum + line.quantity * line.price,
             0
@@ -472,6 +531,7 @@ export class EjrfMain extends Component {
     }
 
     async saveDocument(confirm) {
+        if (this.state.busy) return;
         if (!this.state.quickSale && !this.state.selectedPartner) {
             this.state.error = _t("Selecciona un cliente para continuar.");
             return;
@@ -480,19 +540,21 @@ export class EjrfMain extends Component {
             this.state.error = _t("Agrega al menos un producto o servicio.");
             return;
         }
+        this.state.busy = true;
+        this.state.error = "";
         try {
             let order;
             let confirmed = false;
-            if (confirm && this.state.documentId) {
-                order = await this.orm.call("sale.order", "ejrf_confirm", [this.state.documentId]);
-                confirmed = true;
-            } else {
+            {
                 order = await this.orm.call("sale.order", "ejrf_create_document", [{
                     partner_id: this.state.selectedPartner ? this.state.selectedPartner.id : 0,
                     quick_sale: this.state.quickSale,
                     lines: this.state.documentLines,
+                    order_id: this.state.documentId || 0,
                 }]);
                 this.state.documentId = order.id;
+                this.state.documentDirty = false;
+                this.state.documentLines = order.lines;
                 if (confirm) {
                     order = await this.orm.call("sale.order", "ejrf_confirm", [order.id]);
                     confirmed = true;
@@ -518,9 +580,15 @@ export class EjrfMain extends Component {
                 this.notification.add(_t("Cotización guardada correctamente."), {type: "success"});
             }
             await this.loadCommerceDashboard();
+            if (confirmed) {
+                this.openCommerceView("orders");
+                await this.openOrder(order.id);
+            }
         } catch (error) {
             console.error("Could not save or confirm the document.", error);
             this.state.error = this.humanizeCommerceError(error);
+        } finally {
+            this.state.busy = false;
         }
     }
 
@@ -568,9 +636,12 @@ export class EjrfMain extends Component {
     }
 
     async invoiceSelectedOrder() {
+        if (this.state.busy) return;
         if (!this.state.selectedOrder) {
             return;
         }
+        this.state.busy = true;
+        this.state.error = "";
         try {
             this.state.invoice = await this.orm.call(
                 "sale.order",
@@ -583,6 +654,8 @@ export class EjrfMain extends Component {
             this.notification.add(_t("Factura emitida correctamente."), {type: "success"});
         } catch (error) {
             this.state.error = this.humanizeCommerceError(error);
+        } finally {
+            this.state.busy = false;
         }
     }
 
@@ -598,6 +671,7 @@ export class EjrfMain extends Component {
     }
 
     async registerPayment() {
+        if (this.state.busy) return;
         if (!this.state.invoice) {
             this.state.error = _t("Primero emite la factura.");
             return;
@@ -606,6 +680,8 @@ export class EjrfMain extends Component {
             this.state.error = _t("Configura al menos un método de cobro para continuar.");
             return;
         }
+        this.state.busy = true;
+        this.state.error = "";
         try {
             this.state.invoice = await this.orm.call("account.move", "ejrf_register_payment", [
                 this.state.invoice.id,
@@ -617,6 +693,8 @@ export class EjrfMain extends Component {
             this.notification.add(_t("Pago registrado correctamente."), {type: "success"});
         } catch (error) {
             this.state.error = this.humanizeCommerceError(error);
+        } finally {
+            this.state.busy = false;
         }
     }
 

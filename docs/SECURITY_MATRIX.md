@@ -12,7 +12,7 @@ La interfaz humana se apoya en grupos Odoo reales. Los grupos no sustituyen ACL 
 | Pagos | Administra | Limitado | Administra | No | Lee |
 | CxC | Administra | Consulta permitida | Administra | No | Lee |
 | Configuracion negocio | Administra | No | No | Solo fiscal autorizado | Lee permitida |
-| Usuarios | Crea/activa/asigna rol negocio | No | No | No | No |
+| Usuarios | Solicita al administrador de sistema | No | No | No | No |
 | e-CF | Administra | No | Prepara segun permiso | Opera/reintenta | Lee XML permitido |
 | XML fiscal restringido | Administra fiscal autorizado | No | No | Solo permiso fiscal | No |
 | Reenvio fiscal | Administra fiscal autorizado | No | No | Solo permiso fiscal | No |
@@ -26,6 +26,20 @@ La interfaz humana se apoya en grupos Odoo reales. Los grupos no sustituyen ACL 
 - `ejrf_ecf.group_ecf_admin`: administrador fiscal, implica facturacion electronica.
 
 Los privilegios `base.group_system`, `base.group_erp_manager` y acceso a bases no se conceden a administradores de negocio.
+
+La administración de cuentas usa la pantalla estándar reservada al operador de
+sistema. El administrador de negocio puede ajustar el perfil mediante la API
+validada sin recibir esos privilegios.
+
+Consulta obtiene lectura explícita y restricciones globales de mutación en
+`ir.access` de Odoo 20. Omitir permisos de creación no basta, pues el grupo interno
+ya concede operaciones sobre contactos. Combinado con un rol operativo conserva
+las operaciones de ese otro rol; no asignes roles adicionales a una cuenta que
+deba mantenerse estrictamente de consulta.
+
+XML, XML firmado y respuesta fiscal requieren grupo fiscal incluso por RPC. El
+estado, TrackID y resultados fiscales solo cambian mediante los métodos privados
+del flujo autorizado. La compañía activa se valida también en e-CF.
 
 ## Asistente IA
 
