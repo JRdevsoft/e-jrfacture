@@ -26,3 +26,7 @@ La interfaz humana se apoya en grupos Odoo reales. Los grupos no sustituyen ACL 
 - `ejrf_ecf.group_ecf_admin`: administrador fiscal, implica facturacion electronica.
 
 Los privilegios `base.group_system`, `base.group_erp_manager` y acceso a bases no se conceden a administradores de negocio.
+
+## Asistente IA
+
+El asistente IA hereda esta matriz. Toda herramienta requiere permiso Odoo real y queda limitada a la compañía activa. Nivel 2 y nivel 3 requieren confirmación. El asistente no recibe privilegio superusuario ni acceso a bases SaaS distintas.

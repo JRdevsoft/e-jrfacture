@@ -105,3 +105,10 @@ La interfaz debe evitar tecnicismos internos de Odoo y priorizar objetivos human
 - `MOCK` es el ambiente predeterminado y no puede confundirse con una respuesta DGII real.
 - El transporte futuro se implementa mediante adaptadores reemplazables; no se realizan llamadas reales en este repositorio.
 
+## Asistente IA
+
+- `ejrf_ai` es independiente de los módulos comerciales y fiscales.
+- El proveedor IA se ejecuta desde servidor.
+- La IA solo puede invocar herramientas explícitas registradas.
+- Permisos, compañía, confirmación e idempotencia se aplican fuera del proveedor.
+

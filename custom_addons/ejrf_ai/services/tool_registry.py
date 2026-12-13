@@ -1,0 +1,15 @@
+TOOLS = {
+    "customer_search": {"description": "Buscar clientes", "arguments": {"query": "string", "limit": "integer"}, "sensitivity": 0, "permission": "res.partner:read"},
+    "customer_create": {"description": "Crear cliente", "arguments": {"name": "string", "phone": "string", "email": "string"}, "sensitivity": 1, "permission": "res.partner:create"},
+    "product_search": {"description": "Buscar productos o servicios", "arguments": {"query": "string", "limit": "integer"}, "sensitivity": 0, "permission": "product.template:read"},
+    "product_create": {"description": "Crear producto básico", "arguments": {"name": "string", "type": "string", "price": "number"}, "sensitivity": 1, "permission": "product.template:create"},
+    "quotation_create": {"description": "Crear cotización", "arguments": {"partner_id": "integer", "lines": "array", "quick_qa": "boolean"}, "sensitivity": 2, "permission": "sale.order:create"},
+    "sale_create": {"description": "Crear venta", "arguments": {"partner_id": "integer", "lines": "array"}, "sensitivity": 2, "permission": "sale.order:create"},
+    "sale_confirm": {"description": "Confirmar venta", "arguments": {"order_id": "integer"}, "sensitivity": 2, "permission": "sale.order:write"},
+    "invoice_create": {"description": "Crear factura desde venta", "arguments": {"order_id": "integer"}, "sensitivity": 3, "permission": "account.move:create"},
+    "payment_register": {"description": "Registrar pago", "arguments": {"move_id": "integer", "amount": "number", "journal_id": "integer"}, "sensitivity": 3, "permission": "account.move:write"},
+    "receivables_query": {"description": "Consultar cuentas por cobrar", "arguments": {"filter": "string", "limit": "integer"}, "sensitivity": 0, "permission": "account.move:read"},
+    "sales_summary": {"description": "Consultar ventas", "arguments": {"period": "string"}, "sensitivity": 0, "permission": "sale.order:read"},
+    "website_publish": {"description": "Publicar producto", "arguments": {"product_id": "integer", "published": "boolean", "query": "string"}, "sensitivity": 2, "permission": "product.template:write"},
+    "ecf_status": {"description": "Consultar estado e-CF", "arguments": {"move_id": "integer"}, "sensitivity": 0, "permission": "account.move:read"},
+}

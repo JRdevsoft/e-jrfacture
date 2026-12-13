@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ejrf_ai.Assistant" owl="1">
+        <div class="ejrf_ai_root">
+            <button type="button"
+                class="ejrf_ai_fab"
+                t-att-aria-expanded="state.open ? 'true' : 'false'"
+                aria-label="Abrir asistente e-JRfacture"
+                title="Asistente"
+                t-on-click="toggle">
+                <span aria-hidden="true">✨</span>
+                <span>Asistente</span>
+            </button>
+            <aside t-if="state.open"
+                class="ejrf_ai_panel"
+                role="dialog"
+                aria-label="Asistente e-JRfacture"
+                aria-modal="false">
+                <header class="ejrf_ai_header">
+                    <div>
+                        <span class="ejrf_ai_kicker">e-JRfacture</span>
+                        <h2>Asistente</h2>
+                    </div>
+                    <button type="button" class="ejrf_ai_close" aria-label="Cerrar asistente" t-on-click="close">×</button>
+                </header>
+                <div class="ejrf_ai_messages" aria-live="polite">
+                    <t t-foreach="state.messages" t-as="message" t-key="message_index">
+                        <p t-att-class="message.role === 'user' ? 'ejrf_ai_message ejrf_ai_user' : 'ejrf_ai_message ejrf_ai_assistant'">
+                            <t t-out="message.text"/>
+                        </p>
+                    </t>
+                    <p t-if="state.processing" class="ejrf_ai_message ejrf_ai_assistant" role="status">Procesando…</p>
+                </div>
+                <div t-if="state.status === 'NOT_CONFIGURED'" class="ejrf_ai_notice" role="status">
+                    El asistente externo no está configurado.
+                </div>
+                <div t-if="state.confirmation" class="ejrf_ai_confirmation" role="group" aria-label="Confirmación requerida">
+                    <strong t-out="state.confirmation.title"/>
+                    <p t-if="state.confirmation.summary">Revisa la operación antes de ejecutarla.</p>
+                    <div class="ejrf_ai_actions">
+                        <button type="button" class="ejrf_ai_cancel" t-on-click="cancelConfirmation">Cancelar</button>
+                        <button type="button" class="ejrf_ai_confirm" t-att-disabled="state.processing" t-on-click="confirm">Confirmar</button>
+                    </div>
+                </div>
+                <div t-if="!state.confirmation" class="ejrf_ai_suggestions" aria-label="Sugerencias">
+                    <button type="button" data-ejrf-suggestion="ventas de hoy" t-on-click="sendSuggestion">Ventas de hoy</button>
+                    <button type="button" data-ejrf-suggestion="crear cliente QA" t-on-click="sendSuggestion">Crear cliente</button>
+                    <button type="button" data-ejrf-suggestion="cuentas por cobrar" t-on-click="sendSuggestion">Cuentas por cobrar</button>
+                </div>
+                <form class="ejrf_ai_form" t-on-submit.prevent="() => this.send()">
+                    <label>
+                        <span class="o_form_label">Mensaje</span>
+                        <input type="text"
+                            maxlength="1000"
+                            autocomplete="off"
+                            t-model="state.message"
+                            placeholder="Escribe qué necesitas"/>
+                    </label>
+                    <button type="submit" t-att-disabled="state.processing" aria-label="Enviar mensaje">Enviar</button>
+                </form>
+            </aside>
+        </div>
+    </t>
+</templates>

@@ -13,3 +13,4 @@
 - Do not access, alter, or delete databases other than the explicitly designated `ejrf_dev` development database.
 - Before beginning an operation, review the latest repository state and do not repeat tasks already verified.
 - Ningún agente puede modificar reglas fiscales dominicanas de e-JRfacture basándose únicamente en memoria, blogs o suposiciones. Antes de cambiar reglas e-CF deberá comprobar la documentación oficial vigente de DGII y registrar la fuente/versionado relevante.
+- Ningún agente IA puede ejecutar métodos o modelos arbitrarios de Odoo. Toda acción debe pasar por herramientas explícitamente registradas y validación de permisos del usuario autenticado.
