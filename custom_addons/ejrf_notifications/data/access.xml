@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_notification_outbox" model="ir.cron">
+        <field name="name">e-JRfacture: process notification outbox</field>
+        <field name="model_id" ref="model_ejrf_notification_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="param_notification_transport" model="ir.config_parameter">
+        <field name="key">ejrf.notification.transport</field>
+        <field name="value">mock</field>
+    </record>
+    <record id="param_notification_max_attempts" model="ir.config_parameter">
+        <field name="key">ejrf.notification.max_attempts</field>
+        <field name="value">6</field>
+    </record>
+    <record id="param_notification_timeout" model="ir.config_parameter">
+        <field name="key">ejrf.notification.timeout_seconds</field>
+        <field name="value">10</field>
+    </record>
+    <record id="cron_trial_notifications" model="ir.cron">
+        <field name="name">e-JRfacture: trial notification outbox</field>
+        <field name="model_id" ref="model_ejrf_notification_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_trial_notifications()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

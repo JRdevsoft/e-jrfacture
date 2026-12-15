@@ -228,6 +228,24 @@ class SaasAccess(models.Model):
             "old_start": old["trial_start"], "new_start": self.trial_start,
             "reason": reason if reason is not None else self.reason,
         })
+        if "ejrf.notification.outbox" in self.env:
+            event_type = {
+                "activate": "TENANT_ACTIVATED",
+                "suspend": "TENANT_SUSPENDED",
+                "resume_trial": "TENANT_REACTIVATED",
+            }.get(action)
+            if event_type:
+                owner = self.owner_id or self.env.company.partner_id
+                recipient = owner.email if hasattr(owner, "email") and owner.email else False
+                if recipient:
+                    self.env["ejrf.notification.outbox"].sudo().ejrf_enqueue(
+                        event_type,
+                        recipient,
+                        {"business_name": self.business_name, "status": self.status,
+                         "trial_end": fields.Date.to_string(self.trial_end) if self.trial_end else False},
+                        locale=(owner.lang or "es_ES"),
+                        idempotency_key="{}:{}:{}:{}".format(self.env.cr.dbname, event_type, self.id, fields.Datetime.now().isoformat()),
+                    )
         return True
 
     @api.model

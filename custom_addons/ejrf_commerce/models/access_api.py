@@ -87,8 +87,9 @@ class ResUsers(models.Model):
         if not self.env["res.lang"].search_count([("code", "=", lang)]):
             raise ValidationError(_("Select an available language."))
         password = values.get("password")
-        if not isinstance(password, str) or len(password) < 20 or len(password) > 256 or not all((any(c.isupper() for c in password), any(c.islower() for c in password), any(c.isdigit() for c in password), any(not c.isalnum() for c in password))):
-            raise ValidationError(_("Use a password of at least 20 characters with uppercase and lowercase letters, numbers and symbols."))
+        if password:
+            if not isinstance(password, str) or len(password) < 20 or len(password) > 256 or not all((any(c.isupper() for c in password), any(c.islower() for c in password), any(c.isdigit() for c in password), any(not c.isalnum() for c in password))):
+                raise ValidationError(_("Use a password of at least 20 characters with uppercase and lowercase letters, numbers and symbols."))
         if self.sudo().with_context(active_test=False).search_count([("login", "=", email)]):
             raise ValidationError(_("This email already has an account. Ask your administrator for help."))
         groups = [self.env.ref("base.group_user").id, self.env.ref(self._ejrf_roles()[role][0]).id]
@@ -96,10 +97,23 @@ class ResUsers(models.Model):
             groups.append(self.env.ref("ejrf_commerce.group_ejrf_billing").id)
         home = self.env.ref("ejrf_ui.action_ejrf_home", raise_if_not_found=False)
         user = self.sudo().with_context(no_reset_password=True).create({
-            "name": name, "login": email, "email": email, "password": password,
+            "name": name, "login": email, "email": email, "password": False,
             "phone": self.env["res.company"]._ejrf_clean_text(values.get("phone", ""), 40),
             "lang": lang, "company_id": self.env.company.id,
             "company_ids": [Command.set([self.env.company.id])], "group_ids": [Command.set(groups)],
             "action_id": home.id if home else False,
         })
+        user.partner_id.sudo().signup_prepare(signup_type="signup")
+        signup_url = user.partner_id.sudo()._get_signup_url()
+        if "ejrf.notification.outbox" in self.env:
+            event_type = "OWNER_INVITATION" if role == "owner" else "EMPLOYEE_INVITATION"
+            self.env["ejrf.notification.outbox"].sudo().ejrf_enqueue(
+                event_type,
+                email,
+                {"recipient_name": name, "business_name": self.env.company.ejrf_trade_name or self.env.company.name,
+                 "portal_url": signup_url or "", "locale": lang},
+                locale=lang,
+                subject="Invitación a e-JRfacture" if lang == "es_ES" else "e-JRfacture invitation",
+                idempotency_key="{}:{}:{}:{}".format(self.env.cr.dbname, event_type, user.id, user.partner_id.id),
+            )
         return {"id": user.id, "name": user.name}
