@@ -89,4 +89,3 @@ class ResPartner(models.Model):
     def _saas_allow_metadata(self, values):
         own_account_fields = {"name", "email", "phone", "mobile", "lang", "tz"}
         return (self == self.env.user.partner_id and not (set(values) - own_account_fields)) or super()._saas_allow_metadata(values)
-
