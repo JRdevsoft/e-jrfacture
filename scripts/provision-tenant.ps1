@@ -1,7 +1,10 @@
 param(
     [Parameter(Mandatory = $true)][string]$Slug,
-    [string]$BusinessName = "Tenant QA e-JRfacture",
-    [string]$AdminLogin = "qa-admin",
+    [Parameter(Mandatory = $true)][string]$BusinessName,
+    [Parameter(Mandatory = $true)][string]$OwnerName,
+    [Parameter(Mandatory = $true)][string]$OwnerEmail,
+    [string]$Phone = "",
+    [ValidateSet("es_ES", "en_US")][string]$Language = "es_ES",
     [ValidateSet("qa", "development")][string]$Environment = "qa"
 )
 
@@ -29,12 +32,8 @@ if ($Environment -eq "qa" -and $Slug -notmatch '^ejrf_qa_[a-z0-9]+(?:_[a-z0-9]+)
 $settings = Get-DevSettings
 $pgPassword = $settings["ODOO_DB_PASSWORD"]
 $qaPassword = $settings["ODOO_QA_ADMIN_PASSWORD"]
-$qaLogin = $settings["ODOO_QA_ADMIN_LOGIN"]
 if ([string]::IsNullOrWhiteSpace($qaPassword) -or $qaPassword -like "replace-*") {
     throw "Configure ODOO_QA_ADMIN_PASSWORD en .env como secreto local antes de provisionar QA."
-}
-if (-not [string]::IsNullOrWhiteSpace($qaLogin)) {
-    $AdminLogin = $qaLogin
 }
 
 $createdb = Get-Command createdb -ErrorAction SilentlyContinue
@@ -100,40 +99,16 @@ if ($LASTEXITCODE -ne 0) {
     throw "Falló la inicializacion o instalación de módulos en '$Slug'."
 }
 
-$shellFile = Join-Path ([System.IO.Path]::GetTempPath()) ("ejrf-provision-" + [guid]::NewGuid().ToString("N") + ".py")
-$shellCode = @"
-import os
-company = env.company
-company.write({
-    'name': $(ConvertTo-Json $BusinessName),
-    'ejrf_trade_name': $(ConvertTo-Json $BusinessName),
-    'ejrf_onboarding_completed': False,
-})
-admin = env.ref('base.user_admin')
-admin.write({
-    'name': 'Administrador QA e-JRfacture',
-    'login': $(ConvertTo-Json $AdminLogin),
-    'password': os.environ['ODOO_QA_ADMIN_PASSWORD'],
-    'company_id': company.id,
-    'company_ids': [(6, 0, [company.id])],
-})
-website = env['website'].search([], limit=1)
-if website:
-    website.write({'name': $(ConvertTo-Json $BusinessName), 'company_id': company.id})
-env.cr.commit()
-"@
-[System.IO.File]::WriteAllText($shellFile, $shellCode, (New-Object System.Text.UTF8Encoding($false)))
+$previousQaPassword = $env:ODOO_QA_ADMIN_PASSWORD
 try {
-    $previousQaPassword = $env:ODOO_QA_ADMIN_PASSWORD
     $env:ODOO_QA_ADMIN_PASSWORD = $qaPassword
-    & $python $runner shell --config $tenantConfig -d $Slug --no-http --shell-file $shellFile --stop-after-init
+    & $python (Join-Path $PSScriptRoot "configure-tenant-access.py") --config $tenantConfig --database $Slug --business-name $BusinessName --owner-name $OwnerName --owner-email $OwnerEmail --phone=$Phone --language $Language
     if ($LASTEXITCODE -ne 0) {
-        throw "No se pudo configurar la compañía ni el administrador QA."
+        throw "No se pudo configurar el propietario del negocio."
     }
 }
 finally {
     $env:ODOO_QA_ADMIN_PASSWORD = $previousQaPassword
-    Remove-Item -Force -ErrorAction SilentlyContinue $shellFile
 }
 
-Write-Host "PASS: tenant '$Slug' provisionado."
+Write-Host "PASS: tenant '$Slug' provisionado con propietario sin privilegios globales."

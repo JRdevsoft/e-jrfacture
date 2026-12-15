@@ -5,6 +5,24 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestEjrfPublicStorefront(TransactionCase):
+    def test_operator_provisions_minimal_owner_without_system_privileges(self):
+        import secrets
+        result = self.env["website"].with_user(self.env.ref("base.user_admin")).ejrf_provision_business({
+            "business_name": "Negocio QA provisioning 08.1", "owner_name": "Propietario QA provisioning",
+            "owner_email": secrets.token_hex(8) + "@example.test", "phone": "", "lang": "es_ES",
+            "owner_password": "Aa7!" + secrets.token_urlsafe(24),
+            "operator_login": secrets.token_hex(8) + "@example.test", "operator_password": secrets.token_urlsafe(36),
+        })
+        owner = self.env["res.users"].browse(result["owner_id"])
+        self.assertTrue(owner.has_group("ejrf_commerce.group_ejrf_administrator"))
+        self.assertFalse(owner.has_group("base.group_system"))
+        self.assertFalse(owner.has_group("base.group_erp_manager"))
+        self.assertFalse(self.env.company.ejrf_onboarding_completed)
+        self.assertEqual(self.website.homepage_url, "/negocio")
+        from odoo.exceptions import AccessError
+        with self.assertRaises(AccessError):
+            self.env["website"].with_user(owner).ejrf_provision_business({})
+
     def setUp(self):
         super().setUp()
         self.company = self.env.company

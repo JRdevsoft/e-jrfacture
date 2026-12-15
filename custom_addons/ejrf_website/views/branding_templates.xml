@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="languages" name="e-JRfacture languages">
+        <div class="ejrf_languages" aria-label="Language">
+            <t t-call="website.language_selector_inline"/>
+        </div>
+    </template>
+
+    <template id="corporate_header" name="Corporate navigation">
+        <nav class="ejrf_site_nav" aria-label="Main navigation">
+            <a href="/ejrfacture" class="ejrf_logo_link" aria-label="e-JRfacture — Home">
+                <img src="/ejrf_core/static/img/logo-header.webp" alt="e-JRfacture" width="270" height="90"/>
+            </a>
+            <div class="ejrf_site_links">
+                <a href="/ejrfacture">Home</a><a href="/ejrfacture#soluciones">Solutions</a>
+                <a href="/acerca-de">About</a><a href="/contacto">Contact</a>
+                <a href="/web/login" class="ejrf_link_cta">Sign in</a>
+                <t t-call="ejrf_website.languages"/>
+            </div>
+        </nav>
+    </template>
+
+    <template id="corporate_footer" name="Corporate contact">
+        <footer class="ejrf_corporate_footer">
+            <div><strong>e-JRfacture</strong><p>Sell, invoice and manage your business without complications.</p></div>
+            <div><a href="tel:+18099028301">1-809-902-8301</a>
+                <a href="https://wa.me/18099028301" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="mailto:jr.devsoft@gmail.com">jr.devsoft@gmail.com</a></div>
+        </footer>
+    </template>
+
+    <template id="corporate_home" name="e-JRfacture">
+        <t t-call="website.layout" title.f="e-JRfacture">
+            <main id="wrap" class="ejrf_corporate">
+                <t t-call="ejrf_website.corporate_header"/>
+                <section class="ejrf_corporate_hero">
+                    <div class="ejrf_hero_copy">
+                        <span class="ejrf_kicker">Your business, made simple</span>
+                        <h1>Sell, invoice and manage your business without complications.</h1>
+                        <p>Sales, customers, products and payments in one place. A clear experience so you can spend more time on your business.</p>
+                        <a class="ejrf_cta" href="https://wa.me/18099028301" target="_blank" rel="noopener">I want to use e-JRfacture</a>
+                        <a class="ejrf_text_link" href="/web/login">I already have access</a>
+                    </div>
+                    <div class="ejrf_hero_brand" aria-hidden="true">
+                        <img src="/ejrf_core/static/img/logo-login.webp" alt="" width="900" height="300"/>
+                        <p>Everything you need. Closer.</p>
+                        <div class="ejrf_brand_pills"><span>Sell</span><span>Invoice</span><span>Manage</span></div>
+                    </div>
+                </section>
+                <section id="soluciones" class="ejrf_solutions">
+                    <span class="ejrf_kicker">Solutions</span><h2>Fewer steps. More clarity.</h2>
+                    <div class="ejrf_benefit_grid">
+                        <article><span aria-hidden="true">01</span><h3>Organized sales</h3><p>Prepare quotes and follow every order through to its invoice.</p></article>
+                        <article><span aria-hidden="true">02</span><h3>Stay on top of payments</h3><p>See what has been paid and what is still outstanding.</p></article>
+                        <article><span aria-hidden="true">03</span><h3>Your business online</h3><p>Share your catalog and receive requests without requiring customers to register.</p></article>
+                    </div>
+                </section>
+                <section class="ejrf_contact_band"><h2>Let's talk about your business</h2><p>We help you set up your access and get started.</p><a class="ejrf_cta" href="/contacto">Request information</a></section>
+                <t t-call="ejrf_website.corporate_footer"/>
+            </main>
+        </t>
+    </template>
+
+    <template id="corporate_about" name="Acerca de e-JRfacture">
+        <t t-call="website.layout">
+            <main id="wrap" class="ejrf_corporate">
+                <t t-call="ejrf_website.corporate_header"/>
+                <section class="ejrf_corporate_content">
+                    <span class="ejrf_kicker">About</span><h1>e-JRfacture</h1>
+                    <p class="ejrf_lead">Sell, invoice and manage your business without complications.</p>
+                    <p>A business management platform bringing together customers, products, services, quotes, sales and payments. Designed to help you work clearly, without learning a complex system.</p>
+                    <p>Each business keeps its own identity and receives access prepared by our team. Customers can browse the catalog and send requests without creating an account.</p>
+                    <a class="ejrf_cta" href="/contacto">Request information</a>
+                    <p class="ejrf_author">Developed by José Rijo</p>
+                </section>
+                <t t-call="ejrf_website.corporate_footer"/>
+            </main>
+        </t>
+    </template>
+
+    <template id="corporate_contact" name="Contacto e-JRfacture">
+        <t t-call="website.layout">
+            <main id="wrap" class="ejrf_corporate">
+                <t t-call="ejrf_website.corporate_header"/>
+                <section class="ejrf_corporate_content">
+                    <span class="ejrf_kicker">Contact</span><h1>Let's talk about your business</h1>
+                    <p>Request information about e-JRfacture. Our team will prepare your access and guide you through setup.</p>
+                    <div class="ejrf_contact_options">
+                        <a href="https://wa.me/18099028301" class="ejrf_cta" target="_blank" rel="noopener">Message us on WhatsApp</a>
+                        <a href="tel:+18099028301">1-809-902-8301</a>
+                        <a href="mailto:jr.devsoft@gmail.com">jr.devsoft@gmail.com</a>
+                    </div>
+                </section>
+                <t t-call="ejrf_website.corporate_footer"/>
+            </main>
+        </t>
+    </template>
+
+    <template id="business_header" name="Business navigation">
+        <t t-set="business_company" t-value="request.env.website.company_id"/>
+        <nav class="ejrf_public_nav ejrf_business_nav" aria-label="Main navigation">
+            <div class="container">
+                <a class="ejrf_nav_brand" href="/negocio">
+                    <img t-if="not business_company.uses_default_logo" t-att-src="'/web/image/res.company/%s/logo' % business_company.id" t-att-alt="business_company.ejrf_trade_name or business_company.name"/>
+                    <span t-out="business_company.ejrf_trade_name or business_company.name"/>
+                </a>
+                <div class="ejrf_nav_links">
+                    <a href="/negocio">Home</a><a href="/tienda">Products and services</a>
+                    <a href="/tienda/cotizacion">Request a quote</a><a href="/mi-cuenta">My account</a>
+                    <form t-if="not request.env.user._is_public()" method="post" action="/web/session/logout"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button class="btn btn-link" type="submit">Sign out</button></form>
+                    <t t-call="ejrf_website.languages"/>
+                </div>
+            </div>
+        </nav>
+    </template>
+
+    <template id="business_footer" name="Business footer">
+        <t t-set="business_company" t-value="request.env.website.company_id"/>
+        <footer class="ejrf_business_footer">
+            <strong t-out="business_company.ejrf_trade_name or business_company.name"/>
+            <a t-if="business_company.phone" t-att-href="'tel:' + business_company.phone" t-out="business_company.phone"/>
+            <a t-if="business_company.email" t-att-href="'mailto:' + business_company.email" t-out="business_company.email"/>
+            <a t-if="business_company.ejrf_whatsapp" t-att-href="'https://wa.me/%s' % ''.join(c for c in business_company.ejrf_whatsapp if c.isdigit())" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/web/login">Business access</a><a href="/ejrfacture">e-JRfacture</a>
+        </footer>
+    </template>
+
+    <template id="standard_chrome" inherit_id="website.layout" priority="1000">
+        <xpath expr="//div[@id='wrapwrap']/header" position="replace">
+            <header t-if="not no_header"><t t-call="ejrf_website.business_header"/></header>
+        </xpath>
+        <xpath expr="//div[@id='wrapwrap']/footer" position="replace">
+            <footer t-if="not no_footer"><t t-call="ejrf_website.business_footer"/></footer>
+        </xpath>
+        <xpath expr="//t[@t-set='x_icon']" position="after">
+            <t t-if="response_template in ('web.login', 'auth_signup.reset_password', 'auth_signup.signup', 'ejrf_website.corporate_home', 'ejrf_website.corporate_about', 'ejrf_website.corporate_contact')" t-set="x_icon" t-value="'/ejrf_core/static/img/favicon.png'"/>
+        </xpath>
+    </template>
+
+    <template id="login_layout" inherit_id="web.login_layout" priority="100">
+        <xpath expr="//t[@t-call]" position="replace">
+            <t t-call="website.layout" no_header="True" no_footer="True" title.f="e-JRfacture">
+                <main id="wrap" class="ejrf_login_scene">
+                    <div class="ejrf_login_top"><a href="/ejrfacture">Back to home</a><t t-call="ejrf_website.languages"/></div>
+                    <div class="ejrf_login_grid">
+                        <section class="ejrf_login_identity">
+                            <a href="/ejrfacture"><picture><source media="(max-width: 600px)" srcset="/ejrf_core/static/img/logo-mobile.webp"/><img src="/ejrf_core/static/img/logo-login.webp" alt="e-JRfacture" width="900" height="300"/></picture></a>
+                            <p class="ejrf_login_tagline">Sell, invoice and manage your business without complications.</p>
+                        </section>
+                        <section class="ejrf_login_card"><t t-out="0"/></section>
+                    </div>
+                </main>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="login_form" inherit_id="web.login" priority="100">
+        <xpath expr="//t[@t-call='web.login_layout']" position="replace">
+            <t t-call="web.login_layout">
+                <t t-if="redirect and redirect.startswith('/my')"><span class="ejrf_kicker">Customer access</span><h1>My account</h1><p>View your requests and documents in one place.</p></t>
+                <t t-else=""><span class="ejrf_kicker">Business access</span><h1>Welcome to e-JRfacture</h1><p>Manage your sales, invoicing and business in one place.</p></t>
+                <form class="oe_login_form ejrf_login_form" role="form" action="/web/login" method="post" data-captcha="login">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <label for="login">Email address</label>
+                    <input type="text" name="login" id="login" t-att-value="login" required="required" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"/>
+                    <label for="password">Password</label>
+                    <div class="ejrf_password_field">
+                        <input type="password" name="password" id="password" required="required" autocomplete="current-password" maxlength="4096"/>
+                        <button type="button" class="ejrf_show_password" aria-label="Show password" aria-pressed="false"><span class="ejrf_show_text">Show</span><span class="ejrf_hide_text" hidden="hidden">Hide</span></button>
+                    </div>
+                    <p t-if="error" class="ejrf_login_error" role="alert">The email address or password is incorrect.</p>
+                    <p t-if="message" role="status" t-out="message"/>
+                    <a href="/web/reset_password" class="ejrf_recovery">Forgot your password?</a>
+                    <button type="submit" class="ejrf_cta">Sign in</button>
+                    <input type="hidden" name="type" value="password"/>
+                    <input type="hidden" name="redirect" t-att-value="redirect"/>
+                </form>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="reset_form" inherit_id="auth_signup.reset_password" priority="100">
+        <xpath expr="//t[@t-call='web.login_oauth']" position="replace"/>
+        <xpath expr="//div[@id='oe_structure_reset_password_top']" position="after"><h1>Recover access</h1><p>We will email you instructions.</p></xpath>
+        <xpath expr="//label[@for='login']" position="replace"><label for="login">Email address</label></xpath>
+    </template>
+
+    <template id="customer_access_request" name="Optional customer access">
+        <t t-call="website.layout">
+            <main id="wrap" class="ejrf_corporate"><t t-call="ejrf_website.business_header"/>
+                <section class="ejrf_corporate_content">
+                    <span class="ejrf_kicker">Customer access</span><h1>Create customer access</h1>
+                    <p t-if="sent" role="status">We received your access request. The business will contact you to prepare your invitation.</p>
+                    <t t-elif="eligible"><p>Your order or quote has already been received. Customer access is optional and lets you view your documents.</p><form method="post" action="/mi-cuenta/solicitar"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button class="ejrf_cta" type="submit">Request invitation</button></form></t>
+                    <p t-else="">To activate your access, ask the business that received your order or quote for an invitation.</p>
+                    <p><a href="/mi-cuenta">I already have customer access</a></p><a href="/tienda">Back to catalog</a>
+                </section><t t-call="ejrf_website.business_footer"/>
+            </main>
+        </t>
+    </template>
+</odoo>

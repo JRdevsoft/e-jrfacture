@@ -12,26 +12,26 @@ from odoo.exceptions import AccessError, ValidationError
 _COLOR_PATTERN = re.compile(r"#[0-9A-Fa-f]{6}\Z")
 _MAX_LOGO_SIZE = 4 * 1024 * 1024
 _DEFAULT_PRIMARY_COLOR = "#2457D6"
-_DEFAULT_SECONDARY_COLOR = "#0D9488"
+_DEFAULT_SECONDARY_COLOR = "#7623C9"
 
 
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    ejrf_trade_name = fields.Char(string="Nombre comercial", size=120, copy=False)
-    ejrf_short_description = fields.Char(string="Descripción del negocio", size=280, copy=False)
-    ejrf_tagline = fields.Char(string="Mensaje breve", size=140, copy=False)
-    ejrf_whatsapp = fields.Char(string="WhatsApp comercial", size=40, copy=False)
+    ejrf_trade_name = fields.Char(string="Business name", size=120, copy=False)
+    ejrf_short_description = fields.Char(string="Business description", size=280, copy=False)
+    ejrf_tagline = fields.Char(string="Short message", size=140, copy=False)
+    ejrf_whatsapp = fields.Char(string="Business WhatsApp", size=40, copy=False)
     ejrf_business_type = fields.Selection(
         [
-            ("products", "Productos"),
-            ("services", "Servicios"),
-            ("both", "Productos y servicios"),
-            ("retail", "Comercio minorista"),
-            ("wholesale", "Mayorista y distribución"),
-            ("restaurant", "Restaurante y alimentos"),
-            ("professional", "Profesional independiente"),
-            ("other", "Otra actividad"),
+            ("products", "Products"),
+            ("services", "Services"),
+            ("both", "Products and services"),
+            ("retail", "Retail"),
+            ("wholesale", "Wholesale and distribution"),
+            ("restaurant", "Restaurant and food"),
+            ("professional", "Independent professional"),
+            ("other", "Other activity"),
         ],
         string="Business Type",
         copy=False,
@@ -54,27 +54,27 @@ class ResCompany(models.Model):
     @api.model
     def _ejrf_business_types(self):
         return [
-            {"key": "products", "label": _("Productos")},
-            {"key": "services", "label": _("Servicios")},
-            {"key": "both", "label": _("Productos y servicios")},
-            {"key": "retail", "label": _("Comercio minorista")},
-            {"key": "wholesale", "label": _("Mayorista y distribución")},
-            {"key": "restaurant", "label": _("Restaurante y alimentos")},
-            {"key": "professional", "label": _("Profesional independiente")},
-            {"key": "other", "label": _("Otra actividad")},
+            {"key": "products", "label": _("Products")},
+            {"key": "services", "label": _("Services")},
+            {"key": "both", "label": _("Products and services")},
+            {"key": "retail", "label": _("Retail")},
+            {"key": "wholesale", "label": _("Wholesale and distribution")},
+            {"key": "restaurant", "label": _("Restaurant and food")},
+            {"key": "professional", "label": _("Independent professional")},
+            {"key": "other", "label": _("Other activity")},
         ]
 
     @api.model
     def _ejrf_capability_options(self):
         return [
-            {"key": "fast_sales", "label": _("Venta rápida")},
-            {"key": "quotations", "label": _("Preparar cotizaciones")},
-            {"key": "orders", "label": _("Recibir pedidos")},
-            {"key": "credit_sales", "label": _("Vender a crédito")},
-            {"key": "inventory", "label": _("Controlar inventario")},
-            {"key": "online_catalog", "label": _("Publicar un catálogo en Internet")},
-            {"key": "online_sales", "label": _("Vender por Internet")},
-            {"key": "multiple_branches", "label": _("Trabajar con varias sucursales")},
+            {"key": "fast_sales", "label": _("Quick sale")},
+            {"key": "quotations", "label": _("Prepare quotes")},
+            {"key": "orders", "label": _("Receive orders")},
+            {"key": "credit_sales", "label": _("Sell on credit")},
+            {"key": "inventory", "label": _("Track inventory")},
+            {"key": "online_catalog", "label": _("Publish an online catalog")},
+            {"key": "online_sales", "label": _("Sell online")},
+            {"key": "multiple_branches", "label": _("Work with multiple branches")},
         ]
 
     @api.model
@@ -85,17 +85,17 @@ class ResCompany(models.Model):
     @api.model
     def _ejrf_check_profile_admin(self):
         if not self._ejrf_is_profile_admin():
-            raise AccessError(_("Solo una persona administradora puede cambiar la configuración del negocio."))
+            raise AccessError(_("Only an administrator can change business settings."))
 
     @api.model
     def _ejrf_clean_text(self, value, max_length, required=False):
         if not isinstance(value, str):
-            raise ValidationError(_("Revisa el texto indicado."))
+            raise ValidationError(_("Check the text you entered."))
         value = value.strip()
         if required and not value:
-            raise ValidationError(_("Completa el nombre comercial de tu negocio."))
+            raise ValidationError(_("Enter your business name."))
         if len(value) > max_length:
-            raise ValidationError(_("Uno de los textos supera el largo permitido."))
+            raise ValidationError(_("One of the texts exceeds the allowed length."))
         return value or False
 
     @api.model
@@ -103,25 +103,25 @@ class ResCompany(models.Model):
         if value in (None, False, ""):
             return False
         if not isinstance(value, str) or not _COLOR_PATTERN.fullmatch(value):
-            raise ValidationError(_("Elige un color válido."))
+            raise ValidationError(_("Choose a valid color."))
         return value.upper()
 
     @api.model
     def _ejrf_validate_logo(self, value):
         if not isinstance(value, str) or len(value) > ((_MAX_LOGO_SIZE + 2) // 3) * 4:
-            raise ValidationError(_("Elige una imagen de hasta 4 MB."))
+            raise ValidationError(_("Choose an image up to 4 MB."))
         try:
             image_data = base64.b64decode(value, validate=True)
             if not image_data or len(image_data) > _MAX_LOGO_SIZE:
-                raise ValidationError(_("Elige una imagen de hasta 4 MB."))
+                raise ValidationError(_("Choose an image up to 4 MB."))
             with Image.open(BytesIO(image_data)) as image:
                 if image.format not in {"PNG", "JPEG", "WEBP"}:
-                    raise ValidationError(_("Usa un logo PNG, JPEG o WebP."))
+                    raise ValidationError(_("Use a PNG, JPEG or WebP logo."))
                 if image.width > 4096 or image.height > 4096 or image.width * image.height > 16_000_000:
-                    raise ValidationError(_("Las dimensiones del logo son demasiado grandes."))
+                    raise ValidationError(_("The logo dimensions are too large."))
                 image.verify()
         except (binascii.Error, OSError, ValueError, UnidentifiedImageError, Image.DecompressionBombError) as error:
-            raise ValidationError(_("No pudimos leer esa imagen. Elige un archivo PNG, JPEG o WebP.")) from error
+            raise ValidationError(_("Could not read the image. Choose a PNG, JPEG or WebP file.")) from error
         return base64.b64encode(image_data).decode("ascii")
 
     @api.model
@@ -158,6 +158,8 @@ class ResCompany(models.Model):
             "tagline": company.ejrf_tagline or "",
             "whatsapp": company.ejrf_whatsapp or "",
             "phone": company.phone or "",
+            "email": company.email or "",
+            "website": company.website or "",
             "business_type": company.ejrf_business_type or "",
             "capabilities": capabilities,
             "primary_color": self._ejrf_safe_color(company.primary_color, _DEFAULT_PRIMARY_COLOR),
@@ -189,7 +191,7 @@ class ResCompany(models.Model):
         company.check_access("read")
 
         if not isinstance(data, dict):
-            raise ValidationError(_("No pudimos leer la configuración. Revisa la información e inténtalo nuevamente."))
+            raise ValidationError(_("Could not read the settings. Check the details and try again."))
 
         allowed_keys = {
             "trade_name",
@@ -201,23 +203,26 @@ class ResCompany(models.Model):
             "primary_color",
             "secondary_color",
             "logo_data",
+            "phone",
+            "email",
+            "website",
         }
         if set(data) - allowed_keys:
-            raise ValidationError(_("La configuración contiene información no válida."))
+            raise ValidationError(_("The settings contain invalid information."))
 
         business_type = data.get("business_type")
         valid_business_types = {item["key"] for item in self._ejrf_business_types()}
         if business_type not in valid_business_types:
-            raise ValidationError(_("Elige el tipo de negocio que mejor te describe."))
+            raise ValidationError(_("Choose the type that best describes your business."))
 
         submitted_capabilities = data.get("capabilities")
         if not isinstance(submitted_capabilities, dict):
-            raise ValidationError(_("Revisa las opciones de tu negocio e inténtalo nuevamente."))
+            raise ValidationError(_("Check your business options and try again."))
         valid_capability_keys = {item["key"] for item in self._ejrf_capability_options()}
         if set(submitted_capabilities) - valid_capability_keys:
-            raise ValidationError(_("Una de las opciones seleccionadas no es válida."))
+            raise ValidationError(_("One of the selected options is invalid."))
         if any(type(value) is not bool for value in submitted_capabilities.values()):
-            raise ValidationError(_("Revisa las opciones seleccionadas."))
+            raise ValidationError(_("Check the selected options."))
 
         values = {
             "ejrf_trade_name": self._ejrf_clean_text(data.get("trade_name"), 120, required=True),
@@ -234,6 +239,18 @@ class ResCompany(models.Model):
             "secondary_color": self._ejrf_validate_color(data.get("secondary_color")),
         }
         logo_data = data.get("logo_data")
+        if company.name in {"My Company", "Your Company", "Mi empresa"}:
+            values["name"] = values["ejrf_trade_name"]
+        # Standard company contact fields, without exposing fiscal configuration.
+        for key, maximum in (("phone", 40), ("email", 254), ("website", 255)):
+            if key in data:
+                values[key] = self._ejrf_clean_text(data[key], maximum)
+        if values.get("email"):
+            from odoo.tools import email_normalize
+            if not email_normalize(values["email"]):
+                raise ValidationError(_("Enter a valid email address."))
+        if values.get("website") and not re.match(r"https?://[^\s/]+", values["website"]):
+            raise ValidationError(_("Enter a website starting with https:// or http://."))
         if logo_data:
             values["logo"] = self._ejrf_validate_logo(logo_data)
 
@@ -255,7 +272,7 @@ class ResCompany(models.Model):
             metrics.append(
                 {
                     "key": "contacts",
-                    "label": _("Contactos"),
+                    "label": _("Contacts"),
                     "count": Partner.search_count(contact_domain),
                 }
             )
@@ -269,12 +286,12 @@ class ResCompany(models.Model):
                     [
                         {
                             "key": "quotations",
-                            "label": _("Cotizaciones"),
+                            "label": _("Quotes"),
                             "count": SaleOrder.search_count(sale_domain + [("state", "in", ["draft", "sent"])]),
                         },
                         {
                             "key": "orders",
-                            "label": _("Pedidos"),
+                            "label": _("Orders"),
                             "count": SaleOrder.search_count(sale_domain + [("state", "in", ["sale", "done"])]),
                         },
                     ]
@@ -290,7 +307,7 @@ class ResCompany(models.Model):
                 metrics.append(
                     {
                         "key": "invoices",
-                        "label": _("Facturas"),
+                        "label": _("Invoices"),
                         "count": Move.search_count(
                             [
                                 ("company_id", "=", company.id),

@@ -13,7 +13,10 @@ No se crea otro catalogo ni otro motor de ventas.
 
 ## Rutas
 
-- `/ejrfacture`: portada de la empresa.
+- `/ejrfacture`: corporativa e-JRfacture, con contacto y solicitud de información.
+- `/negocio`: portada del negocio con su identidad propia.
+- `/acerca-de` y `/contacto`: información corporativa real.
+- `/mi-cuenta`: entrada de cliente al Portal, con login separado visualmente.
 - `/tienda`: catalogo publico, busqueda y categorias.
 - `/tienda/articulo/<id>`: detalle publico.
 - `/tienda/cotizacion`: solicitud general o por articulo.

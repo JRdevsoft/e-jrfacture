@@ -12,7 +12,7 @@ La interfaz humana se apoya en grupos Odoo reales. Los grupos no sustituyen ACL 
 | Pagos | Administra | Limitado | Administra | No | Lee |
 | CxC | Administra | Consulta permitida | Administra | No | Lee |
 | Configuracion negocio | Administra | No | No | Solo fiscal autorizado | Lee permitida |
-| Usuarios | Solicita al administrador de sistema | No | No | No | No |
+| Usuarios | Crea empleados con roles permitidos | No | No | No | No |
 | e-CF | Administra | No | Prepara segun permiso | Opera/reintenta | Lee XML permitido |
 | XML fiscal restringido | Administra fiscal autorizado | No | No | Solo permiso fiscal | No |
 | Reenvio fiscal | Administra fiscal autorizado | No | No | Solo permiso fiscal | No |
@@ -27,9 +27,12 @@ La interfaz humana se apoya en grupos Odoo reales. Los grupos no sustituyen ACL 
 
 Los privilegios `base.group_system`, `base.group_erp_manager` y acceso a bases no se conceden a administradores de negocio.
 
-La administración de cuentas usa la pantalla estándar reservada al operador de
-sistema. El administrador de negocio puede ajustar el perfil mediante la API
-validada sin recibir esos privilegios.
+El administrador de negocio crea empleados mediante una API explícita: valida
+rol, campos, idioma y contraseña y fija la compañía activa. No recibe ACL general
+de escritura sobre usuarios. Cambios posteriores de roles/desactivaciones y la
+administración técnica permanecen en las pantallas estándar del operador.
+`ejrf_provision_owner` y `ejrf_provision_business` exigen usuario de sistema
+autenticado; ningún propietario puede invocarlos con éxito.
 
 Consulta obtiene lectura explícita y restricciones globales de mutación en
 `ir.access` de Odoo 20. Omitir permisos de creación no basta, pues el grupo interno

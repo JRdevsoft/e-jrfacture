@@ -17,9 +17,14 @@ patterns = [
 findings = []
 parsed = {'python': 0, 'xml': 0}
 for name in sorted(set(paths)):
+    if name.startswith('.local/'):
+        findings.append({'file': name, 'line': 0, 'reason': 'private local file must not be tracked'})
+        continue
     path = root / name
     if not path.is_file():
         continue
+    if path.suffix.lower() in {'.png', '.webp', '.ico'}:
+        continue  # Versioned technical logo variants.
     text = path.read_text(encoding='utf-8-sig')
     if path.suffix == '.py':
         ast.parse(text, filename=name)

@@ -57,13 +57,34 @@ No inventar cifras ni actividad. Mostrar cero solo cuando provenga de una consul
 
 El contenido indexable debe renderizarse con QWeb en el servidor. OWL se reserva para islas interactivas; no convertir el Website en una SPA.
 
-La presencia publica usa `/ejrfacture` para la portada actual y `/tienda` para el catalogo. El propietario puede publicar productos y servicios, elegir pedido, cotizacion o ambos, y mostrar u ocultar precio desde los datos nativos de `product.template`.
+La corporativa usa `/ejrfacture`; el Website del negocio usa `/negocio` como
+portada y `/tienda` como catálogo. Son identidades y objetivos distintos. El
+propietario publica productos y servicios y elige pedido, cotización o ambos,
+y mostrar u ocultar precio desde los datos nativos de `product.template`.
 
 Los formularios publicos solicitan solo nombre, empresa opcional, telefono, WhatsApp opcional, email, cantidad y mensaje opcional. Las respuestas dicen "Pedido recibido" o "Solicitud de cotizacion recibida", sin afirmar pagos ni facturacion.
 
 ## Regla para cambios futuros
 
 Toda funcionalidad nueva debe evaluarse desde la perspectiva de un usuario que no conoce Odoo ni contabilidad. No exponer funcionalidad avanzada simplemente porque Odoo la tenga disponible; mostrarla solo cuando aporte valor al perfil del negocio.
+
+## Identidad y acceso — Mandato 08.1
+
+- Logo oficial provisional conservado, con variantes técnicas transparentes y proporcionales.
+- Azul profundo, azul brillante, violeta, blanco y neutros claros; degradado suave limitado al fondo.
+- Login con mensaje breve, tarjeta blanca, correo, contraseña, mostrar/ocultar,
+  recuperación, acción principal e idioma. Sin registro libre ni crédito de autor.
+- La corporativa muestra «Vende, factura y gestiona tu negocio sin complicaciones.»
+  y contacto real. El crédito «Desarrollado por José Rijo» aparece en Acerca de.
+- Visitantes usan **Mi cuenta / Acceso de cliente**; equipo usa **Acceso del negocio**.
+- Pedido y cotización anónimos preceden al Portal opcional. Solicitar invitación
+  no crea un tenant ni concede documentos por una dirección de correo no verificada.
+- El selector público reutiliza Website; la preferencia privada usa `res.users.lang`.
+  Catálogos `es.po`/`en.po`, preparados para incorporar más idiomas.
+- La interfaz del asistente usa esos mismos mecanismos; el proveedor Mock conserva
+  sus sugerencias y comportamiento de prueba existentes.
+- Empleados pide solo datos de acceso y rol; no expone grupos técnicos ni compañías.
+- Campos de contacto del onboarding reutilizan teléfono, email y Website de la compañía.
 
 ## Cierre Mandato 08
 

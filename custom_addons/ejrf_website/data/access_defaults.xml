@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="website" name="_ejrf_initialize_access"/>
+    <function model="ir.config_parameter" name="set_str"><value eval="'auth_signup.invitation_scope'"/><value eval="'b2b'"/></function>
+    <function model="ir.config_parameter" name="set_bool"><value eval="'auth_signup.reset_password'"/><value eval="True"/></function>
+</odoo>

@@ -1,0 +1,200 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: e-JRfacture 20.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Open e-JRfacture assistant"
+msgstr "Open e-JRfacture assistant"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Assistant"
+msgstr "Assistant"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "e-JRfacture assistant"
+msgstr "e-JRfacture assistant"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Close assistant"
+msgstr "Close assistant"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Processing…"
+msgstr "Processing…"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "The external assistant is not configured."
+msgstr "The external assistant is not configured."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid ""
+"The assistant is disabled. Your administrator can enable it in settings."
+msgstr ""
+"The assistant is disabled. Your administrator can enable it in settings."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Confirmation required"
+msgstr "Confirmation required"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Review the operation before running it."
+msgstr "Review the operation before running it."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Cancel"
+msgstr "Cancel"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Confirm"
+msgstr "Confirm"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Suggestions"
+msgstr "Suggestions"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Today's sales"
+msgstr "Today's sales"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Find customer"
+msgstr "Find customer"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Outstanding balances"
+msgstr "Outstanding balances"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Message"
+msgstr "Message"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Tell us what you need"
+msgstr "Tell us what you need"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Send message"
+msgstr "Send message"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.xml:0
+msgid "Send"
+msgstr "Send"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Hello. I can help you find or create information for your business."
+msgstr "Hello. I can help you find or create information for your business."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "The assistant is currently unavailable."
+msgstr "The assistant is currently unavailable."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Result"
+msgstr "Result"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid ": outstanding %s"
+msgstr ": outstanding %s"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "No results."
+msgstr "No results."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Today's sales: %s. Pending quotes: %s."
+msgstr "Today's sales: %s. Pending quotes: %s."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid " (number %s)"
+msgstr " (number %s)"
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Query completed."
+msgstr "Query completed."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Operation completed."
+msgstr "Operation completed."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Could not complete the operation."
+msgstr "Could not complete the operation."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Could not complete the confirmation."
+msgstr "Could not complete the confirmation."
+
+#. module: ejrf_ai
+#. odoo-javascript
+#: code:addons/ejrf_ai/static/src/ejrf_ai.js:0
+msgid "Could not cancel the operation. Try again."
+msgstr "Could not cancel the operation. Try again."

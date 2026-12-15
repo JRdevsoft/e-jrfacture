@@ -31,6 +31,7 @@ pg-admin-password.txt
 *.pfx
 secrets/
 credentials/
+.local/
 
 # Databases and backups
 *.dump

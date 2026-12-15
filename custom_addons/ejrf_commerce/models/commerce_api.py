@@ -35,10 +35,10 @@ class EjrfPartnerCommerce(models.Model):
     @api.model
     def ejrf_create_quick_contact(self, values):
         if not isinstance(values, dict):
-            raise ValidationError(_("Los datos del cliente no son válidos."))
+            raise ValidationError(_("The customer details are invalid."))
         name = (values.get("name") or "").strip()
         if not name:
-            raise ValidationError(_("Escribe el nombre del cliente."))
+            raise ValidationError(_("Enter the customer name."))
         self.check_access("create")
         vals = {
             "name": name,
@@ -64,12 +64,12 @@ class EjrfPartnerCommerce(models.Model):
     def ejrf_update_contact(self, partner_id, values):
         partner = self.browse(int(partner_id)).exists()
         if not partner:
-            raise ValidationError(_("Selecciona un cliente válido."))
+            raise ValidationError(_("Select a valid customer."))
         partner.check_access("write")
         if partner.company_id and partner.company_id != self.env.company:
-            raise ValidationError(_("Selecciona un cliente de la compañía activa."))
+            raise ValidationError(_("Select a customer from the active company."))
         if not isinstance(values, dict) or not (values.get("name") or "").strip():
-            raise ValidationError(_("Escribe el nombre del cliente."))
+            raise ValidationError(_("Enter the customer name."))
         partner.write({key: str(values.get(key) or "").strip() for key in ("name", "phone", "email", "street", "city")})
         return {"id": partner.id, "name": partner.name}
 
@@ -77,10 +77,10 @@ class EjrfPartnerCommerce(models.Model):
     def ejrf_partner_balance(self, partner_id):
         partner = self.browse(int(partner_id))
         if not partner.exists():
-            raise ValidationError(_("Selecciona un cliente válido."))
+            raise ValidationError(_("Select a valid customer."))
         partner.check_access("read")
         if partner.company_id and partner.company_id != self.env.company:
-            raise ValidationError(_("Selecciona un cliente de la compañía activa."))
+            raise ValidationError(_("Select a customer from the active company."))
         moves = self.env["account.move"].search([
             ("company_id", "=", self.env.company.id),
             ("partner_id", "=", partner.id),
@@ -103,16 +103,16 @@ class EjrfProductCommerce(models.Model):
 
     ejrf_web_mode = fields.Selection(
         [
-            ("order", "Venta directa"),
-            ("quote", "Solicitud de cotización"),
-            ("both", "Pedido y cotización"),
+            ("order", "Direct sale"),
+            ("quote", "Quote request"),
+            ("both", "Order and quote"),
         ],
-        string="Modo comercial web",
+        string="Online request mode",
         default="order",
-        help="Define cómo puede solicitarse este artículo desde la tienda pública.",
+        help="Choose how customers can request this item from your online store.",
     )
     ejrf_show_web_price = fields.Boolean(
-        string="Mostrar precio en web",
+        string="Show price online",
         default=True,
     )
 
@@ -142,22 +142,22 @@ class EjrfProductCommerce(models.Model):
     def ejrf_set_article_publication(self, product_id, published, web_mode="order"):
         product = self.browse(int(product_id)).exists()
         if not product:
-            raise ValidationError(_("Selecciona un artículo válido."))
+            raise ValidationError(_("Select a valid item."))
         product.check_access("write")
         if product.company_id and product.company_id != self.env.company:
-            raise ValidationError(_("Selecciona un artículo de la compañía activa."))
+            raise ValidationError(_("Select an item from the active company."))
         if type(published) is not bool or web_mode not in ("order", "quote", "both"):
-            raise ValidationError(_("Revisa cómo deseas publicar el artículo."))
+            raise ValidationError(_("Check how you want to publish the item."))
         product.write({"is_published": published, "ejrf_web_mode": web_mode})
         return {"id": product.id, "is_published": product.is_published}
 
     @api.model
     def ejrf_create_article(self, values):
         if not isinstance(values, dict):
-            raise ValidationError(_("Los datos del artículo no son válidos."))
+            raise ValidationError(_("The item details are invalid."))
         name = (values.get("name") or "").strip()
         if not name:
-            raise ValidationError(_("Escribe el nombre del producto o servicio."))
+            raise ValidationError(_("Enter the product or service name."))
         self.check_access("create")
         article_type = "service" if values.get("type") == "service" else "consu"
         vals = {
@@ -186,11 +186,11 @@ class EjrfSaleCommerce(models.Model):
 
     ejrf_web_origin = fields.Selection(
         [
-            ("internal", "Interno"),
-            ("web_order", "Pedido web"),
-            ("web_quote", "Solicitud de cotización web"),
+            ("internal", "Internal"),
+            ("web_order", "Online order"),
+            ("web_quote", "Online quote request"),
         ],
-        string="Origen e-JRfacture",
+        string="e-JRfacture source",
         default="internal",
         required=True,
         copy=False,
@@ -198,11 +198,11 @@ class EjrfSaleCommerce(models.Model):
 
     def _ejrf_state_label(self):
         labels = {
-            "draft": _("Borrador"),
-            "sent": _("Enviada"),
-            "sale": _("Confirmada"),
-            "cancel": _("Cancelada"),
-            "done": _("Confirmada"),
+            "draft": _("Draft"),
+            "sent": _("Sent"),
+            "sale": _("Confirmed"),
+            "cancel": _("Canceled"),
+            "done": _("Confirmed"),
         }
         return labels.get(self.state, self.state)
 
@@ -235,24 +235,24 @@ class EjrfSaleCommerce(models.Model):
     @api.model
     def ejrf_create_document(self, values):
         if not isinstance(values, dict):
-            raise ValidationError(_("Los datos de la venta no son válidos."))
+            raise ValidationError(_("The sale details are invalid."))
         self.check_access("create")
         company = self.env.company
         order_id = int(values.get("order_id") or 0)
         order = self.browse(order_id).exists()
         if order_id and not order:
-            raise ValidationError(_("La cotización ya no está disponible."))
+            raise ValidationError(_("This quote is no longer available."))
         if order:
             order.check_access("write")
             if order.company_id != company or order.state not in ("draft", "sent"):
-                raise ValidationError(_("Solo puedes ajustar cotizaciones pendientes de la compañía activa."))
+                raise ValidationError(_("You can only edit pending quotes from the active company."))
             if not order.try_lock_for_update():
-                raise ValidationError(_("La cotización se está guardando. Inténtalo nuevamente."))
+                raise ValidationError(_("The quote is being saved. Try again."))
         partner = self.env["res.partner"].browse(int(values.get("partner_id") or 0))
         if partner and partner.exists():
             partner.check_access("read")
             if partner.company_id and partner.company_id != company:
-                raise ValidationError(_("Selecciona un cliente de la compañía activa."))
+                raise ValidationError(_("Select a customer from the active company."))
         elif values.get("quick_sale"):
             partner = self.env["res.partner"].search([
                 ("name", "=", "Consumidor final"),
@@ -266,22 +266,22 @@ class EjrfSaleCommerce(models.Model):
                     "comment": "Contacto controlado creado por e-JRfacture para ventas rápidas.",
                 })
         else:
-            raise ValidationError(_("Selecciona un cliente para continuar."))
+            raise ValidationError(_("Select a customer to continue."))
 
         lines = values.get("lines") or []
         if not lines:
-            raise ValidationError(_("Agrega al menos un producto o servicio."))
+            raise ValidationError(_("Add at least one product or service."))
         line_commands = []
         for item in lines:
             product = self.env["product.product"].browse(int(item.get("product_id") or 0))
             if not product.exists():
-                raise ValidationError(_("Selecciona un artículo válido."))
+                raise ValidationError(_("Select a valid item."))
             product.check_access("read")
             if product.company_id and product.company_id != company:
-                raise ValidationError(_("Selecciona un artículo de la compañía activa."))
+                raise ValidationError(_("Select an item from the active company."))
             quantity = float(item.get("quantity") or 0)
             if not math.isfinite(quantity) or quantity <= 0:
-                raise ValidationError(_("La cantidad debe ser mayor que cero."))
+                raise ValidationError(_("Quantity must be greater than zero."))
             line_vals = {
                 "product_id": product.id,
                 "product_uom_qty": quantity,
@@ -289,13 +289,13 @@ class EjrfSaleCommerce(models.Model):
             if item.get("price") is not None:
                 price = float(item["price"])
                 if not math.isfinite(price) or price < 0:
-                    raise ValidationError(_("Indica un precio válido."))
+                    raise ValidationError(_("Enter a valid price."))
                 line_vals["price_unit"] = price
             line_id = int(item.get("id") or 0)
             if order and line_id:
                 line = order.order_line.filtered(lambda candidate: candidate.id == line_id)
                 if not line or line.product_id != product:
-                    raise ValidationError(_("Revisa los artículos de la cotización."))
+                    raise ValidationError(_("Check the quote items."))
                 line_commands.append(Command.update(line.id, line_vals))
             else:
                 line_commands.append(Command.create(line_vals))
@@ -315,19 +315,19 @@ class EjrfSaleCommerce(models.Model):
     def ejrf_confirm(self, order_id):
         order = self.browse(int(order_id))
         if not order.exists():
-            raise ValidationError(_("La venta no existe."))
+            raise ValidationError(_("This sale does not exist."))
         order.check_access("write")
         if order.company_id != self.env.company:
-            raise ValidationError(_("No puedes confirmar una venta de otra compañía."))
+            raise ValidationError(_("You cannot confirm another company's sale."))
         if order.state not in ("draft", "sent"):
-            raise ValidationError(_("Esta cotización ya fue confirmada o cancelada."))
+            raise ValidationError(_("This quote has already been confirmed or canceled."))
         order.action_confirm()
         return order.ejrf_serialize()
 
     @api.model
     def ejrf_recent_documents(self, limit=10):
         if not self.has_access("read"):
-            raise AccessError(_("No tienes permiso para consultar cotizaciones y ventas."))
+            raise AccessError(_("You do not have permission to view quotes and sales."))
         company = self.env.company
         records = self.search([("company_id", "=", company.id)], limit=min(max(int(limit), 1), 50),
                               order="date_order desc")
@@ -410,12 +410,12 @@ class EjrfSaleCommerce(models.Model):
     @api.model
     def ejrf_create_public_request(self, values):
         if not isinstance(values, dict):
-            raise ValidationError(_("Los datos enviados no son válidos."))
+            raise ValidationError(_("The submitted details are invalid."))
 
         company = self.env.company
         website = self.env["website"].browse(int(values.get("website_id") or 0))
         if not website.exists() or website.company_id and website.company_id != company:
-            raise ValidationError(_("No pudimos identificar la tienda solicitada."))
+            raise ValidationError(_("Could not identify the requested store."))
 
         name = (values.get("name") or "").strip()
         email = (values.get("email") or "").strip()
@@ -424,13 +424,13 @@ class EjrfSaleCommerce(models.Model):
         company_name = (values.get("company_name") or "").strip()
         message = (values.get("message") or "").strip()
         if len(name) < 2 or len(name) > 120:
-            raise ValidationError(_("Escribe tu nombre completo."))
+            raise ValidationError(_("Enter your full name."))
         if len(email) > 254 or email and ("@" not in email or " " in email):
-            raise ValidationError(_("Revisa tu correo electrónico."))
+            raise ValidationError(_("Check your email address."))
         if len(phone) > 40 or len(whatsapp) > 40:
-            raise ValidationError(_("Revisa los datos de teléfono."))
+            raise ValidationError(_("Check the phone details."))
         if len(company_name) > 120 or len(message) > 2000:
-            raise ValidationError(_("Uno de los datos excede el tamaño permitido."))
+            raise ValidationError(_("One of the values exceeds the allowed length."))
 
         partner_domain = [("company_id", "in", [False, company.id]), ("active", "=", True)]
         partner = self.env["res.partner"]
@@ -454,25 +454,25 @@ class EjrfSaleCommerce(models.Model):
         origin = "web_quote" if requested_origin == "web_quote" else "web_order"
         items = values.get("lines") or []
         if not isinstance(items, list) or not items:
-            raise ValidationError(_("Selecciona al menos un artículo."))
+            raise ValidationError(_("Select at least one item."))
         for item in items:
             if not isinstance(item, dict):
-                raise ValidationError(_("Revisa los artículos solicitados."))
+                raise ValidationError(_("Check the requested items."))
             product = self.env["product.product"].browse(int(item.get("product_id") or 0))
             if not product.exists():
-                raise ValidationError(_("Selecciona un artículo publicado válido."))
+                raise ValidationError(_("Select a valid published item."))
             if product.company_id and product.company_id != company:
-                raise ValidationError(_("El artículo no pertenece a esta tienda."))
+                raise ValidationError(_("This item does not belong to this store."))
             template = product.product_tmpl_id
             if not template.is_published or not template.active or not template.sale_ok:
-                raise ValidationError(_("El artículo ya no está disponible."))
+                raise ValidationError(_("This item is no longer available."))
             if template.ejrf_web_mode not in (("quote", "both") if origin == "web_quote" else ("order", "both")):
-                raise ValidationError(_("Esta opción no está disponible para el artículo."))
+                raise ValidationError(_("This option is not available for this item."))
             if template.website_id and template.website_id != website:
-                raise ValidationError(_("El artículo no pertenece a esta tienda."))
+                raise ValidationError(_("This item does not belong to this store."))
             quantity = float(item.get("quantity") or 0)
             if not math.isfinite(quantity) or quantity <= 0 or quantity > 10000:
-                raise ValidationError(_("Indica una cantidad válida."))
+                raise ValidationError(_("Enter a valid quantity."))
             line_commands.append(Command.create({
                 "product_id": product.id,
                 "product_uom_qty": quantity,
@@ -496,7 +496,7 @@ class EjrfSaleCommerce(models.Model):
     @api.model
     def ejrf_confirmed_orders(self, limit=50):
         if not self.has_access("read"):
-            raise AccessError(_("No tienes permiso para consultar ventas."))
+            raise AccessError(_("You do not have permission to view sales."))
         company = self.env.company
         records = self.search([
             ("company_id", "=", company.id),
@@ -507,21 +507,21 @@ class EjrfSaleCommerce(models.Model):
             item = order.ejrf_serialize()
             invoices = order.invoice_ids if self.env["account.move"].has_access("read") else self.env["account.move"]
             item["invoice_count"] = len(invoices)
-            item["invoice_state"] = _("Sin facturar")
+            item["invoice_state"] = _("Not invoiced")
             if invoices:
                 posted = invoices.filtered(lambda move: move.state == "posted")
                 if posted:
                     unpaid = posted.filtered(lambda move: move.payment_state not in ("paid", "reversed"))
-                    item["invoice_state"] = _("Facturada")
+                    item["invoice_state"] = _("Invoiced")
                     if unpaid:
                         if any(move.payment_state == "partial" for move in unpaid):
-                            item["invoice_state"] = _("Parcialmente cobrada")
+                            item["invoice_state"] = _("Partially paid")
                         else:
-                            item["invoice_state"] = _("Pendiente de cobro")
+                            item["invoice_state"] = _("Awaiting payment")
                     else:
-                        item["invoice_state"] = _("Cobrada")
+                        item["invoice_state"] = _("Paid")
                 else:
-                    item["invoice_state"] = _("Factura en borrador")
+                    item["invoice_state"] = _("Draft invoice")
             result.append(item)
         return result
 
@@ -529,10 +529,10 @@ class EjrfSaleCommerce(models.Model):
     def ejrf_order_detail(self, order_id):
         order = self.browse(int(order_id))
         if not order.exists():
-            raise ValidationError(_("La venta no existe."))
+            raise ValidationError(_("This sale does not exist."))
         order.check_access("read")
         if order.company_id != self.env.company:
-            raise ValidationError(_("No puedes consultar una venta de otra compañía."))
+            raise ValidationError(_("You cannot view another company's sale."))
         data = order.ejrf_serialize()
         can_read_invoices = self.env["account.move"].has_access("read")
         data["invoices"] = [move.ejrf_serialize() for move in order.invoice_ids] if can_read_invoices else []
@@ -543,16 +543,16 @@ class EjrfSaleCommerce(models.Model):
     def ejrf_invoice_sale(self, order_id):
         order = self.browse(int(order_id))
         if not order.exists():
-            raise ValidationError(_("La venta no existe."))
+            raise ValidationError(_("This sale does not exist."))
         order.check_access("write")
         self.env["account.move"].check_access("create")
         if not order.try_lock_for_update():
-            raise ValidationError(_("La venta se está facturando. Inténtalo nuevamente."))
+            raise ValidationError(_("This sale is being invoiced. Try again."))
         order.invalidate_recordset()
         if order.company_id != self.env.company:
-            raise ValidationError(_("No puedes facturar una venta de otra compañía."))
+            raise ValidationError(_("You cannot invoice another company's sale."))
         if order.state != "sale":
-            raise ValidationError(_("Confirma la venta antes de facturarla."))
+            raise ValidationError(_("Confirm the sale before invoicing it."))
         active_invoices = order.invoice_ids.filtered(lambda move: move.state in ("draft", "posted") and move.move_type == "out_invoice")
         if active_invoices:
             invoice = active_invoices[:1]
@@ -562,9 +562,9 @@ class EjrfSaleCommerce(models.Model):
         try:
             invoices = order._create_invoices()
         except Exception as error:
-            raise ValidationError(_("La venta no puede facturarse en este momento.")) from error
+            raise ValidationError(_("This sale cannot be invoiced right now.")) from error
         if not invoices:
-            raise ValidationError(_("La venta no puede facturarse en este momento."))
+            raise ValidationError(_("This sale cannot be invoiced right now."))
         invoice = invoices.filtered(lambda move: move.move_type == "out_invoice")[:1] or invoices[:1]
         if invoice.state == "draft":
             invoice.action_post()

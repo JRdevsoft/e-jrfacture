@@ -1,0 +1,1343 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: e-JRfacture 20.0\n"
+"Last-Translator: José Rijo <jr.devsoft@gmail.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "+ Create customer"
+msgstr "+ Create customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "A simple experience is coming in a future release."
+msgstr "A simple experience is coming in a future release."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Accent color"
+msgstr "Accent color"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Accent color (optional)"
+msgstr "Accent color (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Activity"
+msgstr "Activity"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Add"
+msgstr "Add"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Add at least one product or service."
+msgstr "Add at least one product or service."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Add items to this transaction."
+msgstr "Add items to this transaction."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Address"
+msgstr "Address"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "All"
+msgstr "All"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "All set"
+msgstr "All set"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Amount"
+msgstr "Amount"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Ask your business administrator to complete the initial setup."
+msgstr "Ask your business administrator to complete the initial setup."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Available"
+msgstr "Available"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Available online"
+msgstr "Available online"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Back"
+msgstr "Back"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Branches"
+msgstr "Branches"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business WhatsApp (optional)"
+msgstr "Business WhatsApp (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business email (optional)"
+msgstr "Business email (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business name"
+msgstr "Business name"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business navigation"
+msgstr "Business navigation"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business overview"
+msgstr "Business overview"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business phone (optional)"
+msgstr "Business phone (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business team"
+msgstr "Business team"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Business website (optional)"
+msgstr "Business website (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Calculated when saved"
+msgstr "Calculated when saved"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Cancel"
+msgstr "Cancel"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Canceled"
+msgstr "Canceled"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Catalog"
+msgstr "Catalog"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Choose the option that best describes your business."
+msgstr "Choose the option that best describes your business."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "City"
+msgstr "City"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Code / SKU"
+msgstr "Code / SKU"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Collections"
+msgstr "Collections"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Coming soon"
+msgstr "Coming soon"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Company"
+msgstr "Company"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Confirm sale"
+msgstr "Confirm sale"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Confirmed sale"
+msgstr "Confirmed sale"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Confirmed sales"
+msgstr "Confirmed sales"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Continue"
+msgstr "Continue"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not create the account. Check the details."
+msgstr "Could not create the account. Check the details."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not create the customer."
+msgstr "Could not create the customer."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not create the item."
+msgstr "Could not create the item."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not load quotes and sales."
+msgstr "Could not load quotes and sales."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not load your workspace. Try again."
+msgstr "Could not load your workspace. Try again."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Could not open your workspace"
+msgstr "Could not open your workspace"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not read the image. Try another file."
+msgstr "Could not read the image. Try another file."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not save changes. Check the details and try again."
+msgstr "Could not save changes. Check the details and try again."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not save the transaction. Check the details and try again."
+msgstr "Could not save the transaction. Check the details and try again."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not search customers."
+msgstr "Could not search customers."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Could not search products or services."
+msgstr "Could not search products or services."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"Create access for each person and choose what they can do in your business."
+msgstr ""
+"Create access for each person and choose what they can do in your business."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Create employee"
+msgstr "Create employee"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Create quote"
+msgstr "Create quote"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Current business logo"
+msgstr "Current business logo"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Customer"
+msgstr "Customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Customer created successfully."
+msgstr "Customer created successfully."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Customer:"
+msgstr "Customer:"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model:ir.actions.act_window,name:ejrf_ui.action_ejrf_contacts
+#: model:ir.ui.menu,name:ejrf_ui.menu_ejrf_contacts
+msgid "Customers"
+msgstr "Customers"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Description"
+msgstr "Description"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Document"
+msgstr "Document"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Edit"
+msgstr "Edit"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Edit customer"
+msgstr "Edit customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Email"
+msgstr "Email"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Email address"
+msgstr "Email address"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Employee created. Share their access privately."
+msgstr "Employee created. Share their access privately."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Employees"
+msgstr "Employees"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "English"
+msgstr "English"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Enter the customer name."
+msgstr "Enter the customer name."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Enter the item name."
+msgstr "Enter the item name."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Español"
+msgstr "Español"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"Estimated amount. Taxes and the final total are calculated when you save."
+msgstr ""
+"Estimated amount. Taxes and the final total are calculated when you save."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Few steps"
+msgstr "Few steps"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Go to my dashboard"
+msgstr "Go to my dashboard"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Good afternoon"
+msgstr "Good afternoon"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Good evening"
+msgstr "Good evening"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Good morning"
+msgstr "Good morning"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "History"
+msgstr "History"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model:ir.actions.client,name:ejrf_ui.action_ejrf_home
+#: model:ir.ui.menu,name:ejrf_ui.menu_ejrf_home
+msgid "Home"
+msgstr "Home"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "How do you usually sell?"
+msgstr "How do you usually sell?"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "How you work"
+msgstr "How you work"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Inactive"
+msgstr "Inactive"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Initial language"
+msgstr "Initial language"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Initial password"
+msgstr "Initial password"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Inventory"
+msgstr "Inventory"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Invoice"
+msgstr "Invoice"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Invoice confirmed sales and record payments."
+msgstr "Invoice confirmed sales and record payments."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Invoice issued successfully."
+msgstr "Invoice issued successfully."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Issue the invoice first."
+msgstr "Issue the invoice first."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Item"
+msgstr "Item"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Item created successfully."
+msgstr "Item created successfully."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Items"
+msgstr "Items"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Language"
+msgstr "Language"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Let's set up your business"
+msgstr "Let's set up your business"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Loading your workspace..."
+msgstr "Loading your workspace..."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Logo (optional)"
+msgstr "Logo (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Logo preview"
+msgstr "Logo preview"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Made for you"
+msgstr "Made for you"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Method"
+msgstr "Method"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "My catalog"
+msgstr "My catalog"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Name"
+msgstr "Name"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Name / company name"
+msgstr "Name / company name"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New customer"
+msgstr "New customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New item"
+msgstr "New item"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New online orders"
+msgstr "New online orders"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New online requests"
+msgstr "New online requests"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New quote"
+msgstr "New quote"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "New sale"
+msgstr "New sale"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "No activity to show yet."
+msgstr "No activity to show yet."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "No customers to show."
+msgstr "No customers to show."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "No items to show."
+msgstr "No items to show."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "No outstanding balances match this filter."
+msgstr "No outstanding balances match this filter."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "No quotes or orders yet. Choose Quote or New sale to get started."
+msgstr "No quotes or orders yet. Choose Quote or New sale to get started."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Notes"
+msgstr "Notes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Open"
+msgstr "Open"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Orders"
+msgstr "Orders"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Orders and invoices"
+msgstr "Orders and invoices"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Orders and quotes"
+msgstr "Orders and quotes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Outstanding"
+msgstr "Outstanding"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Outstanding balances"
+msgstr "Outstanding balances"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Outstanding invoices"
+msgstr "Outstanding invoices"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Overdue"
+msgstr "Overdue"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "PNG, JPEG or WebP, up to 4 MB."
+msgstr "PNG, JPEG or WebP, up to 4 MB."
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Partially paid"
+msgstr "Partially paid"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Payment recorded successfully."
+msgstr "Payment recorded successfully."
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Pending"
+msgstr "Pending"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Pending quotes"
+msgstr "Pending quotes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "People"
+msgstr "People"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Person"
+msgstr "Person"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Phone"
+msgstr "Phone"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Phone (optional)"
+msgstr "Phone (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Prepare a simple quote."
+msgstr "Prepare a simple quote."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Prepare an offer"
+msgstr "Prepare an offer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Price"
+msgstr "Price"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Primary color"
+msgstr "Primary color"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Primary color (optional)"
+msgstr "Primary color (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Product"
+msgstr "Product"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Products / services"
+msgstr "Products / services"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Products and services"
+msgstr "Products and services"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Publication updated."
+msgstr "Publication updated."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Publish online"
+msgstr "Publish online"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Quantity"
+msgstr "Quantity"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Quantity must be greater than zero."
+msgstr "Quantity must be greater than zero."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Quick links"
+msgstr "Quick links"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Quote"
+msgstr "Quote"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Quote saved successfully."
+msgstr "Quote saved successfully."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Quote sent"
+msgstr "Quote sent"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Quotes"
+msgstr "Quotes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Quotes and orders"
+msgstr "Quotes and orders"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Quotes and sales"
+msgstr "Quotes and sales"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Recent activity"
+msgstr "Recent activity"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Record payment"
+msgstr "Record payment"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Remove"
+msgstr "Remove"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Role"
+msgstr "Role"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Sale confirmed successfully."
+msgstr "Sale confirmed successfully."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Sale price"
+msgstr "Sale price"
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Sales"
+msgstr "Sales"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Sales today"
+msgstr "Sales today"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Save customer"
+msgstr "Save customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Save item"
+msgstr "Save item"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Save quote"
+msgstr "Save quote"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Saving transaction…"
+msgstr "Saving transaction…"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Saving..."
+msgstr "Saving..."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search by name or code"
+msgstr "Search by name or code"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search by name, phone or email"
+msgstr "Search by name, phone or email"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search customer"
+msgstr "Search customer"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search customer..."
+msgstr "Search customer..."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search customers"
+msgstr "Search customers"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search items"
+msgstr "Search items"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search products or services"
+msgstr "Search products or services"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Search..."
+msgstr "Search..."
+
+#. module: ejrf_ui
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Select a customer to continue."
+msgstr "Select a customer to continue."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Select a product or service."
+msgstr "Select a product or service."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Select all options that describe your business."
+msgstr "Select all options that describe your business."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Sell in just a few steps."
+msgstr "Sell in just a few steps."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Service"
+msgstr "Service"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Set up at least one payment method to continue."
+msgstr "Set up at least one payment method to continue."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Settings"
+msgstr "Settings"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid ""
+"Settings saved, but the dashboard could not load. Refresh the page to "
+"continue."
+msgstr ""
+"Settings saved, but the dashboard could not load. Refresh the page to "
+"continue."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Setup progress"
+msgstr "Setup progress"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Short description (optional)"
+msgstr "Short description (optional)"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Short message (optional)"
+msgstr "Short message (optional)"
+
+#. module: ejrf_ui
+#: model:ir.module.module,summary:base.module_ejrf_ui
+msgid "Simplified private OWL experience"
+msgstr "Simplified private OWL experience"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Step"
+msgstr "Step"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Summary"
+msgstr "Summary"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Taxes"
+msgstr "Taxes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Tell us about your business"
+msgstr "Tell us about your business"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Today's collections"
+msgstr "Today's collections"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Total"
+msgstr "Total"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Try again"
+msgstr "Try again"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Type"
+msgstr "Type"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Unpublish"
+msgstr "Unpublish"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Use a PNG, JPEG or WebP image up to 4 MB."
+msgstr "Use a PNG, JPEG or WebP image up to 4 MB."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"Use at least 20 characters with uppercase and lowercase letters, numbers and"
+" symbols. Share access privately."
+msgstr ""
+"Use at least 20 characters with uppercase and lowercase letters, numbers and"
+" symbols. Share access privately."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "View and create customers."
+msgstr "View and create customers."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "View and create items."
+msgstr "View and create items."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "View customers"
+msgstr "View customers"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "View outstanding balances."
+msgstr "View outstanding balances."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"We will adapt e-JRfacture to the way you work. It only takes a few minutes."
+msgstr ""
+"We will adapt e-JRfacture to the way you work. It only takes a few minutes."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Welcome"
+msgstr "Welcome"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "What do you sell?"
+msgstr "What do you sell?"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "You can update these details later."
+msgstr "You can update these details later."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "You do not have permission to perform this action."
+msgstr "You do not have permission to perform this action."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Your activity"
+msgstr "Your activity"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Your business"
+msgstr "Your business"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
+msgid "Your business has been set up."
+msgstr "Your business has been set up."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Your business is set up as"
+msgstr "Your business is set up as"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"Your business name is required. You can change the other details later."
+msgstr ""
+"Your business name is required. You can change the other details later."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Your business still needs setup"
+msgstr "Your business still needs setup"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Your identity"
+msgstr "Your identity"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Your quotes and orders will appear here."
+msgstr "Your quotes and orders will appear here."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "e"
+msgstr "e"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model:ir.ui.menu,name:ejrf_ui.menu_ejrf_root
+msgid "e-JRfacture"
+msgstr "e-JRfacture"
+
+#. module: ejrf_ui
+#: model:ir.module.module,shortdesc:base.module_ejrf_ui
+msgid "e-JRfacture UI"
+msgstr "e-JRfacture UI"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "e-JRfacture is ready for your business."
+msgstr "e-JRfacture is ready for your business."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "of 5"
+msgstr "of 5"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "will be set up as"
+msgstr "will be set up as"

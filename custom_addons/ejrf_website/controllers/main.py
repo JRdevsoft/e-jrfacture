@@ -1,13 +1,13 @@
 import math
 
-from odoo import http
+from odoo import _, http
 from odoo.http import request
 from odoo.exceptions import AccessError, ValidationError
 
 
 class EjrfWebsiteController(http.Controller):
     @http.route(
-        "/ejrfacture",
+        "/negocio",
         type="http",
         auth="public",
         website=True,
@@ -18,7 +18,7 @@ class EjrfWebsiteController(http.Controller):
         company = request.env.website.company_id.sudo()
         profile = company._ejrf_company_profile(company)
         business_name = company.ejrf_trade_name or "e-JRfacture"
-        business_tagline = profile["tagline"] or "Productos y servicios pensados para ti."
+        business_tagline = profile["tagline"] or _("Products and services for you.")
         website = request.env.website
         products, services = self._featured_articles(website, company)
         return request.render(
@@ -180,24 +180,24 @@ class EjrfWebsiteController(http.Controller):
         try:
             quantity = float(quantity)
         except (TypeError, ValueError):
-            raise ValidationError("Indica una cantidad válida.")
+            raise ValidationError(_("Enter a valid quantity."))
         if not math.isfinite(quantity) or quantity <= 0 or quantity > 10000:
-            raise ValidationError("Indica una cantidad válida.")
+            raise ValidationError(_("Enter a valid quantity."))
         product_id = kwargs.get("product_id")
         lines = []
         if product_id:
             try:
                 template = request.env["product.template"].browse(int(product_id))
                 if not template.exists():
-                    raise ValidationError("Selecciona un artículo válido.")
+                    raise ValidationError(_("Select a valid item."))
                 lines.append({
                     "product_id": template.product_variant_id.id,
                     "quantity": quantity,
                 })
             except (TypeError, ValueError):
-                raise ValidationError("Selecciona un artículo válido.")
+                raise ValidationError(_("Select a valid item."))
         if not lines:
-            raise ValidationError("Selecciona al menos un artículo.")
+            raise ValidationError(_("Select at least one item."))
         values = {
             "website_id": website.id,
             "origin": origin,
@@ -229,16 +229,17 @@ class EjrfWebsiteController(http.Controller):
             try:
                 with request.env.cr.savepoint():
                     result = self._public_request("web_quote", dict(kwargs, product_id=product_id))
+                request.session["ejrf_public_request_id"] = result["order_id"]
                 return request.render(
                     "ejrf_website.public_request_received",
                     {
-                        "title": "Solicitud de cotización recibida",
-                        "message": "Recibimos tu solicitud. El negocio revisará tu pedido y se pondrá en contacto contigo.",
+                        "title": _("Quote request received"),
+                        "message": _("We received your request. The business will review it and contact you."),
                         "request_name": result["name"],
                     },
                 )
             except (AccessError, ValidationError) as error:
-                kwargs["error"] = error.args[0] if error.args else "No pudimos procesar tu solicitud."
+                kwargs["error"] = error.args[0] if error.args else _("We could not process your request.")
         return self._render_request_form("quote", product_id, kwargs)
 
     @http.route(
@@ -253,16 +254,17 @@ class EjrfWebsiteController(http.Controller):
         try:
             with request.env.cr.savepoint():
                 result = self._public_request("web_order", dict(kwargs, product_id=product_id))
+            request.session["ejrf_public_request_id"] = result["order_id"]
             return request.render(
                 "ejrf_website.public_request_received",
                 {
-                    "title": "Pedido recibido",
-                    "message": "Pedido recibido correctamente.",
+                    "title": _("Order received"),
+                    "message": _("Order received successfully."),
                     "request_name": result["name"],
                 },
             )
         except (AccessError, ValidationError) as error:
-            kwargs["error"] = error.args[0] if error.args else "No pudimos procesar tu solicitud."
+            kwargs["error"] = error.args[0] if error.args else _("We could not process your request.")
         return self._render_request_form("order", product_id, kwargs)
 
     def _render_request_form(self, mode, product_id, kwargs):

@@ -1,27 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <templates xml:space="preserve">
     <t t-name="ejrf_ai.Assistant" owl="1">
         <div class="ejrf_ai_root">
-            <button type="button"
-                class="ejrf_ai_fab"
-                t-att-aria-expanded="this.state.open ? 'true' : 'false'"
-                aria-label="Abrir asistente e-JRfacture"
-                title="Asistente"
-                t-on-click="this.toggle">
+            <button type="button" class="ejrf_ai_fab" t-att-aria-expanded="this.state.open ? 'true' : 'false'" aria-label="Open e-JRfacture assistant" title="Assistant" t-on-click="this.toggle">
                 <span aria-hidden="true">✨</span>
-                <span>Asistente</span>
+                <span>Assistant</span>
             </button>
-            <aside t-if="this.state.open"
-                class="ejrf_ai_panel"
-                role="dialog"
-                aria-label="Asistente e-JRfacture"
-                aria-modal="false">
+            <aside t-if="this.state.open" class="ejrf_ai_panel" role="dialog" aria-label="e-JRfacture assistant" aria-modal="false">
                 <header class="ejrf_ai_header">
                     <div>
                         <span class="ejrf_ai_kicker">e-JRfacture</span>
-                        <h2>Asistente</h2>
+                        <h2>Assistant</h2>
                     </div>
-                    <button type="button" class="ejrf_ai_close" aria-label="Cerrar asistente" t-on-click="this.close">×</button>
+                    <button type="button" class="ejrf_ai_close" aria-label="Close assistant" t-on-click="this.close">×</button>
                 </header>
                 <div class="ejrf_ai_messages" aria-live="polite">
                     <t t-foreach="this.state.messages" t-as="message" t-key="message_index">
@@ -29,36 +20,32 @@
                             <t t-out="message.text"/>
                         </p>
                     </t>
-                    <p t-if="this.state.processing" class="ejrf_ai_message ejrf_ai_assistant" role="status">Procesando…</p>
+                    <p t-if="this.state.processing" class="ejrf_ai_message ejrf_ai_assistant" role="status">Processing…</p>
                 </div>
                 <div t-if="this.state.status === 'NOT_CONFIGURED'" class="ejrf_ai_notice" role="status">
-                    El asistente externo no está configurado.
+                    The external assistant is not configured.
                 </div>
-                <div t-if="this.state.status === 'DISABLED'" class="ejrf_ai_notice" role="status">El asistente está deshabilitado. La persona administradora puede habilitarlo desde la configuración.</div>
-                <div t-if="this.state.confirmation" class="ejrf_ai_confirmation" role="group" aria-label="Confirmación requerida">
+                <div t-if="this.state.status === 'DISABLED'" class="ejrf_ai_notice" role="status">The assistant is disabled. Your administrator can enable it in settings.</div>
+                <div t-if="this.state.confirmation" class="ejrf_ai_confirmation" role="group" aria-label="Confirmation required">
                     <strong t-out="this.state.confirmation.title"/>
-                    <p t-if="this.state.confirmation.summary">Revisa la operación antes de ejecutarla.</p>
+                    <p t-if="this.state.confirmation.summary">Review the operation before running it.</p>
                     <p t-foreach="this.state.confirmation.summary.details || []" t-as="detail" t-key="detail_index" t-out="detail"/>
                     <div class="ejrf_ai_actions">
-                        <button type="button" class="ejrf_ai_cancel" t-on-click="this.cancelConfirmation">Cancelar</button>
-                        <button type="button" class="ejrf_ai_confirm" t-att-disabled="this.state.processing" t-on-click="this.confirm">Confirmar</button>
+                        <button type="button" class="ejrf_ai_cancel" t-on-click="this.cancelConfirmation">Cancel</button>
+                        <button type="button" class="ejrf_ai_confirm" t-att-disabled="this.state.processing" t-on-click="this.confirm">Confirm</button>
                     </div>
                 </div>
-                <div t-if="!this.state.confirmation" class="ejrf_ai_suggestions" aria-label="Sugerencias">
-                    <button type="button" data-ejrf-suggestion="ventas de hoy" t-on-click="this.sendSuggestion">Ventas de hoy</button>
-                    <button type="button" data-ejrf-suggestion="buscar cliente" t-on-click="this.sendSuggestion">Buscar cliente</button>
-                    <button type="button" data-ejrf-suggestion="cuentas por cobrar" t-on-click="this.sendSuggestion">Cuentas por cobrar</button>
+                <div t-if="!this.state.confirmation" class="ejrf_ai_suggestions" aria-label="Suggestions">
+                    <button type="button" data-ejrf-suggestion="ventas de hoy" t-on-click="this.sendSuggestion">Today's sales</button>
+                    <button type="button" data-ejrf-suggestion="buscar cliente" t-on-click="this.sendSuggestion">Find customer</button>
+                    <button type="button" data-ejrf-suggestion="cuentas por cobrar" t-on-click="this.sendSuggestion">Outstanding balances</button>
                 </div>
-                <form class="ejrf_ai_form" t-on-submit.prevent="() => this.send()">
+                <form class="ejrf_ai_form" t-on-submit.prevent="() =&gt; this.send()">
                     <label>
-                        <span class="o_form_label">Mensaje</span>
-                        <input type="text"
-                            maxlength="1000"
-                            autocomplete="off"
-                            t-model.proxy="this.state.message"
-                            placeholder="Escribe qué necesitas"/>
+                        <span class="o_form_label">Message</span>
+                        <input type="text" maxlength="1000" autocomplete="off" t-model.proxy="this.state.message" placeholder="Tell us what you need"/>
                     </label>
-                    <button type="submit" t-att-disabled="this.state.processing" aria-label="Enviar mensaje">Enviar</button>
+                    <button type="submit" t-att-disabled="this.state.processing" aria-label="Send message">Send</button>
                 </form>
             </aside>
         </div>

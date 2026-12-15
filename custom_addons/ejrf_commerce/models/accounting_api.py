@@ -10,12 +10,12 @@ class EjrfAccountMoveCommerce(models.Model):
     def ejrf_serialize(self):
         self.ensure_one()
         payment_labels = {
-            "not_paid": _("Pendiente"),
-            "in_payment": _("En proceso de cobro"),
-            "partial": _("Parcialmente cobrada"),
-            "paid": _("Cobrada"),
-            "reversed": _("Cancelada"),
-            "invoicing_legacy": _("Pendiente"),
+            "not_paid": _("Pending"),
+            "in_payment": _("Payment in progress"),
+            "partial": _("Partially paid"),
+            "paid": _("Paid"),
+            "reversed": _("Canceled"),
+            "invoicing_legacy": _("Pending"),
         }
         today = fields.Date.today()
         due = self.invoice_date_due
@@ -50,7 +50,7 @@ class EjrfAccountMoveCommerce(models.Model):
     @api.model
     def ejrf_payment_methods(self):
         if not self.has_access("read"):
-            raise AccessError(_("No tienes permiso para consultar cobros."))
+            raise AccessError(_("You do not have permission to view collections."))
         journals = self.env["account.journal"].search([
             ("company_id", "=", self.env.company.id),
             ("type", "in", ["cash", "bank"]),
@@ -66,37 +66,37 @@ class EjrfAccountMoveCommerce(models.Model):
     def ejrf_register_payment(self, move_id, amount, journal_id):
         move = self.browse(int(move_id))
         if not move.exists():
-            raise ValidationError(_("La factura no existe."))
+            raise ValidationError(_("This invoice does not exist."))
         move.check_access("write")
         self.env["account.payment.register"].check_access("create")
         if not move.try_lock_for_update():
-            raise ValidationError(_("La factura se está cobrando. Inténtalo nuevamente."))
+            raise ValidationError(_("A payment is being recorded for this invoice. Try again."))
         move.invalidate_recordset()
         if move.company_id != self.env.company:
-            raise ValidationError(_("No puedes cobrar una factura de otra compañía."))
+            raise ValidationError(_("You cannot collect payment for another company's invoice."))
         if move.move_type != "out_invoice":
-            raise ValidationError(_("Solo puedes cobrar facturas de venta."))
+            raise ValidationError(_("You can only collect payments on sales invoices."))
         if move.state != "posted":
-            raise ValidationError(_("Confirma la factura antes de registrar el cobro."))
+            raise ValidationError(_("Confirm the invoice before recording a payment."))
         if move.payment_state in ("paid", "reversed"):
-            raise ValidationError(_("Esta factura ya está cobrada."))
+            raise ValidationError(_("This invoice is already paid."))
         try:
             payment_amount = float(amount)
         except (TypeError, ValueError):
-            raise ValidationError(_("El monto del pago debe ser válido."))
+            raise ValidationError(_("Enter a valid payment amount."))
         residual = float(move.amount_residual or 0)
         if not math.isfinite(payment_amount) or payment_amount <= 0:
-            raise ValidationError(_("El monto del pago debe ser mayor que cero."))
+            raise ValidationError(_("The payment amount must be greater than zero."))
         if payment_amount > residual + 0.0001:
-            raise ValidationError(_("El monto del pago no puede superar el saldo pendiente."))
+            raise ValidationError(_("The payment cannot exceed the outstanding balance."))
         journal = self.env["account.journal"].browse(int(journal_id))
         if not journal.exists():
-            raise ValidationError(_("Selecciona un método de cobro disponible."))
+            raise ValidationError(_("Select an available payment method."))
         journal.check_access("read")
         if journal.company_id != self.env.company:
-            raise ValidationError(_("Selecciona un método de cobro de la compañía activa."))
+            raise ValidationError(_("Select a payment method from the active company."))
         if journal.type not in ("cash", "bank"):
-            raise ValidationError(_("Selecciona efectivo o una cuenta bancaria configurada."))
+            raise ValidationError(_("Select cash or a configured bank account."))
         try:
             wizard = self.env["account.payment.register"].with_context(
                 active_model="account.move",
@@ -110,14 +110,14 @@ class EjrfAccountMoveCommerce(models.Model):
         except AccessError:
             raise
         except Exception as error:
-            raise ValidationError(_("No pudimos registrar el cobro. Revisa el monto y el método seleccionado.")) from error
+            raise ValidationError(_("Could not record payment. Check the amount and payment method.")) from error
         move.invalidate_recordset()
         return move.ejrf_serialize()
 
     @api.model
     def ejrf_receivables(self, filter_key="all", limit=100):
         if not self.has_access("read"):
-            raise AccessError(_("No tienes permiso para consultar cuentas por cobrar."))
+            raise AccessError(_("You do not have permission to view outstanding balances."))
         company = self.env.company
         domain = [
             ("company_id", "=", company.id),

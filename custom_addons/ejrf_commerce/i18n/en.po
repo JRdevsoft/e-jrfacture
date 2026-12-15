@@ -1,0 +1,682 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: e-JRfacture 20.0\n"
+"Last-Translator: José Rijo <jr.devsoft@gmail.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "A payment is being recorded for this invoice. Try again."
+msgstr "A payment is being recorded for this invoice. Try again."
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Add at least one product or service."
+msgstr "Add at least one product or service."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Awaiting payment"
+msgstr "Awaiting payment"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Business administrator"
+msgstr "Business administrator"
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Canceled"
+msgstr "Canceled"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Check how you want to publish the item."
+msgstr "Check how you want to publish the item."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Check the account details."
+msgstr "Check the account details."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Check the owner details."
+msgstr "Check the owner details."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Check the phone details."
+msgstr "Check the phone details."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Check the quote items."
+msgstr "Check the quote items."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Check the requested items."
+msgstr "Check the requested items."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Check your email address."
+msgstr "Check your email address."
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,help:ejrf_commerce.field_product_product__ejrf_web_mode
+#: model:ir.model.fields,help:ejrf_commerce.field_product_template__ejrf_web_mode
+msgid "Choose how customers can request this item from your online store."
+msgstr "Choose how customers can request this item from your online store."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Confirm the invoice before recording a payment."
+msgstr "Confirm the invoice before recording a payment."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Confirm the sale before invoicing it."
+msgstr "Confirm the sale before invoicing it."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Confirmed"
+msgstr "Confirmed"
+
+#. module: ejrf_commerce
+#: model:ir.model,name:ejrf_commerce.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Could not identify the requested store."
+msgstr "Could not identify the requested store."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Could not record payment. Check the amount and payment method."
+msgstr "Could not record payment. Check the amount and payment method."
+
+#. module: ejrf_commerce
+#: model:ir.model,website_form_label:ejrf_commerce.model_res_partner
+msgid "Create a Customer"
+msgstr "Create a Customer"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__product_template__ejrf_web_mode__order
+msgid "Direct sale"
+msgstr "Direct sale"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,field_description:ejrf_commerce.field_account_move__display_name
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_template__display_name
+#: model:ir.model.fields,field_description:ejrf_commerce.field_res_partner__display_name
+#: model:ir.model.fields,field_description:ejrf_commerce.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Draft"
+msgstr "Draft"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Draft invoice"
+msgstr "Draft invoice"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Employee"
+msgstr "Employee"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Enter a valid payment amount."
+msgstr "Enter a valid payment amount."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Enter a valid price."
+msgstr "Enter a valid price."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Enter a valid quantity."
+msgstr "Enter a valid quantity."
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Enter the customer name."
+msgstr "Enter the customer name."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Enter the product or service name."
+msgstr "Enter the product or service name."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Enter your full name."
+msgstr "Enter your full name."
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,field_description:ejrf_commerce.field_account_move__id
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_template__id
+#: model:ir.model.fields,field_description:ejrf_commerce.field_res_partner__id
+#: model:ir.model.fields,field_description:ejrf_commerce.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__sale_order__ejrf_web_origin__internal
+msgid "Internal"
+msgstr "Internal"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Invoiced"
+msgstr "Invoiced"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Invoicing / Collections"
+msgstr "Invoicing / Collections"
+
+#. module: ejrf_commerce
+#: model:ir.model,name:ejrf_commerce.model_account_move
+msgid "Journal Entry"
+msgstr "Journal Entry"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Not invoiced"
+msgstr "Not invoiced"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "One of the values exceeds the allowed length."
+msgstr "One of the values exceeds the allowed length."
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__sale_order__ejrf_web_origin__web_order
+msgid "Online order"
+msgstr "Online order"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__sale_order__ejrf_web_origin__web_quote
+msgid "Online quote request"
+msgstr "Online quote request"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_product__ejrf_web_mode
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_template__ejrf_web_mode
+msgid "Online request mode"
+msgstr "Online request mode"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Only the business administrator can manage employees."
+msgstr "Only the business administrator can manage employees."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Only the platform operator can create the initial owner."
+msgstr "Only the platform operator can create the initial owner."
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__product_template__ejrf_web_mode__both
+msgid "Order and quote"
+msgstr "Order and quote"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Paid"
+msgstr "Paid"
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Partially paid"
+msgstr "Partially paid"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Payment in progress"
+msgstr "Payment in progress"
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Pending"
+msgstr "Pending"
+
+#. module: ejrf_commerce
+#. odoo-javascript
+#: model:ir.model,name:ejrf_commerce.model_product_template
+msgid "Product"
+msgstr "Product"
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Quantity must be greater than zero."
+msgstr "Quantity must be greater than zero."
+
+#. module: ejrf_commerce
+#: model:ir.model.fields.selection,name:ejrf_commerce.selection__product_template__ejrf_web_mode__quote
+msgid "Quote request"
+msgstr "Quote request"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Read only"
+msgstr "Read only"
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Sales"
+msgstr "Sales"
+
+#. module: ejrf_commerce
+#: model:ir.model,name:ejrf_commerce.model_sale_order
+msgid "Sales Order"
+msgstr "Sales Order"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select a customer from the active company."
+msgstr "Select a customer from the active company."
+
+#. module: ejrf_commerce
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select a customer to continue."
+msgstr "Select a customer to continue."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Select a payment method from the active company."
+msgstr "Select a payment method from the active company."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select a valid customer."
+msgstr "Select a valid customer."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select a valid item."
+msgstr "Select a valid item."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select a valid published item."
+msgstr "Select a valid published item."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Select an allowed role."
+msgstr "Select an allowed role."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Select an available language."
+msgstr "Select an available language."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Select an available payment method."
+msgstr "Select an available payment method."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select an item from the active company."
+msgstr "Select an item from the active company."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Select at least one item."
+msgstr "Select at least one item."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "Select cash or a configured bank account."
+msgstr "Select cash or a configured bank account."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "Sent"
+msgstr "Sent"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_product__ejrf_show_web_price
+#: model:ir.model.fields,field_description:ejrf_commerce.field_product_template__ejrf_show_web_price
+msgid "Show price online"
+msgstr "Show price online"
+
+#. module: ejrf_commerce
+#: model:ir.module.module,summary:base.module_ejrf_commerce
+msgid "Simplified commercial workflows"
+msgstr "Simplified commercial workflows"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "Tax"
+msgstr "Tax"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "The customer details are invalid."
+msgstr "The customer details are invalid."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "The item details are invalid."
+msgstr "The item details are invalid."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "The payment amount must be greater than zero."
+msgstr "The payment amount must be greater than zero."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "The payment cannot exceed the outstanding balance."
+msgstr "The payment cannot exceed the outstanding balance."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "The quote is being saved. Try again."
+msgstr "The quote is being saved. Try again."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "The sale details are invalid."
+msgstr "The sale details are invalid."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "The submitted details are invalid."
+msgstr "The submitted details are invalid."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "This access is for the business team only."
+msgstr "This access is for the business team only."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "This email already has an account. Ask your administrator for help."
+msgstr "This email already has an account. Ask your administrator for help."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "This invoice does not exist."
+msgstr "This invoice does not exist."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "This invoice is already paid."
+msgstr "This invoice is already paid."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This item does not belong to this store."
+msgstr "This item does not belong to this store."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This item is no longer available."
+msgstr "This item is no longer available."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This option is not available for this item."
+msgstr "This option is not available for this item."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This quote has already been confirmed or canceled."
+msgstr "This quote has already been confirmed or canceled."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This quote is no longer available."
+msgstr "This quote is no longer available."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This sale cannot be invoiced right now."
+msgstr "This sale cannot be invoiced right now."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This sale does not exist."
+msgstr "This sale does not exist."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "This sale is being invoiced. Try again."
+msgstr "This sale is being invoiced. Try again."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid ""
+"Use a password of at least 20 characters with uppercase and lowercase "
+"letters, numbers and symbols."
+msgstr ""
+"Use a password of at least 20 characters with uppercase and lowercase "
+"letters, numbers and symbols."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "You can only collect payments on sales invoices."
+msgstr "You can only collect payments on sales invoices."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You can only edit pending quotes from the active company."
+msgstr "You can only edit pending quotes from the active company."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "You cannot collect payment for another company's invoice."
+msgstr "You cannot collect payment for another company's invoice."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You cannot confirm another company's sale."
+msgstr "You cannot confirm another company's sale."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You cannot invoice another company's sale."
+msgstr "You cannot invoice another company's sale."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You cannot view another company's sale."
+msgstr "You cannot view another company's sale."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "You do not have permission to view collections."
+msgstr "You do not have permission to view collections."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/accounting_api.py:0
+msgid "You do not have permission to view outstanding balances."
+msgstr "You do not have permission to view outstanding balances."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You do not have permission to view quotes and sales."
+msgstr "You do not have permission to view quotes and sales."
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/commerce_api.py:0
+msgid "You do not have permission to view sales."
+msgstr "You do not have permission to view sales."
+
+#. module: ejrf_commerce
+#: model:ir.module.module,shortdesc:base.module_ejrf_commerce
+msgid "e-JRfacture Commerce"
+msgstr "e-JRfacture Commerce"
+
+#. module: ejrf_commerce
+#: model:res.groups,name:ejrf_commerce.group_ejrf_administrator
+msgid "e-JRfacture business administrator"
+msgstr "e-JRfacture business administrator"
+
+#. module: ejrf_commerce
+#: model:res.groups,name:ejrf_commerce.group_ejrf_commercial
+msgid "e-JRfacture business user"
+msgstr "e-JRfacture business user"
+
+#. module: ejrf_commerce
+#: model_terms:ir.ui.view,arch_db:ejrf_commerce.ejrf_product_template_web_settings
+msgid "e-JRfacture online commerce"
+msgstr "e-JRfacture online commerce"
+
+#. module: ejrf_commerce
+#: model:ir.model.fields,field_description:ejrf_commerce.field_sale_order__ejrf_web_origin
+msgid "e-JRfacture source"
+msgstr "e-JRfacture source"
+
+#. module: ejrf_commerce
+#: model:res.groups,name:ejrf_commerce.group_ejrf_billing
+msgid "e-JRfacture: Invoicing and collections"
+msgstr "e-JRfacture: Invoicing and collections"
+
+#. module: ejrf_commerce
+#: model:res.groups,name:ejrf_commerce.group_ejrf_consulta
+msgid "e-JRfacture: Read only"
+msgstr "e-JRfacture: Read only"
+
+#. module: ejrf_commerce
+#: model:res.groups,name:ejrf_commerce.group_ejrf_sales
+msgid "e-JRfacture: Sales"
+msgstr "e-JRfacture: Sales"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "ejrf_commerce.group_ejrf_billing"
+msgstr "ejrf_commerce.group_ejrf_billing"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "ejrf_commerce.group_ejrf_consulta"
+msgstr "ejrf_commerce.group_ejrf_consulta"
+
+#. module: ejrf_commerce
+#. odoo-python
+#: code:addons/ejrf_commerce/models/access_api.py:0
+msgid "ejrf_commerce.group_ejrf_sales"
+msgstr "ejrf_commerce.group_ejrf_sales"

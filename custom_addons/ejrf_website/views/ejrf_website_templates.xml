@@ -1,42 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
     <template id="public_homepage" name="e-JRfacture Business Homepage">
         <t t-call="website.layout">
-            <main id="wrap" class="oe_structure ejrf_public_home"
-                t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (primary_color, secondary_color, primary_contrast)">
-                <nav class="ejrf_public_nav" aria-label="Navegación principal">
-                    <div class="container">
-                        <a class="ejrf_nav_brand" href="/ejrfacture" t-att-aria-label="business_name">
-                            <span t-out="business_name"/>
-                        </a>
-                        <div class="ejrf_nav_links">
-                            <a href="/ejrfacture">Inicio</a>
-                            <a href="/tienda">Catálogo</a>
-                            <a href="/tienda/cotizacion">Cotizar</a>
-                            <a href="/my" t-if="request.env.user and not request.env.user._is_public()">Mi cuenta</a>
-                            <a href="/web/login" t-if="request.env.user and request.env.user._is_public()">Iniciar sesión</a>
-                        </div>
-                    </div>
-                </nav>
-                <section class="ejrf_public_hero">
+            <main id="wrap" class="oe_structure ejrf_public_home" t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (primary_color, secondary_color, primary_contrast)">
+                <t t-call="ejrf_website.business_header"/><section class="ejrf_public_hero">
                     <div class="container">
                         <div class="ejrf_public_brand">
-                            <img t-if="has_custom_logo"
-                                t-att-src="'/web/image/res.company/%s/logo' % company.id"
-                                t-att-alt="business_name"
-                                class="ejrf_public_logo"
-                                loading="eager"/>
+                            <img t-if="has_custom_logo" t-att-src="'/web/image/res.company/%s/logo' % company.id" t-att-alt="business_name" class="ejrf_public_logo" loading="eager"/>
                             <span t-else="" class="ejrf_public_mark" aria-hidden="true">e</span>
                             <span t-out="business_name"/>
                         </div>
                         <div class="ejrf_public_copy">
-                            <span class="ejrf_public_eyebrow">Una forma más sencilla de trabajar</span>
+                            <span class="ejrf_public_eyebrow">An easier way to work</span>
                             <h1 t-out="business_tagline"/>
                             <p t-if="business_description" t-out="business_description"/>
-                            <p t-else="">Conoce nuestro negocio y descubre cómo podemos ayudarte.</p>
+                            <p t-else="">Get to know our business and discover how we can help you.</p>
                             <div class="ejrf_hero_actions">
-                                <a class="ejrf_public_button" href="/tienda">Ver catálogo</a>
-                                <a class="ejrf_public_button ejrf_public_button_secondary" href="/tienda/cotizacion">Solicitar cotización</a>
+                                <a class="ejrf_public_button" href="/tienda">View catalog</a>
+                                <a class="ejrf_public_button ejrf_public_button_secondary" href="/tienda/cotizacion">Request a quote</a>
                             </div>
                         </div>
                         <div class="ejrf_public_orbit ejrf_public_orbit_one" aria-hidden="true"/>
@@ -45,260 +26,198 @@
                 </section>
                 <section id="conocenos" class="ejrf_public_intro">
                     <div class="container">
-                        <span class="ejrf_public_eyebrow">Cercanía y confianza</span>
-                        <h2>Un negocio pensado para atenderte mejor.</h2>
+                        <span class="ejrf_public_eyebrow">Close to you</span>
+                        <h2>A business built to serve you better.</h2>
                         <p t-if="business_description" t-out="business_description"/>
-                        <p t-else="">Estamos preparando una experiencia clara y cercana para nuestros clientes.</p>
+                        <p t-else="">We are preparing a simple and welcoming experience for our customers.</p>
                     </div>
                 </section>
                 <section class="ejrf_featured" t-if="products or services">
                     <div class="container">
                         <div t-if="products" class="ejrf_featured_group">
-                            <h2>Productos</h2>
+                            <h2>Products</h2>
                             <div class="ejrf_card_grid">
                                 <t t-foreach="products" t-as="product">
                                     <a class="ejrf_article_card" t-att-href="'/tienda/articulo/%s' % product.id">
                                         <div class="ejrf_article_image">
-                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
-                                                 t-att-alt="product.name" loading="lazy"/>
+                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/>
                                         </div>
                                         <span class="ejrf_article_name" t-out="product.name"/>
-                                        <span t-if="product.ejrf_show_web_price" class="ejrf_article_price"
-                                              t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
+                                        <span t-if="product.ejrf_show_web_price" class="ejrf_article_price" t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
                                     </a>
                                 </t>
                             </div>
                         </div>
                         <div t-if="services" class="ejrf_featured_group">
-                            <h2>Servicios</h2>
+                            <h2>Services</h2>
                             <div class="ejrf_card_grid">
                                 <t t-foreach="services" t-as="service">
                                     <a class="ejrf_article_card" t-att-href="'/tienda/articulo/%s' % service.id">
                                         <div class="ejrf_article_image">
-                                            <img t-att-src="'/web/image/product.template/%s/image_512' % service.id"
-                                                 t-att-alt="service.name" loading="lazy"/>
+                                            <img t-att-src="'/web/image/product.template/%s/image_512' % service.id" t-att-alt="service.name" loading="lazy"/>
                                         </div>
                                         <span class="ejrf_article_name" t-out="service.name"/>
-                                        <span t-if="service.ejrf_show_web_price" class="ejrf_article_price"
-                                              t-out="service.currency_id.symbol + ' ' + ('%g' % service.list_price)"/>
+                                        <span t-if="service.ejrf_show_web_price" class="ejrf_article_price" t-out="service.currency_id.symbol + ' ' + ('%g' % service.list_price)"/>
                                     </a>
                                 </t>
                             </div>
                         </div>
                     </div>
                 </section>
-                <footer class="ejrf_public_footer">
-                    <div class="container">
-                        <div>
-                            <strong t-out="business_name"/>
-                            <span t-if="profile['phone']" t-out="profile['phone']"/>
-                            <span t-if="profile['whatsapp']">
-                                <a t-att-href="'https://wa.me/%s' % ''.join(c for c in profile['whatsapp'] if c.isdigit())"
-                                   target="_blank" rel="noopener">WhatsApp</a>
-                            </span>
-                        </div>
-                        <span>Gestionado con e-JRfacture</span>
-                    </div>
-                </footer>
-            </main>
+                <t t-call="ejrf_website.business_footer"/></main>
         </t>
     </template>
 
     <template id="public_catalog" name="e-JRfacture Public Catalog">
         <t t-call="website.layout">
-            <main class="ejrf_public_home ejrf_catalog_page"
-                  t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
-                <nav class="ejrf_public_nav" aria-label="Navegación principal">
+            <main class="ejrf_public_home ejrf_catalog_page" t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
+                <t t-call="ejrf_website.business_header"/><section class="ejrf_catalog_header">
                     <div class="container">
-                        <a class="ejrf_nav_brand" href="/ejrfacture" t-out="business_name"/>
-                        <div class="ejrf_nav_links">
-                            <a href="/ejrfacture">Inicio</a>
-                            <a href="/tienda" aria-current="page">Catálogo</a>
-                            <a href="/tienda/cotizacion">Cotizar</a>
-                        </div>
-                    </div>
-                </nav>
-                <section class="ejrf_catalog_header">
-                    <div class="container">
-                        <span class="ejrf_public_eyebrow">Catálogo</span>
-                        <h1>Encuentra lo que necesitas</h1>
+                        <span class="ejrf_public_eyebrow">Catalog</span>
+                        <h1>Find what you need</h1>
                         <form class="ejrf_search" action="/tienda" method="get" role="search">
-                            <label class="visually-hidden" for="ejrf_catalog_search">Buscar artículos</label>
-                            <input id="ejrf_catalog_search" name="search" type="search" t-att-value="search"
-                                   placeholder="Nombre, descripción o código"/>
-                            <button type="submit">Buscar</button>
+                            <label class="visually-hidden" for="ejrf_catalog_search">Search items</label>
+                            <input id="ejrf_catalog_search" name="search" type="search" t-att-value="search" placeholder="Name, description or code"/>
+                            <button type="submit">Search</button>
                         </form>
                     </div>
                 </section>
                 <section class="ejrf_catalog_body">
                     <div class="container">
-                        <aside t-if="categories" class="ejrf_categories" aria-label="Categorías">
-                            <a t-att-class="'active' if not selected_category else ''" href="/tienda">Todas</a>
+                        <aside t-if="categories" class="ejrf_categories" aria-label="Categories">
+                            <a t-att-class="'active' if not selected_category else ''" href="/tienda">All</a>
                             <t t-foreach="categories" t-as="category">
-                                <a t-att-class="'active' if selected_category == category.id else ''"
-                                   t-att-href="'/tienda?category=%s' % category.id"
-                                   t-out="category.name"/>
+                                <a t-att-class="'active' if selected_category == category.id else ''" t-att-href="'/tienda?category=%s' % category.id" t-out="category.name"/>
                             </t>
                         </aside>
                         <div class="ejrf_catalog_results">
                             <div t-if="not products" class="ejrf_empty">
-                                <h2>No encontramos coincidencias</h2>
-                                <p>Prueba con otra búsqueda o vuelve a ver todo el catálogo.</p>
-                                <a class="ejrf_public_button" href="/tienda">Ver todo</a>
+                                <h2>No matches found</h2>
+                                <p>Try another search or browse the full catalog.</p>
+                                <a class="ejrf_public_button" href="/tienda">View all</a>
                             </div>
                             <div t-else="" class="ejrf_card_grid ejrf_catalog_grid">
                                 <t t-foreach="products" t-as="product">
                                     <a class="ejrf_article_card" t-att-href="'/tienda/articulo/%s' % product.id">
                                         <div class="ejrf_article_image">
-                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
-                                                 t-att-alt="product.name" loading="lazy"/>
+                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/>
                                         </div>
-                                        <span class="ejrf_article_kind"
-                                              t-out="'Servicio' if product.type == 'service' else 'Producto'"/>
+                                        <span class="ejrf_article_kind"><t t-if="product.type == 'service'">Service</t><t t-else="">Product</t></span>
                                         <span class="ejrf_article_name" t-out="product.name"/>
-                                        <span t-if="product.ejrf_show_web_price" class="ejrf_article_price"
-                                              t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
+                                        <span t-if="product.ejrf_show_web_price" class="ejrf_article_price" t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
                                     </a>
                                 </t>
                             </div>
-                            <nav t-if="page_count > 1" class="ejrf_pagination" aria-label="Paginación">
-                                <a t-if="page > 1" t-att-href="'/tienda?page=%s&amp;search=%s' % (page - 1, search)">Anterior</a>
-                                <span t-out="'Página %s de %s' % (page, page_count)"/>
-                                <a t-if="page &lt; page_count" t-att-href="'/tienda?page=%s&amp;search=%s' % (page + 1, search)">Siguiente</a>
+                            <nav t-if="page_count &gt; 1" class="ejrf_pagination" aria-label="Pagination">
+                                <a t-if="page &gt; 1" t-att-href="'/tienda?page=%s&amp;search=%s' % (page - 1, search)">Previous</a>
+                                <span>Page <t t-out="page"/> of <t t-out="page_count"/></span>
+                                <a t-if="page &lt; page_count" t-att-href="'/tienda?page=%s&amp;search=%s' % (page + 1, search)">Next</a>
                             </nav>
                         </div>
                     </div>
                 </section>
-            </main>
+            <t t-call="ejrf_website.business_footer"/></main>
         </t>
     </template>
 
     <template id="public_product" name="e-JRfacture Public Product">
         <t t-call="website.layout">
-            <main class="ejrf_public_home ejrf_detail_page"
-                  t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
-                <nav class="ejrf_public_nav" aria-label="Navegación principal">
+            <main class="ejrf_public_home ejrf_detail_page" t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
+                <t t-call="ejrf_website.business_header"/><section class="ejrf_detail">
                     <div class="container">
-                        <a class="ejrf_nav_brand" href="/ejrfacture" t-out="business_name"/>
-                        <div class="ejrf_nav_links">
-                            <a href="/ejrfacture">Inicio</a>
-                            <a href="/tienda">Catálogo</a>
-                            <a href="/tienda/cotizacion">Cotizar</a>
-                        </div>
-                    </div>
-                </nav>
-                <section class="ejrf_detail">
-                    <div class="container">
-                        <a class="ejrf_back" href="/tienda">← Volver al catálogo</a>
+                        <a class="ejrf_back" href="/tienda">← Back to catalog</a>
                         <div class="ejrf_detail_grid">
                             <div class="ejrf_detail_image">
-                                <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
-                                     t-att-alt="product.name"/>
+                                <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name"/>
                             </div>
                             <div class="ejrf_detail_copy">
-                                <span class="ejrf_article_kind" t-out="'Servicio' if product.type == 'service' else 'Producto'"/>
+                                <span class="ejrf_article_kind"><t t-if="product.type == 'service'">Service</t><t t-else="">Product</t></span>
                                 <h1 t-out="product.name"/>
                                 <p t-if="product.description_sale" t-out="product.description_sale"/>
                                 <p t-elif="product.description" t-out="product.description"/>
-                                <strong t-if="product.ejrf_show_web_price" class="ejrf_detail_price"
-                                        t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
+                                <strong t-if="product.ejrf_show_web_price" class="ejrf_detail_price" t-out="product.currency_id.symbol + ' ' + ('%g' % product.list_price)"/>
                                 <form t-if="product.ejrf_web_mode in ('order', 'both')" action="/tienda/pedido" method="post" class="ejrf_detail_form">
                                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                     <input type="hidden" name="product_id" t-att-value="product.id"/>
-                                    <label for="ejrf_order_name">Nombre</label>
+                                    <label for="ejrf_order_name">Name</label>
                                     <input id="ejrf_order_name" name="name" required="required" maxlength="120"/>
-                                    <label for="ejrf_order_phone">Teléfono</label>
+                                    <label for="ejrf_order_phone">Phone</label>
                                     <input id="ejrf_order_phone" name="phone" maxlength="40"/>
-                                    <label for="ejrf_order_email">Correo electrónico</label>
+                                    <label for="ejrf_order_email">Email address</label>
                                     <input id="ejrf_order_email" name="email" type="email" maxlength="254"/>
-                                    <label for="ejrf_order_quantity">Cantidad</label>
+                                    <label for="ejrf_order_quantity">Quantity</label>
                                     <input id="ejrf_order_quantity" name="quantity" type="number" min="1" max="10000" value="1"/>
-                                    <button type="submit" class="ejrf_public_button">Realizar pedido</button>
+                                    <button type="submit" class="ejrf_public_button">Place order</button>
                                 </form>
-                                <a t-if="product.ejrf_web_mode in ('quote', 'both')"
-                                   class="ejrf_public_button ejrf_quote_button"
-                                   t-att-href="'/tienda/cotizacion?product_id=%s' % product.id">
-                                    Solicitar cotización
+                                <a t-if="product.ejrf_web_mode in ('quote', 'both')" class="ejrf_public_button ejrf_quote_button" t-att-href="'/tienda/cotizacion?product_id=%s' % product.id">
+                                    Request a quote
                                 </a>
                             </div>
                         </div>
                     </div>
                 </section>
-            </main>
+            <t t-call="ejrf_website.business_footer"/></main>
         </t>
     </template>
 
     <template id="public_request_form" name="e-JRfacture Public Request Form">
         <t t-call="website.layout">
-            <main class="ejrf_public_home ejrf_request_page"
-                  t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
-                <nav class="ejrf_public_nav" aria-label="Navegación principal">
-                    <div class="container">
-                        <a class="ejrf_nav_brand" href="/ejrfacture" t-out="business_name"/>
-                        <div class="ejrf_nav_links">
-                            <a href="/ejrfacture">Inicio</a>
-                            <a href="/tienda">Catálogo</a>
-                        </div>
-                    </div>
-                </nav>
-                <section class="ejrf_request">
+            <main class="ejrf_public_home ejrf_request_page" t-att-style="'--ejrf-primary: %s; --ejrf-secondary: %s; --ejrf-primary-contrast: %s;' % (profile['primary_color'], profile['secondary_color'], profile['primary_contrast'])">
+                <t t-call="ejrf_website.business_header"/><section class="ejrf_request">
                     <div class="container">
                         <div class="ejrf_request_card">
-                            <span class="ejrf_public_eyebrow">Solicitud sencilla</span>
-                            <h1 t-out="'Solicitar cotización' if mode == 'quote' else 'Realizar pedido'"/>
+                            <span class="ejrf_public_eyebrow">Simple request</span>
+                            <h1><t t-if="mode == 'quote'">Request a quote</t><t t-else="">Place order</t></h1>
                             <p t-if="product" t-out="product.name"/>
                             <div t-if="values.get('error')" class="ejrf_form_error" role="alert" t-out="values['error']"/>
-                            <form t-att-action="'/tienda/pedido' if mode == 'order' else '/tienda/cotizacion'"
-                                  method="post" class="ejrf_request_form">
+                            <form t-att-action="'/tienda/pedido' if mode == 'order' else '/tienda/cotizacion'" method="post" class="ejrf_request_form">
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                 <input t-if="product" type="hidden" name="product_id" t-att-value="product.id"/>
                                 <t t-else="">
-                                    <label for="ejrf_requested_product">Producto o servicio</label>
+                                    <label for="ejrf_requested_product">Product or service</label>
                                     <select id="ejrf_requested_product" name="product_id" required="required">
-                                        <option value="">Selecciona un artículo</option>
+                                        <option value="">Select an item</option>
                                         <option t-foreach="available_products" t-as="article" t-att-value="article.id" t-out="article.name"/>
                                     </select>
-                                    <p><a href="/tienda">Ver el catálogo completo</a></p>
+                                    <p><a href="/tienda">View the full catalog</a></p>
                                 </t>
-                                <label for="ejrf_name">Nombre</label>
+                                <label for="ejrf_name">Name</label>
                                 <input id="ejrf_name" name="name" required="required" maxlength="120" t-att-value="values.get('name')"/>
-                                <label for="ejrf_company">Empresa (opcional)</label>
+                                <label for="ejrf_company">Company (optional)</label>
                                 <input id="ejrf_company" name="company" maxlength="120" t-att-value="values.get('company')"/>
-                                <label for="ejrf_phone">Teléfono</label>
+                                <label for="ejrf_phone">Phone</label>
                                 <input id="ejrf_phone" name="phone" maxlength="40" t-att-value="values.get('phone')"/>
-                                <label for="ejrf_whatsapp">WhatsApp (opcional)</label>
+                                <label for="ejrf_whatsapp">WhatsApp (optional)</label>
                                 <input id="ejrf_whatsapp" name="whatsapp" maxlength="40" t-att-value="values.get('whatsapp')"/>
-                                <label for="ejrf_email">Correo electrónico</label>
+                                <label for="ejrf_email">Email address</label>
                                 <input id="ejrf_email" name="email" type="email" maxlength="254" t-att-value="values.get('email')"/>
-                                <label for="ejrf_quantity">Cantidad</label>
-                                <input id="ejrf_quantity" name="quantity" type="number" min="1" max="10000"
-                                       t-att-value="values.get('quantity') or 1"/>
-                                <label for="ejrf_message">Mensaje (opcional)</label>
+                                <label for="ejrf_quantity">Quantity</label>
+                                <input id="ejrf_quantity" name="quantity" type="number" min="1" max="10000" t-att-value="values.get('quantity') or 1"/>
+                                <label for="ejrf_message">Message (optional)</label>
                                 <textarea id="ejrf_message" name="message" maxlength="2000" t-out="values.get('message') or ''"/>
-                                <button type="submit" class="ejrf_public_button"
-                                        t-out="'Enviar solicitud' if mode == 'quote' else 'Enviar pedido'"/>
+                                <button type="submit" class="ejrf_public_button"><t t-if="mode == 'quote'">Send request</t><t t-else="">Send order</t></button>
                             </form>
                         </div>
                     </div>
                 </section>
-            </main>
+            <t t-call="ejrf_website.business_footer"/></main>
         </t>
     </template>
 
     <template id="public_request_received" name="e-JRfacture Request Received">
-        <t t-call="website.layout">
+        <t t-call="website.layout" no_header="True" no_footer="True">
             <main class="ejrf_public_home ejrf_received">
-                <section>
+                <t t-call="ejrf_website.business_header"/><section>
                     <div class="container">
                         <div class="ejrf_received_card" role="status">
                             <span class="ejrf_public_mark" aria-hidden="true">e</span>
                             <h1 t-out="title"/>
                             <p t-out="message"/>
-                            <a class="ejrf_public_button" href="/tienda">Volver al catálogo</a>
-                        </div>
+                            <a class="ejrf_public_button" href="/tienda">Back to catalog</a>
+                        <div class="ejrf_optional_portal"><p>Want to check the status of your requests and documents?</p><a href="/mi-cuenta/solicitar">Create customer access</a></div></div>
                     </div>
                 </section>
-            </main>
+            <t t-call="ejrf_website.business_footer"/></main>
         </t>
     </template>
 </odoo>

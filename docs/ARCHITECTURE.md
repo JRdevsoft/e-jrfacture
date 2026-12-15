@@ -50,7 +50,14 @@ Las dependencias deben ser aciclicas y minimas. Los modulos no deben duplicar mo
 - Los colores son hexadecimales de seis digitos validados; la interfaz elige texto de contraste para el color principal.
 - `ejrf_ui` ofrece un asistente OWL breve y un panel con conteos reales según
   permisos. Catálogo, crédito y comercio web ya tienen accesos funcionales.
-- La pagina publica de desarrollo se sirve desde `/ejrfacture` con QWeb; sus textos y estilo usan la identidad de la compania asociada al Website.
+- La corporativa se sirve desde `/ejrfacture`; `/negocio` presenta la identidad
+  de la compañía y `/tienda` su catálogo. Las tres rutas usan QWeb.
+- El login usa autenticación nativa y plantillas heredadas propias. Español es
+  el idioma inicial; textos fuente en inglés y traducciones PO estándar para
+  Español/English, sin condicionales por idioma. Las variantes del logo viven
+  en `ejrf_core/static/img`, compartidas sin introducir dependencias circulares.
+- El propietario crea empleados mediante herramientas de cuentas explícitas,
+  con roles y compañía validados; no obtiene escritura genérica sobre usuarios.
 
 ## Flujo comercial simplificado
 

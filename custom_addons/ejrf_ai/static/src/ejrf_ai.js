@@ -1,6 +1,7 @@
 import { Component, onWillStart, proxy } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
+import { _t } from "@web/core/l10n/translation";
 
 export class EjrfAiAssistant extends Component {
     static template = "ejrf_ai.Assistant";
@@ -15,7 +16,7 @@ export class EjrfAiAssistant extends Component {
             confirmation: false,
             status: "",
             messages: [
-                {role: "assistant", text: "Hola. Puedo ayudarte a buscar o crear información de tu negocio."},
+                {role: "assistant", text: _t("Hello. I can help you find or create information for your business.")},
             ],
         });
         onWillStart(async () => {
@@ -65,7 +66,7 @@ export class EjrfAiAssistant extends Component {
         } catch {
             this.state.messages.push({
                 role: "assistant",
-                text: "El asistente no está disponible en este momento.",
+                text: _t("The assistant is currently unavailable."),
             });
         } finally {
             this.state.processing = false;
@@ -82,12 +83,12 @@ export class EjrfAiAssistant extends Component {
 
     formatResult(result) {
         if (Array.isArray(result)) {
-            return result.length ? result.map(item => `${item.name || item.partner_name || 'Resultado'}${item.pending !== undefined ? ': pendiente ' + item.pending.toFixed(2) : ''}`).join('\n') : 'No hay resultados.';
+            return result.length ? result.map(item => `${item.name || item.partner_name || _t("Result")}${item.pending !== undefined ? _t(": outstanding %s", item.pending.toFixed(2)) : ''}`).join('\n') : _t("No results.");
         }
         if (result.company_name) {
-            return `Ventas de hoy: ${result.sales_today}. Cotizaciones pendientes: ${result.pending_quotes}.`;
+            return _t("Today's sales: %s. Pending quotes: %s.", result.sales_today, result.pending_quotes);
         }
-        return result.name ? `${result.name}${result.id ? ' (número ' + result.id + ')' : ''}` : 'Consulta realizada.';
+        return result.name ? `${result.name}${result.id ? _t(" (number %s)", result.id) : ''}` : _t("Query completed.");
     }
 
     async confirm() {
@@ -102,7 +103,7 @@ export class EjrfAiAssistant extends Component {
             this.state.confirmation = false;
             this.state.messages.push({
                 role: "assistant",
-                text: result.status === "OK" ? "Operación realizada." : "No pudimos realizar la operación.",
+                text: result.status === "OK" ? _t("Operation completed.") : _t("Could not complete the operation."),
             });
             if (result.result) {
                 this.state.messages.push({role: "assistant", text: this.formatResult(result.result)});
@@ -111,7 +112,7 @@ export class EjrfAiAssistant extends Component {
             this.state.confirmation = false;
             this.state.messages.push({
                 role: "assistant",
-                text: "La confirmación no pudo completarse.",
+                text: _t("Could not complete the confirmation."),
             });
         } finally {
             this.state.processing = false;
@@ -125,7 +126,7 @@ export class EjrfAiAssistant extends Component {
             await this.rpc("/ejrf_ai/cancel", {token: this.state.confirmation.token});
             this.state.confirmation = false;
         } catch {
-            this.state.messages.push({role: "assistant", text: "No pudimos cancelar la operación. Inténtalo nuevamente."});
+            this.state.messages.push({role: "assistant", text: _t("Could not cancel the operation. Try again.")});
         } finally {
             this.state.processing = false;
         }

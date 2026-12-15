@@ -1,0 +1,769 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: e-JRfacture 20.0\n"
+"Last-Translator: José Rijo <jr.devsoft@gmail.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span aria-hidden=\"true\">01</span>"
+msgstr "<span aria-hidden=\"true\">01</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span aria-hidden=\"true\">02</span>"
+msgstr "<span aria-hidden=\"true\">02</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span aria-hidden=\"true\">03</span>"
+msgstr "<span aria-hidden=\"true\">03</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+msgid "<span class=\"ejrf_kicker\">About</span>"
+msgstr "<span class=\"ejrf_kicker\">About</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "<span class=\"ejrf_kicker\">Business access</span>"
+msgstr "<span class=\"ejrf_kicker\">Business access</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_contact
+msgid "<span class=\"ejrf_kicker\">Contact</span>"
+msgstr "<span class=\"ejrf_kicker\">Contact</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "<span class=\"ejrf_kicker\">Customer access</span>"
+msgstr "<span class=\"ejrf_kicker\">Customer access</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span class=\"ejrf_kicker\">Solutions</span>"
+msgstr "<span class=\"ejrf_kicker\">Solutions</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span class=\"ejrf_kicker\">Your business, made simple</span>"
+msgstr "<span class=\"ejrf_kicker\">Your business, made simple</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "<span class=\"ejrf_public_eyebrow\">An easier way to work</span>"
+msgstr "<span class=\"ejrf_public_eyebrow\">An easier way to work</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "<span class=\"ejrf_public_eyebrow\">Catalog</span>"
+msgstr "<span class=\"ejrf_public_eyebrow\">Catalog</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "<span class=\"ejrf_public_eyebrow\">Close to you</span>"
+msgstr "<span class=\"ejrf_public_eyebrow\">Close to you</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "<span class=\"ejrf_public_eyebrow\">Simple request</span>"
+msgstr "<span class=\"ejrf_public_eyebrow\">Simple request</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_received
+msgid "<span class=\"ejrf_public_mark\" aria-hidden=\"true\">e</span>"
+msgstr "<span class=\"ejrf_public_mark\" aria-hidden=\"true\">e</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid ""
+"<span class=\"ejrf_show_text\">Show</span><span class=\"ejrf_hide_text\" "
+"hidden=\"hidden\">Hide</span>"
+msgstr ""
+"<span class=\"ejrf_show_text\">Show</span><span class=\"ejrf_hide_text\" "
+"hidden=\"hidden\">Hide</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "<span>Sell</span><span>Invoice</span><span>Manage</span>"
+msgstr "<span>Sell</span><span>Invoice</span><span>Manage</span>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_footer
+msgid "<strong>e-JRfacture</strong>"
+msgstr "<strong>e-JRfacture</strong>"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "A business built to serve you better."
+msgstr "A business built to serve you better."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+msgid ""
+"A business management platform bringing together customers, products, "
+"services, quotes, sales and payments. Designed to help you work clearly, "
+"without learning a complex system."
+msgstr ""
+"A business management platform bringing together customers, products, "
+"services, quotes, sales and payments. Designed to help you work clearly, "
+"without learning a complex system."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "About"
+msgstr "About"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "All"
+msgstr "All"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_received
+msgid "Back to catalog"
+msgstr "Back to catalog"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_layout
+msgid "Back to home"
+msgstr "Back to home"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_footer
+msgid "Business access"
+msgstr "Business access"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Categories"
+msgstr "Categories"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/models/access.py:0
+msgid "Check the initial business details."
+msgstr "Check the initial business details."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Company (optional)"
+msgstr "Company (optional)"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "Contact"
+msgstr "Contact"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_received
+msgid "Create customer access"
+msgstr "Create customer access"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+msgid "Developed by José Rijo"
+msgstr "Developed by José Rijo"
+
+#. module: ejrf_website
+#: model:ir.model.fields,field_description:ejrf_website.field_res_users__display_name
+#: model:ir.model.fields,field_description:ejrf_website.field_website__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+msgid ""
+"Each business keeps its own identity and receives access prepared by our "
+"team. Customers can browse the catalog and send requests without creating an"
+" account."
+msgstr ""
+"Each business keeps its own identity and receives access prepared by our "
+"team. Customers can browse the catalog and send requests without creating an"
+" account."
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+#: model_terms:ir.ui.view,arch_db:ejrf_website.reset_form
+msgid "Email address"
+msgstr "Email address"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Enter a valid quantity."
+msgstr "Enter a valid quantity."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Everything you need. Closer."
+msgstr "Everything you need. Closer."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Fewer steps. More clarity."
+msgstr "Fewer steps. More clarity."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Find what you need"
+msgstr "Find what you need"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Forgot your password?"
+msgstr "Forgot your password?"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "Get to know our business and discover how we can help you."
+msgstr "Get to know our business and discover how we can help you."
+
+#. module: ejrf_website
+#. odoo-javascript
+#: code:addons/ejrf_website/static/src/js/submit.js:0
+msgid "Hide password"
+msgstr "Hide password"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "Home"
+msgstr "Home"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "I already have access"
+msgstr "I already have access"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+msgid "I already have customer access"
+msgstr "I already have customer access"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "I want to use e-JRfacture"
+msgstr "I want to use e-JRfacture"
+
+#. module: ejrf_website
+#: model:ir.model.fields,field_description:ejrf_website.field_res_users__id
+#: model:ir.model.fields,field_description:ejrf_website.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.languages
+msgid "Language"
+msgstr "Language"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_contact
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Let's talk about your business"
+msgstr "Let's talk about your business"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "Main navigation"
+msgstr "Main navigation"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Manage your sales, invoicing and business in one place."
+msgstr "Manage your sales, invoicing and business in one place."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Message (optional)"
+msgstr "Message (optional)"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_contact
+msgid "Message us on WhatsApp"
+msgstr "Message us on WhatsApp"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "My account"
+msgstr "My account"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Name"
+msgstr "Name"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Name, description or code"
+msgstr "Name, description or code"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Next"
+msgstr "Next"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "No matches found"
+msgstr "No matches found"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/models/access.py:0
+msgid "Only the platform operator can prepare a business."
+msgstr "Only the platform operator can prepare a business."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Order received"
+msgstr "Order received"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Order received successfully."
+msgstr "Order received successfully."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Organized sales"
+msgstr "Organized sales"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Page"
+msgstr "Page"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Pagination"
+msgstr "Pagination"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Password"
+msgstr "Password"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Phone"
+msgstr "Phone"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Place order"
+msgstr "Place order"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Prepare quotes and follow every order through to its invoice."
+msgstr "Prepare quotes and follow every order through to its invoice."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Previous"
+msgstr "Previous"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+msgid "Product"
+msgstr "Product"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Product or service"
+msgstr "Product or service"
+
+#. module: ejrf_website
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "Products"
+msgstr "Products"
+
+#. module: ejrf_website
+#. odoo-python
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+msgid "Products and services"
+msgstr "Products and services"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Products and services for you."
+msgstr "Products and services for you."
+
+#. module: ejrf_website
+#: model:ir.module.module,summary:base.module_ejrf_website
+msgid "Public catalog, website and customer portal"
+msgstr "Public catalog, website and customer portal"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Quantity"
+msgstr "Quantity"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Quote request received"
+msgstr "Quote request received"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.reset_form
+msgid "Recover access"
+msgstr "Recover access"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Request a quote"
+msgstr "Request a quote"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Request information"
+msgstr "Request information"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_contact
+msgid ""
+"Request information about e-JRfacture. Our team will prepare your access and"
+" guide you through setup."
+msgstr ""
+"Request information about e-JRfacture. Our team will prepare your access and"
+" guide you through setup."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+msgid "Request invitation"
+msgstr "Request invitation"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid ""
+"Sales, customers, products and payments in one place. A clear experience so "
+"you can spend more time on your business."
+msgstr ""
+"Sales, customers, products and payments in one place. A clear experience so "
+"you can spend more time on your business."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Search"
+msgstr "Search"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Search items"
+msgstr "Search items"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "See what has been paid and what is still outstanding."
+msgstr "See what has been paid and what is still outstanding."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Select a valid item."
+msgstr "Select a valid item."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Select an item"
+msgstr "Select an item"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "Select at least one item."
+msgstr "Select at least one item."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_footer
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_layout
+msgid "Sell, invoice and manage your business without complications."
+msgstr "Sell, invoice and manage your business without complications."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Send order"
+msgstr "Send order"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: code:addons/ejrf_website/static/src/js/submit.js:0
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "Send request"
+msgstr "Send request"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: code:addons/ejrf_website/static/src/js/submit.js:0
+msgid "Sending…"
+msgstr "Sending…"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+msgid "Service"
+msgstr "Service"
+
+#. module: ejrf_website
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "Services"
+msgstr "Services"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/models/access.py:0
+msgid "Set up secure operator access."
+msgstr "Set up secure operator access."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid ""
+"Share your catalog and receive requests without requiring customers to "
+"register."
+msgstr ""
+"Share your catalog and receive requests without requiring customers to "
+"register."
+
+#. module: ejrf_website
+#. odoo-javascript
+#: code:addons/ejrf_website/static/src/js/submit.js:0
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Show password"
+msgstr "Show password"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Sign in"
+msgstr "Sign in"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_header
+msgid "Sign out"
+msgstr "Sign out"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "Solutions"
+msgstr "Solutions"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Stay on top of payments"
+msgstr "Stay on top of payments"
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/models/access.py:0
+msgid "The business website was not found."
+msgstr "The business website was not found."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/access.py:0
+msgid "The customer requests a Portal invitation to view their documents."
+msgstr "The customer requests a Portal invitation to view their documents."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/access.py:0
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "The email address or password is incorrect."
+msgstr "The email address or password is incorrect."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+msgid ""
+"To activate your access, ask the business that received your order or quote "
+"for an invitation."
+msgstr ""
+"To activate your access, ask the business that received your order or quote "
+"for an invitation."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "Try another search or browse the full catalog."
+msgstr "Try another search or browse the full catalog."
+
+#. module: ejrf_website
+#: model:ir.model,name:ejrf_website.model_res_users
+msgid "User"
+msgstr "User"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "View all"
+msgstr "View all"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "View catalog"
+msgstr "View catalog"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "View the full catalog"
+msgstr "View the full catalog"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "View your requests and documents in one place."
+msgstr "View your requests and documents in one place."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_received
+msgid "Want to check the status of your requests and documents?"
+msgstr "Want to check the status of your requests and documents?"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "We are preparing a simple and welcoming experience for our customers."
+msgstr "We are preparing a simple and welcoming experience for our customers."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "We could not process your request."
+msgstr "We could not process your request."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "We help you set up your access and get started."
+msgstr "We help you set up your access and get started."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+msgid ""
+"We received your access request. The business will contact you to prepare "
+"your invitation."
+msgstr ""
+"We received your access request. The business will contact you to prepare "
+"your invitation."
+
+#. module: ejrf_website
+#. odoo-python
+#: code:addons/ejrf_website/controllers/main.py:0
+msgid "We received your request. The business will review it and contact you."
+msgstr ""
+"We received your request. The business will review it and contact you."
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.reset_form
+msgid "We will email you instructions."
+msgstr "We will email you instructions."
+
+#. module: ejrf_website
+#: model:ir.model,name:ejrf_website.model_website
+msgid "Website"
+msgstr "Website"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_form
+msgid "Welcome to e-JRfacture"
+msgstr "Welcome to e-JRfacture"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_footer
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_request_form
+msgid "WhatsApp (optional)"
+msgstr "WhatsApp (optional)"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_home
+msgid "Your business online"
+msgstr "Your business online"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.customer_access_request
+msgid ""
+"Your order or quote has already been received. Customer access is optional "
+"and lets you view your documents."
+msgstr ""
+"Your order or quote has already been received. Customer access is optional "
+"and lets you view your documents."
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_homepage
+msgid "e"
+msgstr "e"
+
+#. module: ejrf_website
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:ejrf_website.business_footer
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_about
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+#: model_terms:ir.ui.view,arch_db:ejrf_website.login_layout
+msgid "e-JRfacture"
+msgstr "e-JRfacture"
+
+#. module: ejrf_website
+#: model:ir.module.module,shortdesc:base.module_ejrf_website
+msgid "e-JRfacture Website"
+msgstr "e-JRfacture Website"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_header
+msgid "e-JRfacture — Home"
+msgstr "e-JRfacture — Home"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_contact
+#: model_terms:ir.ui.view,arch_db:ejrf_website.corporate_footer
+msgid "jr.devsoft@gmail.com"
+msgstr "jr.devsoft@gmail.com"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_catalog
+msgid "of"
+msgstr "of"
+
+#. module: ejrf_website
+#: model_terms:ir.ui.view,arch_db:ejrf_website.public_product
+msgid "← Back to catalog"
+msgstr "← Back to catalog"

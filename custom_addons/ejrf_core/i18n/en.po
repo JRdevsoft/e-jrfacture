@@ -1,0 +1,305 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: e-JRfacture 20.0\n"
+"Last-Translator: José Rijo <jr.devsoft@gmail.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_business_type
+msgid "Business Type"
+msgstr "Business Type"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_whatsapp
+msgid "Business WhatsApp"
+msgstr "Business WhatsApp"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_short_description
+msgid "Business description"
+msgstr "Business description"
+
+#. module: ejrf_core
+#. odoo-javascript
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_trade_name
+msgid "Business name"
+msgstr "Business name"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Check the selected options."
+msgstr "Check the selected options."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Check the text you entered."
+msgstr "Check the text you entered."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Check your business options and try again."
+msgstr "Check your business options and try again."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Choose a valid color."
+msgstr "Choose a valid color."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Choose an image up to 4 MB."
+msgstr "Choose an image up to 4 MB."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Choose the type that best describes your business."
+msgstr "Choose the type that best describes your business."
+
+#. module: ejrf_core
+#. odoo-javascript
+#: model:ir.model,name:ejrf_core.model_res_company
+msgid "Company"
+msgstr "Company"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Contacts"
+msgstr "Contacts"
+
+#. module: ejrf_core
+#: model:ir.module.module,summary:base.module_ejrf_core
+msgid "Core configuration and shared capabilities"
+msgstr "Core configuration and shared capabilities"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Could not read the image. Choose a PNG, JPEG or WebP file."
+msgstr "Could not read the image. Choose a PNG, JPEG or WebP file."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Could not read the settings. Check the details and try again."
+msgstr "Could not read the settings. Check the details and try again."
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_capabilities
+msgid "Ejrf Capabilities"
+msgstr "Ejrf Capabilities"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_onboarding_completed
+msgid "Ejrf Onboarding Completed"
+msgstr "Ejrf Onboarding Completed"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Enter a website starting with https:// or http://."
+msgstr "Enter a website starting with https:// or http://."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Enter your business name."
+msgstr "Enter your business name."
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__professional
+msgid "Independent professional"
+msgstr "Independent professional"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Invoices"
+msgstr "Invoices"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "One of the selected options is invalid."
+msgstr "One of the selected options is invalid."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "One of the texts exceeds the allowed length."
+msgstr "One of the texts exceeds the allowed length."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Only an administrator can change business settings."
+msgstr "Only an administrator can change business settings."
+
+#. module: ejrf_core
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Orders"
+msgstr "Orders"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__other
+msgid "Other activity"
+msgstr "Other activity"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Prepare quotes"
+msgstr "Prepare quotes"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__products
+msgid "Products"
+msgstr "Products"
+
+#. module: ejrf_core
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__both
+msgid "Products and services"
+msgstr "Products and services"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Publish an online catalog"
+msgstr "Publish an online catalog"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Quick sale"
+msgstr "Quick sale"
+
+#. module: ejrf_core
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Quotes"
+msgstr "Quotes"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Receive orders"
+msgstr "Receive orders"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__restaurant
+msgid "Restaurant and food"
+msgstr "Restaurant and food"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__retail
+msgid "Retail"
+msgstr "Retail"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Sell on credit"
+msgstr "Sell on credit"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Sell online"
+msgstr "Sell online"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__services
+msgid "Services"
+msgstr "Services"
+
+#. module: ejrf_core
+#: model:ir.model.fields,field_description:ejrf_core.field_res_company__ejrf_tagline
+msgid "Short message"
+msgstr "Short message"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "The logo dimensions are too large."
+msgstr "The logo dimensions are too large."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "The settings contain invalid information."
+msgstr "The settings contain invalid information."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Track inventory"
+msgstr "Track inventory"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Use a PNG, JPEG or WebP logo."
+msgstr "Use a PNG, JPEG or WebP logo."
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+#: model:ir.model.fields.selection,name:ejrf_core.selection__res_company__ejrf_business_type__wholesale
+msgid "Wholesale and distribution"
+msgstr "Wholesale and distribution"
+
+#. module: ejrf_core
+#. odoo-python
+#: code:addons/ejrf_core/models/res_company.py:0
+msgid "Work with multiple branches"
+msgstr "Work with multiple branches"
+
+#. module: ejrf_core
+#: model:ir.module.module,shortdesc:base.module_ejrf_core
+msgid "e-JRfacture Core"
+msgstr "e-JRfacture Core"

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
     <record id="ejrf_product_template_web_settings" model="ir.ui.view">
         <field name="name">ejrf.product.template.web.settings</field>
@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="website_sale.product_template_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <group name="ejrf_web_commerce" string="Comercio web e-JRfacture">
+                <group name="ejrf_web_commerce" string="e-JRfacture online commerce">
                     <field name="ejrf_web_mode"/>
                     <field name="ejrf_show_web_price"/>
                 </group>

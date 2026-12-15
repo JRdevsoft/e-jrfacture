@@ -14,6 +14,60 @@ Ejemplo: `comercialabc.example.test` se relaciona conceptualmente con `ejrf_come
 
 Ventajas: aislamiento de datos, backup/restore independiente, migraciones controladas y exportacion del cliente.
 
+## Accesos definitivos — Mandato 08.1
+
+El administrador global es el operador de la plataforma; el administrador de
+negocio es un usuario interno del tenant sin permisos de sistema. El alta pública
+libre permanece cerrada, incluso si cambia accidentalmente el ajuste de signup.
+Los tokens de invitación y recuperación estándar conservan su funcionamiento.
+No existe una ruta pública que provisione bases.
+
+El provisioning administrativo pide slug, nombre inicial, propietario, correo,
+teléfono opcional e idioma inicial (Español/English). No exige datos fiscales.
+El propietario se crea mediante una herramienta autenticada con campos y grupos
+permitidos; no se reutiliza `base.user_admin` como propietario. El operador
+conserva su cuenta separada y el propietario completa onboarding antes de operar.
+La frontera continúa siendo **1 tenant = 1 base Odoo independiente**.
+
+```text
+Administrador e-JRfacture
+        │
+        ▼
+Provisiona tenant
+        │
+        ▼
+Crea propietario
+        │
+        ▼
+Propietario inicia sesión
+        │
+        ▼
+Onboarding
+        │
+        ├── crea empleados
+        └── administra negocio
+
+Visitante público
+        │
+        ├── navega
+        ├── pedido sin cuenta
+        └── cotización sin cuenta
+                 │
+                 ▼
+          Portal opcional
+```
+
+El propietario crea empleados solo en la compañía activa mediante roles cerrados:
+Administrador del negocio, Ventas, Facturación / Cobros, Fiscal y Consulta.
+No puede inyectar grupos, compañías ni privilegios del operador. El Portal usa
+`res.users` externo y las reglas nativas sobre documentos propios.
+
+La corporativa `/ejrfacture` recibe solicitudes de información por contacto,
+WhatsApp o email; no crea tenants. Los Websites de negocio usan `/negocio` y
+`/tienda`, con marca propia. El provisioning establece `/negocio` como homepage.
+En desarrollo, `/` lleva a la corporativa. `/contactus` y `/aboutus` redirigen
+permanentemente a `/contacto` y `/acerca-de`. No hay dominio productivo asignado.
+
 ## Validacion de slug
 
 El provisioning acepta solo `ejrf_[a-z0-9]+(?:_[a-z0-9]+)*`, longitud 5-63. Los slugs reservados no se aceptan.

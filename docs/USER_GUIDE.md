@@ -1,7 +1,9 @@
 # Guía breve de e-JRfacture
 
-Entra con la cuenta que te entregue la persona administradora. Abre e-JRfacture
-y elige **Inicio**. Las opciones disponibles dependen de tu perfil.
+Entra en **Iniciar sesión** con la cuenta que te entregue la persona administradora.
+Llegarás a **Inicio** de e-JRfacture. Las opciones dependen de tu perfil. Puedes
+mostrar u ocultar la contraseña y usar **¿Olvidaste tu contraseña?** para recuperar
+acceso. El envío de instrucciones requiere correo configurado por el operador.
 
 La primera vez, la persona administradora indica qué vende el negocio, cómo
 trabaja y su nombre comercial. El logo y los colores son opcionales. Al terminar
@@ -40,9 +42,22 @@ un artículo cuando deje de estar disponible. Los visitantes pueden pedir o
 solicitar una cotización sin iniciar sesión. Estas solicitudes aparecen como
 borradores en **Cotizaciones y pedidos**; revísalas antes de confirmar y facturar.
 
-El cliente con acceso al **Portal** puede consultar sus documentos. La persona
-administradora gestiona su acceso. El envío de correos requiere un servicio de
-correo configurado.
+Si administras el negocio, abre **Empleados** para crear accesos individuales.
+Elige Administrador del negocio, Ventas, Facturación / Cobros, Fiscal o Consulta.
+Entrega la contraseña inicial en privado. Ninguno de estos roles administra la
+plataforma SaaS. Para corregir roles existentes o desactivar una cuenta, solicita
+la gestión al operador autorizado mediante las pantallas estándar.
+
+El cliente entra por **Mi cuenta**, con su acceso de cliente. Puede consultar
+sus cotizaciones, pedidos, facturas y documentos propios. No administra el negocio.
+Navegar, buscar, realizar pedidos y pedir cotizaciones no exige cuenta ni contraseña.
+Después de enviar una solicitud puede elegir **Crear acceso de cliente** y solicitar
+una invitación. Esa invitación es opcional y no retrasa la solicitud comercial.
+
+Español es el idioma inicial. Puedes elegir English en el login y las páginas
+públicas. Dentro del negocio, el selector **Idioma** guarda tu preferencia.
+La página corporativa presenta información y contacto; para contratar el servicio,
+usa **Quiero usar e-JRfacture**. El equipo prepara el acceso del negocio.
 
 El botón **Asistente** abre la ayuda opcional. En pruebas locales, ejemplos de
 consultas son «ventas de hoy», «buscar cliente Pérez» y «cuentas por cobrar».

@@ -1,7 +1,8 @@
-# Inventario de pantallas y flujos — Mandato 08
+# Inventario de pantallas y flujos — Mandato 08.1
 
-Revisión: 13 de diciembre de 2026; base autorizada: `ejrf_dev`.
-39 pantallas/estados funcionales inventariados. Se cuentan por separado los
+Revisión: 14 de diciembre de 2026; base autorizada: `ejrf_dev`.
+39 pantallas/estados del MVP original, más la consolidación de acceso al final.
+Se cuentan por separado los
 estados de creación, edición y consulta, aunque compartan componente.
 
 La entrada privada es `ejrf_ui.action_ejrf_home`, etiqueta `ejrf_ui.main`, URL
@@ -19,7 +20,7 @@ reservas de ejecución se detallan en `MVP_QA_EVIDENCE.md`.
 
 | # | Pantalla | Ruta/acción y acceso | Acciones → destino | Permiso | Modelo principal | Estado UX | Responsive | Observación |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Login | `/web/login`, enlace Iniciar sesión | Entrar → área privada/Portal | Público | `res.users` | Funcional; idioma estándar depende del usuario | V | No confundir con credenciales DGII |
+| 1 | Login | `/web/login`, enlace Iniciar sesión | Entrar → panel e-JRfacture | Público | `res.users` | Marca oficial, contraseña visible opcional y recuperación | V | Español/English; sin registro libre |
 | 2 | Bienvenida | Inicio, negocio sin configurar | Continuar → actividad | A | `res.company` | Breve | V | No altera datos hasta guardar |
 | 3 | Tipo de negocio | Paso 2 | Seleccionar/volver → capacidades | A | `res.company` | Opciones humanas | V | Botones con rol radio |
 | 4 | Capacidades | Paso 3 | Seleccionar/volver → identidad | A | `res.company` | Sin contabilidad avanzada | V | Opciones no conceden permisos |
@@ -42,7 +43,7 @@ reservas de ejecución se detallan en `MVP_QA_EVIDENCE.md`.
 | 21 | Detalle factura | Venta facturada | Ver total/pagado/pendiente → cobro | Leer contabilidad | `account.move` | Lenguaje comercial | V | Montos en moneda de la factura |
 | 22 | Registrar cobro | Factura con saldo | Monto/método/confirmar → saldo actualizado | Asistente nativo de pagos | `account.payment.register` | Carga y bloqueo de doble envío | V | Sin diarios disponibles explica requisito |
 | 23 | Cuentas por cobrar | Cobros | Filtrar → saldos; Ventas → cobrar | Leer contabilidad | `account.move` | Pendientes/parciales/vencidas | V | Todas significa todos los saldos abiertos |
-| 24 | Website | `/ejrfacture` | Catálogo/cotizar/login → destino público | Público | `website`, `res.company` | Marca del negocio | V | QWeb, sin SPA |
+| 24 | Website negocio | `/negocio` | Catálogo/cotizar/Mi cuenta → destino público | Público | `website`, `res.company` | Marca del negocio | V | QWeb, sin SPA |
 | 25 | Catálogo | `/tienda` | Buscar/paginar/abrir → artículo | Público | `product.template` | Publicación y compañía filtradas | V | 12 artículos por página |
 | 26 | Producto público | `/tienda/articulo/<id>` | Pedido/cotización → confirmación | Público, artículo publicado | `product.template` | Precio y formulario sencillos | V | Precio no controlable desde navegador |
 | 27 | Servicio público | Misma ruta, tipo Servicio | Solicitar → formulario | Público, artículo publicado | `product.template` | Se presenta como servicio | V | Modo pedido/cotización validado |
@@ -53,7 +54,7 @@ reservas de ejecución se detallan en `MVP_QA_EVIDENCE.md`.
 | 32 | Portal cotizaciones/pedidos | `/my/quotes`, `/my/orders`, `/my/orders/<id>` | Leer documentos propios → Portal | P | `sale.order` | Estándar | O | IDOR probado por HTTP con IDs ajenos |
 | 33 | Portal facturas | `/my/invoices`, `/my/invoices/<id>` | Leer factura propia → Portal | P | `account.move` | Estándar | O | IDOR probado por HTTP |
 | 34 | Configuración negocio | Configuración en navegación privada | Ajustar/cancelar → dashboard | A | `res.company` | Reutiliza asistente breve | V | Administrador negocio sin privilegios sistema |
-| 35 | Usuarios | Administración estándar de usuarios | Asignar roles → administración | S | `res.users` | Operación de administrador técnico | O | Sin autoservicio propio para invitar usuarios |
+| 35 | Empleados | Navegación Empleados | Crear con rol → equipo | A | `res.users` | Datos mínimos; roles permitidos | V | Sin privilegios globales; cambios posteriores por operador |
 | 36 | Facturación electrónica | Formulario nativo factura, pestaña propia | Preparar/enviar/consultar MOCK → estado | F + ACL factura | `account.move` | Aviso MOCK; resultados protegidos | C | RI por reporte `ejrf_ecf.ejrf_ecf_report` |
 | 37 | Asistente IA | Botón flotante | Consultar/proponer/confirmar/cancelar → historial local | I + permiso de herramienta | `ejrf.ai.assistant` | OWL 20 corregido; datos legibles | V | Historial de sesión; auditoría en servidor |
 | 38 | Configuración IA | Formulario estándar compañía, grupo propio | Habilitar Mock/límites → guardar | S | `res.company` | Controles explícitos | V | Externo permanece NOT_CONFIGURED |
@@ -79,3 +80,20 @@ PORTAL → documentos propios (IDs ajenos no conceden acceso)
 FACTURA → e-CF MOCK → XML → XSD según tipo soportado
   → firma QA → envío MOCK → TrackID MOCK → consulta MOCK → RI QA
 ```
+
+## Consolidación 08.1 — 14 de diciembre de 2026
+
+| Pantalla | Ruta | Flujo y alcance |
+|---|---|---|
+| Corporativa | `/ejrfacture` | Inicio, Soluciones, Acerca de, Contacto, Iniciar sesión; CTA a contacto |
+| Acerca de | `/acerca-de` | Descripción, eslogan, contacto y crédito José Rijo |
+| Contacto | `/contacto` | WhatsApp, teléfono y email oficiales; sin dominio inventado |
+| Cliente | `/mi-cuenta` → `/web/login?redirect=/my` | Mi cuenta; documentos propios mediante Portal nativo |
+| Invitación opcional | `/mi-cuenta/solicitar` | Tras solicitud, aviso en el documento de esa sesión; invitación gestionada por negocio/operador |
+| Recuperación | `/web/reset_password` | Flujo estándar; entrega SMTP pendiente de infraestructura |
+| Idiomas | Selector público / selector privado | Website estándar y preferencia `res.users.lang` |
+
+`/` redirige a la homepage configurada: corporativa en desarrollo y `/negocio`
+en tenants provisionados. `/tienda` es catálogo y no una segunda portada.
+Los antiguos `/contactus` y `/aboutus` tienen redirect 301.
+El diagrama completo de acceso controlado está en `SAAS_ARCHITECTURE.md`.

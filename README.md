@@ -29,6 +29,7 @@ docs/
 - [Evidencia QA](docs/MVP_QA_EVIDENCE.md)
 - [Guía de usuario](docs/USER_GUIDE.md)
 - [Guía de administración](docs/ADMIN_GUIDE.md)
+- [Branding y accesos — evidencia 08.1](docs/BRANDING_ACCESS_QA.md)
 
 El entorno local se ejecuta con Odoo 20 y PostgreSQL. Los scripts de Windows para provisionar PostgreSQL, iniciar Odoo y actualizar modulos estan en `scripts/`; lee primero la guia de desarrollo. El codigo de Odoo y los secretos locales se mantienen fuera del control de versiones.
 

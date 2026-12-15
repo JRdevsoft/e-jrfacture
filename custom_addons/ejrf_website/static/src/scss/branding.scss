@@ -1,0 +1,97 @@
+$ejrf-ink: #071747;
+$ejrf-blue: #075edb;
+$ejrf-violet: #7623c9;
+
+.ejrf_corporate, .ejrf_login_scene { color: $ejrf-ink; font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+.ejrf_corporate { background: #fff; }
+.ejrf_corporate a, .ejrf_login_scene a { color: #164bb0; text-decoration: none; }
+.ejrf_corporate a:hover, .ejrf_login_scene a:hover { text-decoration: underline; }
+.ejrf_corporate :focus-visible, .ejrf_login_scene :focus-visible, .ejrf_business_nav :focus-visible { outline: 3px solid #075edb; outline-offset: 4px; }
+.ejrf_site_nav { max-width: 1260px; margin: auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.ejrf_logo_link img { width: 215px; height: auto; }
+.ejrf_site_links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+.ejrf_link_cta { border: 1px solid #d5dded; border-radius: 10px; padding: 10px 16px; }
+.ejrf_languages { font-size: 13px; color: #465473; }
+.ejrf_languages .list-inline { margin: 0; }
+.ejrf_languages a { padding: 7px; display: inline-block; }
+.ejrf_kicker { display: block; color: #5e3baa; font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; }
+.ejrf_cta { display: inline-block; color: #fff !important; background: #095bc8; border: 0; border-radius: 10px; padding: 14px 22px; font-weight: 650; text-align: center; min-height: 48px; cursor: pointer; }
+.ejrf_cta:hover { background: #0649a4; text-decoration: none !important; }
+.ejrf_corporate_hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; padding: 90px unquote("max(32px, calc((100vw - 1196px) / 2))"); background: radial-gradient(ellipse at 85% 35%, #ebe6ff80, transparent 55%), linear-gradient(125deg, #f6f9ff, #fff); }
+.ejrf_hero_copy h1 { font-size: clamp(32px, 3.4vw, 50px); font-weight: 750; line-height: 1.15; letter-spacing: -.035em; margin-bottom: 24px; }
+.ejrf_hero_copy p { color: #52617a; margin-bottom: 30px; max-width: 520px; font-size: 18px; }
+.ejrf_text_link { display: inline-block; margin: 18px; font-size: 14px; }
+.ejrf_hero_brand { align-self: center; padding: 48px 30px; border: 1px solid #e2e6f3; border-radius: 24px; background: #ffffffd9; box-shadow: 0 24px 60px #192e6210; text-align: center; }
+.ejrf_hero_brand img { width: 100%; height: auto; margin-bottom: 30px; }
+.ejrf_hero_brand p { color: #52617a; }
+.ejrf_brand_pills { display: flex; justify-content: center; gap: 12px; font-size: 12px; }
+.ejrf_brand_pills span { background: #f2f5fb; padding: 7px 13px; border-radius: 20px; }
+.ejrf_solutions { max-width: 1260px; padding: 70px 32px; margin: auto; }
+.ejrf_solutions h2, .ejrf_contact_band h2 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 30px; }
+.ejrf_benefit_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ejrf_benefit_grid article { padding: 28px; border: 1px solid #e4e9f3; border-radius: 16px; }
+.ejrf_benefit_grid article > span { color: #6741b1; font-size: 13px; }
+.ejrf_benefit_grid h3 { font-size: 20px; margin: 16px 0 12px; }
+.ejrf_benefit_grid p { color: #52617a; margin: 0; }
+.ejrf_contact_band { padding: 55px 24px; background: #f4f7fc; text-align: center; }
+.ejrf_contact_band h2 { margin-bottom: 12px; }
+.ejrf_corporate_footer { max-width: 1260px; margin: auto; padding: 38px 32px; display: flex; justify-content: space-between; gap: 28px; font-size: 13px; color: #52617a; }
+.ejrf_corporate_footer a { display: block; padding: 3px 0; }
+.ejrf_corporate_footer strong { color: $ejrf-ink; }
+.ejrf_corporate_content { max-width: 840px; padding: 80px 32px; margin: auto; min-height: 60vh; }
+.ejrf_corporate_content h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 750; margin-bottom: 24px; }
+.ejrf_corporate_content p { color: #52617a; margin-bottom: 24px; }
+.ejrf_lead { font-size: 24px; color: $ejrf-ink !important; }
+.ejrf_author { border-top: 1px solid #e3e8f0; padding-top: 26px; margin-top: 45px; font-size: 14px; }
+.ejrf_contact_options { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.ejrf_login_scene { min-height: 100dvh; padding: 24px 5vw 50px; background: radial-gradient(ellipse at 12% 68%, #d9eaff80, transparent 48%), radial-gradient(ellipse at 88% 15%, #eae1fc70, transparent 45%), #f6f8fd; }
+.ejrf_login_top { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+.ejrf_login_grid { max-width: 1080px; min-height: calc(100dvh - 140px); margin: auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 90px; align-items: center; }
+.ejrf_login_identity img { display: block; width: 100%; max-width: 450px; height: auto; }
+.ejrf_login_tagline { margin: 26px 0 0; max-width: 410px; font-size: 28px; letter-spacing: -.025em; font-weight: 600; line-height: 1.35; }
+.ejrf_login_card { background: #fff; border: 1px solid #e1e6f0; border-radius: 22px; box-shadow: 0 20px 70px #1f326412; padding: 40px; width: 100%; min-width: 0; }
+.ejrf_login_card h1 { font-size: 27px; font-weight: 750; line-height: 1.25; letter-spacing: -.025em; margin-bottom: 15px; }
+.ejrf_login_card > p { color: #52617a; font-size: 14px; margin-bottom: 28px; }
+.ejrf_login_form label { display: block; font-size: 14px; font-weight: 600; margin: 20px 0 7px; }
+.ejrf_login_card .ejrf_login_form { max-width: none; margin: 0; padding: 0; }
+.ejrf_login_form input:not([type=hidden]) { width: 100%; height: 50px; border: 1px solid #c5cfe1; border-radius: 9px; padding: 11px 13px; font-size: 16px; background: #fff; color: $ejrf-ink; }
+.ejrf_password_field { display: flex; position: relative; }
+.ejrf_password_field input { padding-right: 88px !important; }
+.ejrf_show_password { position: absolute; right: 5px; top: 4px; height: 42px; border: none; background: transparent; padding: 0 9px; color: #164bb0; font-size: 12px; }
+.ejrf_recovery { display: block; text-align: right; font-size: 13px; margin: 16px 0 24px; }
+.ejrf_login_form > .ejrf_cta { width: 100%; font-size: 15px; }
+.ejrf_login_error { color: #a32132; background: #fff3f4; border: 1px solid #f0cbd1; border-radius: 8px; padding: 12px; margin-top: 16px; font-size: 14px; }
+.ejrf_business_nav { background: #fff; border-bottom: 1px solid #e3e8f0; padding: 16px 0; color: $ejrf-ink; }
+.ejrf_business_nav > .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.ejrf_business_nav .ejrf_nav_brand { display: flex; align-items: center; gap: 12px; color: inherit; font-weight: 700; text-decoration: none; }
+.ejrf_business_nav img { width: auto; max-width: 140px; max-height: 54px; object-fit: contain; }
+.ejrf_business_nav .ejrf_nav_links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14px; }
+.ejrf_business_nav a { color: #164bb0; }
+.ejrf_business_footer { padding: 32px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; border-top: 1px solid #e3e8f0; font-size: 13px; }
+@media (max-width: 900px) {
+    .ejrf_site_nav { flex-direction: column; gap: 12px; }
+    .ejrf_site_links { justify-content: center; gap: 12px 20px; }
+    .ejrf_corporate_hero { grid-template-columns: 1fr; padding: 50px 24px; gap: 35px; }
+    .ejrf_hero_brand { max-width: 520px; }
+    .ejrf_login_grid { gap: 35px; }
+    .ejrf_login_card { padding: 28px; }
+}
+@media (max-width: 600px) {
+    .ejrf_login_scene { padding: 14px 18px 32px; }
+    .ejrf_login_grid { grid-template-columns: 1fr; gap: 25px; min-height: auto; padding-top: 26px; }
+    .ejrf_login_identity img { max-width: 250px; margin: auto; }
+    .ejrf_login_tagline { font-size: 16px; text-align: center; margin: 14px auto 0; max-width: 300px; }
+    .ejrf_login_card { padding: 28px 23px; border-radius: 17px; }
+    .ejrf_login_card h1 { font-size: 24px; }
+    .ejrf_login_top { align-items: flex-start; }
+    .ejrf_login_top .ejrf_languages { max-width: 175px; text-align: right; }
+    .ejrf_benefit_grid { grid-template-columns: 1fr; }
+    .ejrf_corporate_footer { flex-direction: column; padding: 28px 24px; }
+    .ejrf_corporate_content { padding: 45px 24px; }
+    .ejrf_solutions { padding: 45px 24px; }
+    .ejrf_hero_brand { padding: 30px 20px; }
+    .ejrf_site_nav { padding: 14px 20px; }
+    .ejrf_site_links { font-size: 13px; }
+    .ejrf_business_nav > .container { gap: 14px; }
+    .ejrf_business_nav .ejrf_nav_links { gap: 12px 18px; }
+}

@@ -1,3 +1,5 @@
+import json
+import re
 import secrets
 
 from odoo import Command
@@ -34,6 +36,18 @@ class TestEjrfPortalIsolation(HttpCase):
             self.assertIn(documents[0]["name"], own.text)
             other = self.url_open("/my/%s/%s" % (route, documents[1]["id"]))
             self.assertNotIn(documents[1]["name"], other.text)
+        # The private application and team tools stay inaccessible to Portal.
+        private = self.url_open("/odoo/action-ejrf_ui.action_ejrf_home")
+        self.assertIn('/my', private.url)
+        denied = self.url_open("/web/dataset/call_kw/res.users/ejrf_team", data=json.dumps({
+            "jsonrpc": "2.0", "id": 1, "params": {"model": "res.users", "method": "ejrf_team", "args": [], "kwargs": {}},
+        }), headers={"Content-Type": "application/json"})
+        self.assertIn("error", denied.json())
+        token = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', self.url_open("/my").text)[1]
+        logged_out = self.url_open("/web/session/logout", data={"csrf_token": token})
+        self.assertIn("/ejrfacture", logged_out.url)
+        self.authenticate(self.portal.login, self.password)
+        self.assertIn(self.orders[0]["name"], self.url_open("/my/orders/%s" % self.orders[0]["id"]).text)
 
     def test_public_request_csrf_and_invalid_id_do_not_raise_server_error(self):
         invalid = self.url_open("/tienda/cotizacion?product_id=invalid")

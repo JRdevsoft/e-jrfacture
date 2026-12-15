@@ -1,37 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo>
     <record id="action_ejrf_home" model="ir.actions.client">
-        <field name="name">Inicio</field>
+        <field name="name">Home</field>
         <field name="tag">ejrf_ui.main</field>
     </record>
 
     <record id="action_ejrf_contacts" model="ir.actions.act_window">
-        <field name="name">Clientes</field>
+        <field name="name">Customers</field>
         <field name="res_model">res.partner</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem
-        id="menu_ejrf_root"
-        name="e-JRfacture"
-        action="action_ejrf_home"
-        sequence="1"
-        groups="base.group_user"
-    />
-    <menuitem
-        id="menu_ejrf_home"
-        name="Inicio"
-        parent="menu_ejrf_root"
-        action="action_ejrf_home"
-        sequence="1"
-        groups="base.group_user"
-    />
-    <menuitem
-        id="menu_ejrf_contacts"
-        name="Clientes"
-        parent="menu_ejrf_root"
-        action="action_ejrf_contacts"
-        sequence="10"
-        groups="base.group_user"
-    />
+    <menuitem id="menu_ejrf_root" name="e-JRfacture" action="action_ejrf_home" sequence="1" groups="base.group_user"/>
+    <menuitem id="menu_ejrf_home" name="Home" parent="menu_ejrf_root" action="action_ejrf_home" sequence="1" groups="base.group_user"/>
+    <menuitem id="menu_ejrf_contacts" name="Customers" parent="menu_ejrf_root" action="action_ejrf_contacts" sequence="10" groups="base.group_user"/>
 </odoo>
