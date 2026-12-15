@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="public_notice" name="Commercial availability">
+        <t t-set="commercial_access" t-value="request.env['ejrf.saas.access']._public_status()"/>
+        <div t-if="commercial_access['limited']" class="container py-3"><div class="alert alert-info mb-0" role="status" t-out="commercial_access['message']"/></div>
+    </template>
+    <template id="business_notice" inherit_id="ejrf_website.business_header"><xpath expr="//nav" position="after"><t t-call="ejrf_saas.public_notice"/></xpath></template>
+    <template id="product_limited" inherit_id="ejrf_website.public_product">
+        <xpath expr="//form[hasclass('ejrf_detail_form')]" position="attributes"><attribute name="t-if">product.ejrf_web_mode in ('order', 'both') and not request.env['ejrf.saas.access']._public_status()['limited']</attribute></xpath>
+        <xpath expr="//a[hasclass('ejrf_quote_button')]" position="attributes"><attribute name="t-if">product.ejrf_web_mode in ('quote', 'both') and not request.env['ejrf.saas.access']._public_status()['limited']</attribute></xpath>
+    </template>
+    <template id="quote_limited" inherit_id="ejrf_website.public_request_form">
+        <xpath expr="//form[hasclass('ejrf_request_form')]" position="attributes"><attribute name="t-if">not request.env['ejrf.saas.access']._public_status()['limited']</attribute></xpath>
+    </template>
+</odoo>

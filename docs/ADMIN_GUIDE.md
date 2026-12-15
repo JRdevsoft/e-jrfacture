@@ -111,3 +111,32 @@ Conserva los errores funcionales separados de los errores de limpieza del filest
 Windows. Un `PermissionError` de teardown no convierte una aserción fallida en PASS.
 No modifiques el core. En un incidente, aísla el entorno afectado, conserva evidencia,
 rota secretos expuestos y aplica el procedimiento de despliegue/rollback aprobado.
+
+## Administrar acceso SaaS — Mandato 09
+
+El operador autorizado abre **Acceso SaaS**, selecciona el negocio y pulsa
+**Gestionar acceso comercial**. Ve propietario, estado, tipo, inicio, fin y días
+restantes. En el diálogo elige prueba personalizada, extender, activar, suspender
+o reactivar prueba, indica fechas cuando correspondan y un motivo opcional.
+Convertir a activo no exige vencimiento. Extender exige un fin posterior al actual
+y vigente; reactivar una suspensión como prueba permite acordar nuevas fechas.
+El historial muestra quién cambió el acceso, cuándo y las fechas anteriores/nuevas.
+
+El propietario y empleados no ven este control ni pueden modificarlo por RPC.
+Suspender o vencer limita operaciones, preservando datos, usuarios y archivos.
+No desactives usuarios ni borres documentos para suspender el contrato.
+La tarea nativa **e-JRfacture: expire trials** ejecuta el vencimiento diario.
+Para QA el operador puede ejecutar la misma tarea con la herramienta registrada
+`ejrf_run_expiry_scheduler`; no ejecuta código arbitrario.
+
+Ejemplo de provisioning con fechas libres (adaptar a fechas vigentes):
+
+```powershell
+scripts/provision-tenant.ps1 -Slug ejrf_qa_tenant02 -BusinessName 'Negocio QA Tenant 02' -OwnerName 'Propietario QA' -OwnerEmail 'qa@example.test' -AccessType trial -TrialStart 2026-12-14 -TrialEnd 2027-02-02 -HttpPort 8070
+```
+
+Un cliente activo usa `-AccessType active` sin fechas. Las contraseñas se generan
+en memoria y quedan en archivos locales privados; no se imprimen ni se pasan
+como argumentos. No repetir bootstrap sobre un tenant listo. El health acepta
+`-RequireSaaS` además de `-RequireAI`, apuntando explícitamente a la base y URL.
+El Mandato 09 autoriza únicamente dev y tenant02 para esta validación.

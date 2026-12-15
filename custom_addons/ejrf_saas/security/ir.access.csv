@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,operation
+saas_operator_access,Commercial access,model_ejrf_saas_access,group_saas_operator,r
+saas_operator_history,Commercial history,model_ejrf_saas_event,group_saas_operator,r
+saas_operator_change,Change commercial access,model_ejrf_saas_change,group_saas_operator,crud

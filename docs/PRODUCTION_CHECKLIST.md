@@ -7,8 +7,9 @@ desplegó. Los checks locales no autorizan exposición a Internet ni emisión
 fiscal real. Los resultados están en `MVP_ACCEPTANCE.md` y `MVP_QA_EVIDENCE.md`.
 
 Localmente se comprobaron los seis addons, flujo comercial y cobros, Website,
-Portal con IDOR, Mock IA, e-CF MOCK, health y backup smoke. Provisioning/restore
-nuevos no se ejecutaron por la restricción vigente a `ejrf_dev`.
+Portal con IDOR, Mock IA, e-CF MOCK, health y backup smoke. Mandato 09
+provisionó y validó el tenant QA real `ejrf_qa_tenant02`; restore productivo,
+proxy HTTPS/DNS y despliegue siguen fuera de alcance.
 
 ## Infraestructura
 
@@ -86,3 +87,18 @@ privacidad y presupuesto aprobados, límites de coste/concurrencia y regresión 
 el proveedor real. `ExternalAIProvider` devuelve `NOT_CONFIGURED`; una API key no
 habilita el transporte. El negocio funciona con IA deshabilitada. Las pasarelas
 de pago externas quedan fuera del alcance de este MVP.
+
+## Controles SaaS antes de producción — Mandato 09
+
+- [ ] Instalar `ejrf_saas` y verificar un único contrato por base.
+- [ ] Validar operador SaaS separado del propietario y empleado; proteger credenciales.
+- [ ] Comprobar fechas pactadas, zona America/Santo_Domingo y tarea diaria activa.
+- [ ] Probar límite al vencer, lectura/exportación y reactivación con datos existentes.
+- [ ] Probar filtros exactos/host, cookies, selector bloqueado y filestore con el proxy real.
+- [ ] Mantener `list_db = false`, cerrar Database Manager al público y proteger PostgreSQL.
+- [ ] Revisar nuevas mutaciones si se habilitan más módulos comerciales o almacén.
+- [ ] Verificar copia y recuperación consistente de base + filestore antes de producción.
+- [ ] Resolver permisos/GC del filestore Windows antes de adoptar ese entorno en producción.
+
+No se han implementado cobro SaaS recurrente, pasarelas, planes, SMTP, n8n,
+DNS ni despliegue productivo. La prueba local no certifica esos componentes.

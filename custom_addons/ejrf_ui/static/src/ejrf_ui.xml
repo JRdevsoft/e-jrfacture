@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="ejrf_ui.Main" owl="1">
         <main class="o_ejrf_app" t-att-style="this.themeStyle" t-att-data-ejrf-record-model="this.state.view === 'orders' &amp;&amp; this.state.selectedOrder ? (this.state.invoice ? 'account.move' : 'sale.order') : (this.state.documentId ? 'sale.order' : '')" t-att-data-ejrf-record-id="this.state.view === 'orders' &amp;&amp; this.state.selectedOrder ? (this.state.invoice ? this.state.invoice.id : this.state.selectedOrder.id) : this.state.documentId">
-            <div t-if="this.state.loading" class="ejrf_loading" role="status" aria-live="polite">
+            <section t-if="!this.state.loading &amp;&amp; this.state.saas.show_notice" t-att-class="'ejrf_saas_notice is_' + this.state.saas.level" role="status"><strong t-out="this.state.saas.message"/><t t-if="this.state.saas.limited"><p>You can still view and export your permitted information. Your documents are preserved.</p><div class="ejrf_saas_links"><a href="https://wa.me/18099028301" target="_blank" rel="noopener">Reactivate access by WhatsApp</a><a href="tel:+18099028301">1-809-902-8301</a><a href="mailto:jr.devsoft@gmail.com">jr.devsoft@gmail.com</a></div><div class="ejrf_saas_links"><a href="/ejrf/export/customers">Download customers</a><a href="/ejrf/export/products">Download products</a><a href="/ejrf/export/orders">Download quotes and sales</a><a t-if="this.state.commerce.canReadAccounting" href="/ejrf/export/invoices">Download invoices</a></div></t></section><div t-if="this.state.loading" class="ejrf_loading" role="status" aria-live="polite">
                 <span class="fa fa-spinner fa-spin" aria-hidden="true"/>
                 <span>Loading your workspace...</span>
             </div>
@@ -13,12 +13,12 @@
                     Try again
                 </button>
             </section>
-            <section t-elif="!this.state.onboardingCompleted &amp;&amp; !this.state.canConfigure" class="ejrf_message_card" role="status">
+            <section t-elif="(!this.state.onboardingCompleted &amp;&amp; !this.state.canConfigure) &amp;&amp; !this.state.saas.limited" class="ejrf_message_card" role="status">
                 <span class="ejrf_eyebrow">e-JRfacture</span>
                 <h1>Your business still needs setup</h1>
                 <p>Ask your business administrator to complete the initial setup.</p>
             </section>
-            <section t-elif="!this.state.onboardingCompleted || this.state.editingProfile" class="ejrf_onboarding">
+            <section t-elif="(!this.state.onboardingCompleted || this.state.editingProfile) &amp;&amp; !this.state.saas.limited" class="ejrf_onboarding">
                 <header class="ejrf_brand">
                     <img class="ejrf_platform_logo" src="/ejrf_core/static/img/logo-header.webp" alt="e-JRfacture"/>
                 </header>
@@ -134,7 +134,7 @@
                         <button t-if="this.state.step &lt; 4" type="button" class="ejrf_button ejrf_button_primary" t-att-disabled="!this.canContinue || this.state.saving" t-on-click="this.nextStep">
                             Continue
                         </button>
-                        <button t-else="" type="button" class="ejrf_button ejrf_button_primary" t-att-disabled="this.state.saving" t-on-click="this.finishOnboarding">
+                        <button t-else="" type="button" class="ejrf_button ejrf_button_primary" t-att-disabled="(this.state.saving) || this.state.saas.limited" t-on-click="this.finishOnboarding">
                             <t t-if="this.state.saving">Saving...</t>
                             <t t-else="">Go to my dashboard</t>
                         </button>
@@ -155,9 +155,9 @@
                         <a href="/tienda" target="_blank" class="ejrf_nav_button">My catalog</a>
                         <button t-if="this.state.canConfigure" type="button" class="ejrf_nav_button" t-on-click="() =&gt; this.openCommerceView('team')">Employees</button>
                         <label class="ejrf_language_private"><span class="visually-hidden">Language</span><select aria-label="Language" t-on-change="this.changeLanguage"><option t-foreach="this.state.access.languages" t-as="language" t-key="language.code" t-att-value="language.code" t-att-selected="language.code === this.state.access.lang" t-out="language.name"/></select></label>
-                        <button t-if="this.state.canConfigure" type="button" class="ejrf_nav_button" t-on-click="() =&gt; { this.state.editingProfile = true; this.state.step = 1; }">Settings</button>
-                        <button type="button" t-att-class="this.state.view === 'quotation' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('quotation')">Create quote</button>
-                        <button type="button" t-att-class="this.state.view === 'quick_sale' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('quick_sale')">New sale</button>
+                        <button t-if="this.state.canConfigure" type="button" class="ejrf_nav_button" t-on-click="() =&gt; { this.state.editingProfile = true; this.state.step = 1; }" t-att-disabled="this.state.saas.limited">Settings</button>
+                        <button type="button" t-att-class="this.state.view === 'quotation' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('quotation')" t-att-disabled="this.state.saas.limited">Create quote</button>
+                        <button type="button" t-att-class="this.state.view === 'quick_sale' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('quick_sale')" t-att-disabled="this.state.saas.limited">New sale</button>
                         <button type="button" t-att-class="this.state.view === 'orders' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('orders')">Sales</button>
                         <button t-if="this.state.commerce.canReadAccounting" type="button" t-att-class="this.state.view === 'receivables' ? 'ejrf_nav_button is_active' : 'ejrf_nav_button'" t-on-click="() =&gt; this.openCommerceView('receivables')">Collections</button>
                     </nav>
@@ -169,14 +169,14 @@
                         <h1>Employees</h1>
                         <p>Create access for each person and choose what they can do in your business.</p>
                         <form class="ejrf_simple_form" t-on-submit="this.createEmployee">
-                            <label class="ejrf_field"><span>Name</span><input required="required" maxlength="120" t-model.proxy="this.state.employeeForm.name"/></label>
+                            <fieldset class="ejrf_limited_controls" t-att-disabled="this.state.saas.limited"><label class="ejrf_field"><span>Name</span><input required="required" maxlength="120" t-model.proxy="this.state.employeeForm.name"/></label>
                             <label class="ejrf_field"><span>Email address</span><input type="email" required="required" autocomplete="off" t-model.proxy="this.state.employeeForm.email"/></label>
                             <label class="ejrf_field"><span>Phone (optional)</span><input type="tel" maxlength="40" t-model.proxy="this.state.employeeForm.phone"/></label>
                             <label class="ejrf_field"><span>Role</span><select t-model.proxy="this.state.employeeForm.role"><option t-foreach="this.state.team.roles" t-as="role" t-key="role.key" t-att-value="role.key" t-out="role.label"/></select></label>
                             <label class="ejrf_field"><span>Initial language</span><select t-model.proxy="this.state.employeeForm.lang"><option value="es_ES">Español</option><option value="en_US">English</option></select></label>
                             <label class="ejrf_field"><span>Initial password</span><input type="password" required="required" minlength="20" maxlength="256" autocomplete="new-password" t-model.proxy="this.state.employeeForm.password"/><small>Use at least 20 characters with uppercase and lowercase letters, numbers and symbols. Share access privately.</small></label>
                             <button class="ejrf_button ejrf_button_primary" type="submit" t-att-disabled="this.state.busy">Create employee</button>
-                        </form>
+                        </fieldset></form>
                         <h2>Business team</h2>
                         <div t-foreach="this.state.team.users" t-as="employee" t-key="employee.id" class="ejrf_list_item"><strong t-out="employee.name"/><span t-out="employee.role"/><span t-if="!employee.active">Inactive</span></div>
                     </section>
@@ -245,13 +245,13 @@
                             </button>
                         </div>
                         <div class="ejrf_quick_grid">
-                            <button type="button" class="ejrf_quick_card is_available" t-on-click="() =&gt; this.openCommerceView('quick_sale')">
+                            <button type="button" class="ejrf_quick_card is_available" t-on-click="() =&gt; this.openCommerceView('quick_sale')" t-att-disabled="this.state.saas.limited">
                                 <span class="ejrf_quick_icon" aria-hidden="true">01</span>
                                 <strong>New sale</strong>
                                 <span>Sell in just a few steps.</span>
                                 <span class="ejrf_quick_status">Available</span>
                             </button>
-                            <button type="button" class="ejrf_quick_card is_available" t-on-click="() =&gt; this.openCommerceView('quotation')">
+                            <button type="button" class="ejrf_quick_card is_available" t-on-click="() =&gt; this.openCommerceView('quotation')" t-att-disabled="this.state.saas.limited">
                                 <span class="ejrf_quick_icon" aria-hidden="true">02</span>
                                 <strong>New quote</strong>
                                 <span>Prepare a simple quote.</span>
@@ -319,19 +319,19 @@
                         <section class="ejrf_workspace">
                             <header class="ejrf_workspace_header">
                                 <div><span class="ejrf_eyebrow">People</span><h1>Customers</h1></div>
-                                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="() =&gt; { this.state.editingClient = false; this.state.clientForm = {name: '', phone: '', email: '', street: '', city: '', notes: '', company_type: 'person'}; }">New customer</button>
+                                <button type="button" class="ejrf_button ejrf_button_primary" t-on-click="() =&gt; { this.state.editingClient = false; this.state.clientForm = {name: '', phone: '', email: '', street: '', city: '', notes: '', company_type: 'person'}; }" t-att-disabled="this.state.saas.limited">New customer</button>
                             </header>
                             <div class="ejrf_search"><input type="search" aria-label="Search customers" placeholder="Search by name, phone or email" t-model.proxy="this.state.clientQuery" t-on-input="this.searchClients"/></div>
                             <div class="ejrf_master_detail">
                                 <div class="ejrf_list">
                                     <article t-foreach="this.state.clients" t-as="client" t-key="client.id" class="ejrf_list_item">
                                         <strong t-out="client.name"/><span t-out="client.phone || client.email"/>
-                                        <button type="button" class="ejrf_text_button" t-on-click="() =&gt; this.editClient(client)">Edit</button>
+                                        <button type="button" class="ejrf_text_button" t-on-click="() =&gt; this.editClient(client)" t-att-disabled="this.state.saas.limited">Edit</button>
                                     </article>
                                     <p t-if="!this.state.clients.length" class="ejrf_empty_inline">No customers to show.</p>
                                 </div>
                                 <form class="ejrf_simple_form" t-on-submit.prevent="this.createClient">
-                                    <h2><t t-if="this.state.editingClient">Edit customer</t><t t-else="">New customer</t></h2>
+                                    <fieldset class="ejrf_limited_controls" t-att-disabled="this.state.saas.limited"><h2><t t-if="this.state.editingClient">Edit customer</t><t t-else="">New customer</t></h2>
                                     <label>Name / company name<input required="required" t-model.proxy="this.state.clientForm.name"/></label>
                                     <div class="ejrf_form_row">
                                         <label>Type<select t-model.proxy="this.state.clientForm.company_type"><option value="person">Person</option><option value="company">Company</option></select></label>
@@ -342,7 +342,7 @@
                                     <label>City<input t-model.proxy="this.state.clientForm.city"/></label>
                                     <label>Notes<textarea rows="3" t-model.proxy="this.state.clientForm.notes"/></label>
                                     <button type="submit" t-att-disabled="this.state.busy" class="ejrf_button ejrf_button_primary">Save customer</button>
-                                </form>
+                                </fieldset></form>
                             </div>
                         </section>
                     </t>
@@ -365,12 +365,12 @@
                                                 <option value="both">Orders and quotes</option>
                                             </select>
                                         </label>
-                                        <button type="button" class="ejrf_button ejrf_button_outline" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.publishProduct(product)"><t t-if="product.is_published">Unpublish</t><t t-else="">Publish online</t></button>
+                                        <button type="button" class="ejrf_button ejrf_button_outline" t-att-disabled="(this.state.busy) || this.state.saas.limited" t-on-click="() =&gt; this.publishProduct(product)"><t t-if="product.is_published">Unpublish</t><t t-else="">Publish online</t></button>
                                     </article>
                                     <p t-if="!this.state.products.length" class="ejrf_empty_inline">No items to show.</p>
                                 </div>
                                 <form class="ejrf_simple_form" t-on-submit.prevent="this.createProduct">
-                                    <h2>New item</h2>
+                                    <fieldset class="ejrf_limited_controls" t-att-disabled="this.state.saas.limited"><h2>New item</h2>
                                     <label>Name<input required="required" t-model.proxy="this.state.productForm.name"/></label>
                                     <div class="ejrf_form_row">
                                         <label>Type<select t-model.proxy="this.state.productForm.type"><option value="consu">Product</option><option value="service">Service</option></select></label>
@@ -379,7 +379,7 @@
                                     <label>Sale price<input type="number" min="0" step="0.01" t-model.proxy="this.state.productForm.price"/></label>
                                     <label>Description<textarea rows="3" t-model.proxy="this.state.productForm.description"/></label>
                                     <button type="submit" t-att-disabled="this.state.busy" class="ejrf_button ejrf_button_primary">Save item</button>
-                                </form>
+                                </fieldset></form>
                             </div>
                         </section>
                     </t>
@@ -435,8 +435,8 @@
                                         <div><dt>Taxes</dt><dd><t t-if="!this.state.documentId || this.state.documentDirty">Calculated when saved</t><t t-else="" t-out="this.state.documentTotals.tax.toFixed(2) + ' ' + this.state.documentTotals.currency"/></dd></div>
                                         <div class="ejrf_total"><dt>Total</dt><dd t-out="this.state.documentTotals.total.toFixed(2) + ' ' + this.state.documentTotals.currency"/></div>
                                     </dl>
-                                    <button t-if="!this.state.quickSale" type="button" class="ejrf_button ejrf_button_outline ejrf_full" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.saveDocument(false)">Save quote</button>
-                                    <button type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="this.state.busy" t-on-click="() =&gt; this.saveDocument(true)">Confirm sale</button>
+                                    <button t-if="!this.state.quickSale" type="button" class="ejrf_button ejrf_button_outline ejrf_full" t-att-disabled="(this.state.busy) || this.state.saas.limited" t-on-click="() =&gt; this.saveDocument(false)">Save quote</button>
+                                    <button type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="(this.state.busy) || this.state.saas.limited" t-on-click="() =&gt; this.saveDocument(true)">Confirm sale</button>
                                 </aside>
                             </div>
                         </section>
@@ -469,7 +469,7 @@
                                         <div><dt>Taxes</dt><dd t-out="this.state.selectedOrder.tax.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
                                         <div class="ejrf_total"><dt>Total</dt><dd t-out="this.state.selectedOrder.total.toFixed(2) + ' ' + this.state.selectedOrder.currency"/></div>
                                     </dl>
-                                    <button t-if="!this.state.invoice" type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="this.state.busy" t-on-click="this.invoiceSelectedOrder">Invoice</button>
+                                    <button t-if="!this.state.invoice" type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="(this.state.busy) || this.state.saas.limited" t-on-click="this.invoiceSelectedOrder">Invoice</button>
                                     <t t-if="this.state.invoice">
                                         <div class="ejrf_invoice_summary">
                                             <strong t-out="this.state.invoice.name"/>
@@ -488,7 +488,7 @@
                                         <p t-if="!this.state.paymentMethods.length" class="ejrf_error_message">
                                             Set up at least one payment method to continue.
                                         </p>
-                                        <button t-if="this.state.invoice.pending &gt; 0 &amp;&amp; this.state.paymentMethods.length" type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="this.state.busy" t-on-click="this.registerPayment">Record payment</button>
+                                        <button t-if="this.state.invoice.pending &gt; 0 &amp;&amp; this.state.paymentMethods.length" type="button" class="ejrf_button ejrf_button_primary ejrf_full" t-att-disabled="(this.state.busy) || this.state.saas.limited" t-on-click="this.registerPayment">Record payment</button>
                                     </t>
                                 </aside>
                             </div>

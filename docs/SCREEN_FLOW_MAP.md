@@ -97,3 +97,18 @@ FACTURA → e-CF MOCK → XML → XSD según tipo soportado
 en tenants provisionados. `/tienda` es catálogo y no una segunda portada.
 Los antiguos `/contactus` y `/aboutus` tienen redirect 301.
 El diagrama completo de acceso controlado está en `SAAS_ARCHITECTURE.md`.
+
+## Ciclo SaaS — Mandato 09
+
+| Entrada | Estado | Resultado |
+| --- | --- | --- |
+| Login del negocio | TRIAL | Panel habitual y aviso discreto al propietario con fecha exacta |
+| Panel | TRIAL, 7/3/1 días | Visibilidad progresiva del aviso; operación normal |
+| Login del negocio | TRIAL_EXPIRED / SUSPENDED | Consulta, documentos, exportaciones permitidas y contacto de reactivación |
+| Venta/cotización/factura/cobro | Limitado | Acción deshabilitada y validación de servidor con mensaje humano |
+| Tienda del negocio | Limitado | Catálogo visible; formularios comerciales ocultos y POST bloqueado |
+| Portal | Cualquier estado | Consulta de documentos propios con reglas nativas |
+| Acceso SaaS, solo operador | Cualquier estado | Contrato local, diálogo de gestión e historial inmutable |
+
+Activar o extender devuelve las funciones al mismo usuario y documentos sin
+recrear tenant. La corporativa, branding, login e idiomas aprobados se conservan.

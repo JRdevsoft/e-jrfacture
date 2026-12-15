@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: e-JRfacture 20.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Last-Translator: José Rijo <jr.devsoft@gmail.com>\n"
-"Language: es\n"
+"Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -169,12 +169,6 @@ msgid "Calculated when saved"
 msgstr "Se calculan al guardar"
 
 #. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Cancel"
-msgstr "Cancelar"
-
-#. module: ejrf_ui
 #. odoo-python
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
@@ -216,12 +210,6 @@ msgstr "Cobros"
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Coming soon"
 msgstr "Próximamente"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Company"
-msgstr "Empresa"
 
 #. module: ejrf_ui
 #. odoo-javascript
@@ -344,12 +332,6 @@ msgstr "Logo actual del negocio"
 
 #. module: ejrf_ui
 #. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Customer"
-msgstr "Cliente"
-
-#. module: ejrf_ui
-#. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
 msgid "Customer created successfully."
 msgstr "Cliente creado correctamente."
@@ -391,12 +373,6 @@ msgstr "Editar"
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Edit customer"
 msgstr "Editar cliente"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Email"
-msgstr "Email"
 
 #. module: ejrf_ui
 #. odoo-javascript
@@ -479,12 +455,6 @@ msgstr "Buenas noches"
 #: code:addons/ejrf_ui/static/src/ejrf_ui.js:0
 msgid "Good morning"
 msgstr "Buenos días"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "History"
-msgstr "Historial"
 
 #. module: ejrf_ui
 #. odoo-javascript
@@ -623,12 +593,6 @@ msgstr "Mi catálogo"
 #. module: ejrf_ui
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Name"
-msgstr "Nombre"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Name / company name"
 msgstr "Nombre / razón social"
 
@@ -733,12 +697,6 @@ msgstr "Pedidos y cotizaciones"
 #. module: ejrf_ui
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Outstanding"
-msgstr "Por cobrar"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Outstanding balances"
 msgstr "Saldos pendientes"
 
@@ -801,12 +759,6 @@ msgstr "Persona"
 #. module: ejrf_ui
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Phone"
-msgstr "Teléfono"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Phone (optional)"
 msgstr "Teléfono (opcional)"
 
@@ -825,12 +777,6 @@ msgstr "Preparar oferta"
 #. module: ejrf_ui
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Price"
-msgstr "Precio"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Primary color"
 msgstr "Color principal"
 
@@ -839,12 +785,6 @@ msgstr "Color principal"
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Primary color (optional)"
 msgstr "Color principal (opcional)"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Product"
-msgstr "Producto"
 
 #. module: ejrf_ui
 #. odoo-javascript
@@ -1170,12 +1110,6 @@ msgstr "Cobros de hoy"
 #. module: ejrf_ui
 #. odoo-javascript
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
-msgid "Total"
-msgstr "Total"
-
-#. module: ejrf_ui
-#. odoo-javascript
-#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "Try again"
 msgstr "Intentar de nuevo"
 
@@ -1349,3 +1283,133 @@ msgstr "de 5"
 #: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
 msgid "will be set up as"
 msgstr "se configurará como"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model_terms:ir.ui.view,arch_db:ejrf_saas.view_saas_change
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model:ir.model,name:ejrf_saas.model_res_company
+msgid "Company"
+msgstr "Compañía"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Download customers"
+msgstr "Descargar clientes"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Download invoices"
+msgstr "Descargar facturas"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Download products"
+msgstr "Descargar artículos"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Download quotes and sales"
+msgstr "Descargar cotizaciones y ventas"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model_terms:ir.ui.view,arch_db:ejrf_saas.view_saas_access_form
+msgid "History"
+msgstr "Historial"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Name"
+msgstr "Nombre"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Outstanding"
+msgstr "Pendiente"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Phone"
+msgstr "Teléfono"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Price"
+msgstr "Precio"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+#: model:ir.model,name:ejrf_saas.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Reactivate access by WhatsApp"
+msgstr "Reactivar acceso por WhatsApp"
+
+#. modules: ejrf_saas, ejrf_ui
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ejrf_saas/controllers/export.py:0
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "Total"
+msgstr "Total"
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid ""
+"You can still view and export your permitted information. Your documents are"
+" preserved."
+msgstr ""
+"Puedes seguir consultando y exportando la información permitida. Tus "
+"documentos se conservan."
+
+#. module: ejrf_ui
+#. odoo-javascript
+#: code:addons/ejrf_ui/static/src/ejrf_ui.xml:0
+msgid "jr.devsoft@gmail.com"
+msgstr "jr.devsoft@gmail.com"

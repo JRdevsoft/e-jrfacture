@@ -944,3 +944,8 @@
 }
 .ejrf_platform_logo { width: 145px; height: auto; object-fit: contain; }
 .ejrf_language_private select { min-height: 44px; padding: 8px 12px; border: 1px solid #d4dcec; border-radius: 10px; background: #fff; color: #172033; font-size: 14px; }
+.ejrf_saas_notice { margin-bottom: 20px; padding: 12px 16px; border: 1px solid #cddcef; border-radius: 12px; background: #f1f6ff; color: #142a4d; font-size: 14px; }
+.ejrf_saas_notice.is_warning { background: #fff9e9; border-color: #e2ce8a; }
+.ejrf_saas_notice.is_urgent { background: #fff2eb; border-color: #e8c2ad; }
+.ejrf_saas_links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; }
+.ejrf_limited_controls { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: inherit; }

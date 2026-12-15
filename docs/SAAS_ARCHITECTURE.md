@@ -126,3 +126,60 @@ Ante un incidente:
 3. rotar secretos afectados;
 4. ejecutar backup/restore solo con aprobacion operativa;
 5. documentar impacto y accion correctiva.
+
+## Ciclo comercial por base — Mandato 09
+
+No existe un registry central de contratos en este repositorio. La solución mínima
+es `ejrf.saas.access`: un único registro en cada base, sin añadir `tenant_id` a
+clientes, productos o documentos. Odoo Community no aporta aquí una suscripción
+SaaS equivalente; este metadato no duplica ventas ni facturas nativas.
+
+El operador entra en cada servicio/base y abre **Acceso SaaS**. Necesita los dos
+grupos: operador SaaS y administrador de configuración. Los roles del negocio
+y Portal son independientes y no obtienen esos grupos. No hay acceso transversal.
+
+Transiciones admitidas: `TRIAL → ACTIVE`, `TRIAL → TRIAL_EXPIRED`,
+`TRIAL_EXPIRED → TRIAL`, `TRIAL_EXPIRED → ACTIVE`, `ACTIVE → SUSPENDED`,
+`SUSPENDED → ACTIVE` y `SUSPENDED → TRIAL`. Las fechas son personalizadas,
+no una selección cerrada de duraciones. `ACTIVE` no vence automáticamente.
+
+Las fechas usan America/Santo_Domingo y el día final completo es válido. Un
+`ir.cron` diario vence una prueba cuando hoy es posterior a su fin, una sola vez.
+La comprobación de operaciones también evalúa la fecha, por lo que no existe
+una ventana de ventas permitidas mientras espera el cron. Una prueba futura
+queda en espera hasta su inicio. Los días restantes se calculan al consultar.
+
+Las mutaciones nativas de ventas/líneas, facturas/apuntes, pagos, conciliaciones,
+transacciones, catálogo y contactos verifican el contrato, incluso con `sudo`.
+El control se aplica también a Website e IA. Una marca JSON de contexto no lo
+desactiva. Durante la carga real del registro se permite instalar/actualizar
+esquema. Los bloqueos compartidos de escritura comercial y exclusivos de
+transición serializan operaciones concurrentes; una transacción iniciada antes
+del cambio puede terminar antes de que se confirme ese cambio.
+
+Lectura, exportaciones autorizadas y preferencias propias continúan disponibles.
+Se permiten tokens y metadatos internos necesarios para visualizar documentos;
+no permiten cambiar líneas, importes ni estado. El MVP no habilita gestión de
+almacén; ampliar módulos comerciales exige revisar sus mutaciones en este control.
+
+`ejrf.saas.event` conserva base, actor, fecha nativa, acción, estados y fechas
+anteriores/nuevas y motivo. Las acciones registradas generan el historial; ni
+operadores pueden editarlo o borrarlo por ORM. La administración PostgreSQL
+continúa siendo una frontera privilegiada de infraestructura.
+
+Provisioning requiere `-AccessType trial|active`; una prueba requiere `-TrialStart`
+y `-TrialEnd` ISO. Valida antes de crear la base. Usa `ejrf_dev` como conexión
+administrativa para crear la QA autorizada, nunca `postgres`. Genera claves
+distintas por propietario y operador en `.local/provisioning/`, ignorado por Git.
+Una base existente se anuncia como EXISTS sin alterarla. `-Resume` se limita a
+recuperar un bootstrap QA incompleto; no recrea ni elimina una base.
+
+Las herramientas fijas `ejrf_qa_seed_fixture`, `ejrf_qa_snapshot` y
+`ejrf_qa_backdate_trial` exigen operador y nombre de base permitido. La última
+solo acepta `ejrf_qa_*`. No permiten seleccionar modelos/métodos arbitrarios.
+La semilla QA utiliza un plan contable genérico nativo solo si la base QA carece
+de plan y movimientos; no configura fiscalidad dominicana ni altera la de dev.
+
+La validación local usa servicios con filtros exactos, puertos distintos y
+`list_db = false`. El filestore nativo conserva un subdirectorio por base.
+Esto no sustituye probar routing/HTTPS/hosts con un proxy productivo real.

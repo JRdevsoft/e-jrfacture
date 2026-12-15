@@ -12,6 +12,7 @@ custom_addons/
   ejrf_website/
   ejrf_ecf/
   ejrf_ai/
+  ejrf_saas/
 docs/
 ```
 
@@ -21,6 +22,7 @@ docs/
 - [Desarrollo local](docs/DEVELOPMENT.md)
 - [Roadmap MVP](docs/ROADMAP.md)
 - [Arquitectura SaaS](docs/SAAS_ARCHITECTURE.md)
+- [Ciclo SaaS y validación de tenants — Mandato 09](docs/SAAS_LIFECYCLE_QA.md)
 - [Matriz de seguridad](docs/SECURITY_MATRIX.md)
 - [Checklist de produccion](docs/PRODUCTION_CHECKLIST.md)
 - [Asistente IA](docs/AI_ASSISTANT.md)
@@ -39,3 +41,10 @@ IA externo permanecen deshabilitados. No se ha desplegado a producción.
 Consulta las reservas y los controles pendientes en la aceptación MVP y en el
 checklist de producción; una prueba local no sustituye certificación ni validación
 de infraestructura.
+
+## Acceso comercial SaaS
+
+`ejrf_saas` guarda un contrato por base, independiente de los roles: `TRIAL`,
+`ACTIVE`, `TRIAL_EXPIRED` y `SUSPENDED`. El operador acuerda fechas libres;
+el vencimiento conserva documentos y acceso de consulta/exportación. El negocio
+no puede ampliar su prueba. Consulta las guías y la evidencia del Mandato 09.

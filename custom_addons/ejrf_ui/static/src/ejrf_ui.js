@@ -24,6 +24,7 @@ export class EjrfMain extends Component {
             canConfigure: false,
             team: {users: [], roles: []},
             access: {lang: "es_ES", languages: []},
+            saas: {limited: false, show_notice: false, status: "ACTIVE"},
             employeeForm: {name: "", email: "", phone: "", role: "sales", lang: "es_ES", password: ""},
             companyId: false,
             companyName: "",
@@ -149,7 +150,7 @@ export class EjrfMain extends Component {
             const data = await this.orm.call("res.company", "ejrf_get_onboarding_state", []);
             this.state.access = await this.orm.call("res.users", "ejrf_access_context", []);
             this.applyProfileState(data);
-            if (data.onboarding_completed) {
+            if (data.onboarding_completed || data.saas_access?.limited) {
                 const dashboard = await this.orm.call(
                     "res.company",
                     "ejrf_get_dashboard_data",
@@ -168,6 +169,7 @@ export class EjrfMain extends Component {
     }
 
     applyProfileState(data) {
+        this.state.saas = data.saas_access || {limited: false, show_notice: false, status: "ACTIVE"};
         this.state.companyId = data.company_id;
         this.state.companyName = data.company_name;
         this.state.onboardingCompleted = data.onboarding_completed;
@@ -635,6 +637,8 @@ export class EjrfMain extends Component {
     }
 
     humanizeCommerceError(error) {
+        if (this.state.saas.limited) return this.state.saas.blocked_message;
+        if (["odoo.exceptions.ValidationError", "odoo.exceptions.UserError"].includes(error?.data?.name)) return error.data.message;
         const message = error && (error.data ? error.data.message : error.message);
         if (message && /AccessError|permission|permiso/i.test(message)) {
             return _t("You do not have permission to perform this action.");

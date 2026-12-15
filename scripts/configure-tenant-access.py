@@ -4,6 +4,7 @@ Secrets are read from the environment or generated in memory, never CLI args.
 This script is used only for a newly initialized QA/development tenant.
 """
 import argparse
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
@@ -15,13 +16,41 @@ import sys
 import time
 
 import requests
+import pytz
+
+
+def validate_access(access_type, trial_start, trial_end):
+    if access_type == "active":
+        if trial_start or trial_end:
+            raise ValueError("Cliente activo no requiere fechas de prueba.")
+        return
+    if not trial_start or not trial_end:
+        raise ValueError("Prueba requiere fecha inicial y final personalizadas.")
+    for value in (trial_start, trial_end):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            raise ValueError("Use fechas validas en formato YYYY-MM-DD.")
+    start, end = date.fromisoformat(trial_start), date.fromisoformat(trial_end)
+    if end < start:
+        raise ValueError("La fecha final no puede ser anterior a la inicial.")
+    if end < datetime.now(pytz.timezone("America/Santo_Domingo")).date():
+        raise ValueError("La fecha final debe ser hoy o futura.")
 
 
 def main():
     parser = argparse.ArgumentParser()
     for argument in ("config", "database", "business-name", "owner-name", "owner-email", "phone", "language"):
-        parser.add_argument("--" + argument, required=argument != "phone", default="")
+        parser.add_argument("--" + argument, default="")
+    parser.add_argument("--access-type", choices=("trial", "active"), required=True)
+    parser.add_argument("--trial-start", default="")
+    parser.add_argument("--trial-end", default="")
+    parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
+    validate_access(args.access_type, args.trial_start, args.trial_end)
+    if args.validate_only:
+        print("PASS: commercial access parameters validated.")
+        return
+    if not all((args.config, args.database, args.business_name, args.owner_name, args.owner_email, args.language)):
+        parser.error("Supply config, database, business/owner details and language.")
     if not re.fullmatch(r"ejrf_[a-z0-9]+(?:_[a-z0-9]+)*", args.database) or args.database == "ejrf_dev":
         raise ValueError("This bootstrap is only for a new independent tenant.")
     root = Path(__file__).resolve().parents[1]
@@ -30,7 +59,7 @@ def main():
     access_file = private / (args.database + "-operator.json")
     if access_file.exists():
         raise ValueError("Operator access already exists; bootstrap will not be repeated.")
-    password = os.environ["ODOO_QA_ADMIN_PASSWORD"]
+    password = os.environ.get("ODOO_TENANT_OWNER_PASSWORD") or ("Aa7!" + secrets.token_urlsafe(32))
     operator_password = "Aa7!" + secrets.token_urlsafe(36)
     operator_login = "operator-" + secrets.token_hex(10) + "@example.test"
     with socket.socket() as sock:
@@ -77,9 +106,11 @@ def main():
                     "business_name": args.business_name, "owner_name": args.owner_name,
                     "owner_email": args.owner_email, "phone": args.phone, "lang": args.language,
                     "owner_password": password, "operator_login": operator_login, "operator_password": operator_password,
+                    "access_type": args.access_type, "trial_start": args.trial_start or None, "trial_end": args.trial_end or None,
                 }], "kwargs": {}})
             # Human reference only. Provisioning/startup never reads this file.
             access_file.write_text(json.dumps({"database": args.database, "login": operator_login, "password": operator_password}, indent=2), encoding="utf-8")
+            (private / (args.database + "-owner.json")).write_text(json.dumps({"database": args.database, "login": args.owner_email, "password": password, "role": "business_owner", "access_type": args.access_type, "trial_start": args.trial_start, "trial_end": args.trial_end}, indent=2), encoding="utf-8")
         finally:
             server.terminate()
             try:

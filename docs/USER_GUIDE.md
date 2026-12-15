@@ -67,3 +67,21 @@ permisos adicionales. Si está deshabilitado, puedes seguir vendiendo y cobrando
 
 Los comprobantes marcados **MOCK** son pruebas. No representan aceptación real
 de DGII. La integración fiscal real permanece bloqueada.
+
+## Prueba y continuidad del servicio
+
+Durante la prueba puedes trabajar con las funciones habilitadas para tu negocio.
+El propietario ve los días restantes y la fecha exacta. El aviso gana visibilidad
+cuando quedan 7, 3 y 1 días; el último día sigue habilitado hasta finalizar.
+
+Si vence la prueba o se pausa el acceso, puedes iniciar sesión, consultar tus
+clientes, artículos, documentos, saldos y descargar la información que tu rol
+permite. Tus datos y documentos se conservan. Las nuevas ventas, cotizaciones,
+facturas, cobros y cambios comerciales quedan bloqueados. Tus preferencias
+personales de cuenta e idioma siguen disponibles.
+
+El catálogo público queda informativo: temporalmente no recibe pedidos ni
+cotizaciones. Tus clientes Portal pueden seguir consultando documentos propios.
+Para reactivar o acordar una extensión, usa el enlace de WhatsApp del aviso,
+llama al 1-809-902-8301 o escribe a jr.devsoft@gmail.com. El equipo administra
+la continuidad; el propietario no cambia sus propias fechas de contrato.
